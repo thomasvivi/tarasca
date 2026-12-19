@@ -14,7 +14,8 @@ export const typesMissions = {
 export function lienRessource(chemin) {
   if (!texte(chemin)) return null;
   try {
-    const url = new URL(chemin, new URL("../", import.meta.url));
+    const base = new URL("../", import.meta.url);
+    const url = new URL(chemin, base.protocol === "file:" ? "https://tarasca.invalid/" : base);
     return ["https:", "http:"].includes(url.protocol) ? url.href : null;
   } catch {
     return null;

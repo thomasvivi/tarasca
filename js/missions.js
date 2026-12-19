@@ -1,4 +1,4 @@
-import { chargerMissions, chargerQuestions, domaines, element, fichesDuFiltre, lienFiche } from "./donnees.js";
+import { chargerMissions, chargerQuestions, domaines, element, fichesDuFiltre, lienFiche, lienRessource, typesMissions } from "./donnees.js";
 
 const filtres = document.querySelector("#filtres");
 const titre = document.querySelector("#domaine-titre");
@@ -62,12 +62,22 @@ function dessinerFiche(fiche, filtre, ouverte) {
   const resume = element("summary");
   const codes = element("span", undefined, "example-codes");
   fiche.domaines.forEach(domaine => codes.append(element("span", domaine, "mission-code " + domaine.toLowerCase())));
-  resume.append(codes, element("strong", fiche.titre));
+  const type = fiche.type ?? "exemple";
+  const titreFiche = element("strong", fiche.titre);
+  if (fiche.id === "11") titreFiche.append(element("small", "Cas pédagogique", "fiche-signal"));
+  else if (type !== "exemple") titreFiche.append(element("small", typesMissions[type], "fiche-signal"));
+  resume.append(codes, titreFiche);
   const contenu = element("div", undefined, "example-detail");
+  const qualification = fiche.id === "11" ? typesMissions[type] + " · Cas pédagogique" : typesMissions[type];
+  contenu.append(element("p", qualification, "fiche-type eyebrow"));
+  const etiquettes = [...(fiche.secteurs ?? []), ...(fiche.thematiques ?? [])];
+  if (etiquettes.length) contenu.append(element("p", etiquettes.join(" · "), "fiche-thematiques"));
   const texte = element("dl");
   for (const [cle, libelle] of Object.entries({
-    situation: "Situation", intervention: "Notre intervention", livrable: "Ce que l’équipe garde", verification: "Comment le vérifier"
+    situation: "Situation", intervention: "Notre intervention", livrable: "Ce que l’équipe garde",
+    benefice: "Bénéfice attendu", verification: "Comment le vérifier"
   })) {
+    if (!fiche[cle]?.trim()) continue;
     const bloc = element("div");
     bloc.append(element("dt", libelle), element("dd", fiche[cle]));
     texte.append(bloc);
@@ -75,7 +85,19 @@ function dessinerFiche(fiche, filtre, ouverte) {
   contenu.append(texte);
   if (fiche.schema) contenu.append(schema(fiche));
   const liens = element("div", undefined, "example-links");
-  const direct = element("a", "Lien direct vers l’exemple");
+  if (fiche.lienDemonstration) {
+    const demo = element("a", "Ouvrir le démonstrateur (nouvel onglet)");
+    demo.href = lienRessource(fiche.lienDemonstration);
+    demo.target = "_blank";
+    demo.rel = "noopener";
+    liens.append(demo);
+  }
+  for (const source of fiche.sources ?? []) {
+    const lien = element("a", source.titre);
+    lien.href = lienRessource(source.url);
+    liens.append(lien);
+  }
+  const direct = element("a", "Lien direct vers la fiche");
   direct.href = lienFiche(fiche.id, filtre);
   liens.append(direct);
   if (fiche.id === "21") {
@@ -85,7 +107,7 @@ function dessinerFiche(fiche, filtre, ouverte) {
   }
   const consulter = element("a", "Évaluer une situation proche");
   const themes = themesProches(fiche).map(situation => situation.id);
-  consulter.href = "../evaluer-vos-besoins/" + (themes.length ? "?themes=" + themes.join(",") : "");
+  consulter.href = "../evaluer-vos-besoins/?mode=exploration" + (themes.length ? "&themes=" + themes.join(",") : "");
   liens.append(consulter);
   contenu.append(liens);
   panneau.append(resume, contenu);
@@ -103,8 +125,11 @@ function afficher({ defiler = false, cibler = false } = {}) {
   const courant = exemples === compatibles ? filtre : "tout";
   if (selection !== courant) voirTout = false;
   selection = courant;
-  titre.textContent = domaines[courant] ?? (courant === "combines" ? "Projets combinés" : "Exemples de missions");
-  compteur.textContent = exemples.length + (exemples.length === 1 ? " exemple" : " exemples");
+  const illustratifs = exemples.every(fiche => (fiche.type ?? "exemple") === "exemple");
+  titre.textContent = domaines[courant] ?? (courant === "combines" ? "Projets combinés"
+    : illustratifs ? "Exemples de missions" : "Catalogue des missions");
+  const libelle = illustratifs ? " exemple" : " fiche";
+  compteur.textContent = exemples.length + libelle + (exemples.length === 1 ? "" : "s");
   for (const lien of filtres.querySelectorAll("a")) {
     if (lien.dataset.filtre === courant) lien.setAttribute("aria-current", "true");
     else lien.removeAttribute("aria-current");

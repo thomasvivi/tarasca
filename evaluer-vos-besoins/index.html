@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Clarifiez une situation de travail et gardez un résumé modifiable grâce au questionnaire local de TARASCA.">
+  <meta name="description" content="Explorez vos besoins ou décrivez votre projet. Préparez une synthèse modifiable sur votre appareil, sans inscription.">
   <title>Évaluer vos besoins · TARASCA</title>
   <link rel="icon" href="../images/crete.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
   <script type="module" src="../js/site.js"></script>
-  <script type="module" src="../js/questionnaire.js"></script>
+  <script type="module" src="../js/parcours-utilisateur.js"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -20,16 +20,22 @@
         <a href="../missions/">Nos missions</a>
         <a href="../methode/">Notre méthode</a>
         <a href="../evaluer-vos-besoins/" aria-current="page" class="button nav-action">Évaluer vos besoins</a>
+        <a class="nav-contact" href="../#contact">Échanger avec nous</a>
       </nav>
     </div>
   </header>
   <main id="contenu">
 
     <header class="wrap page-intro">
-      <p class="eyebrow"><span class="rule"></span> Questionnaire</p>
+      <p class="eyebrow"><span class="rule"></span> Votre situation</p>
       <h1>Évaluer vos besoins</h1>
-      <p class="lede">Choisissez une situation. Vous pourrez corriger votre résumé et le garder pour vous.</p>
+      <p class="lede">Explorez vos préoccupations ou décrivez votre projet. Vous pouvez garder et modifier votre synthèse gratuitement, sans inscription.</p>
     </header>
+    <nav id="modes-evaluation" class="wrap modes-evaluation" aria-label="Choisir un mode d’évaluation">
+      <a href="?mode=exploration" data-mode="exploration" aria-current="page">Explorer mes besoins</a>
+      <a href="?mode=projet" data-mode="projet">Décrire mon projet</a>
+      <a class="text-link" href="../missions/">Découvrir nos missions <span aria-hidden="true">→</span></a>
+    </nav>
     <div class="wrap questionnaire">
       <aside class="question-aside">
         <ol id="etapes" class="steps" aria-label="Étapes du questionnaire">
@@ -37,15 +43,19 @@
           <li><span>2</span> Précision</li>
           <li><span>3</span> Votre synthèse</li>
         </ol>
-        <p class="privacy-note">Vos réponses restent dans cet onglet. Quitter ou recharger la page peut les effacer. Évitez les informations confidentielles.</p>
+        <p class="privacy-note">Vos réponses et votre description restent dans cet onglet. Quitter ou recharger la page peut les effacer. Évitez les informations confidentielles.</p>
       </aside>
-      <section id="questionnaire" class="question-panel" aria-label="Parcours guidé">
+      <section id="questionnaire" class="question-panel" aria-label="Parcours guidé" tabindex="-1">
         <p id="chargement" role="status">Chargement du questionnaire…</p>
         <button id="reessayer" type="button" class="button secondary" hidden>Réessayer</button>
-        <noscript><p>Activez JavaScript pour utiliser le questionnaire dans cet onglet.</p></noscript>
+        <noscript><p>Activez JavaScript pour utiliser le questionnaire ou la description de projet dans cet onglet.</p></noscript>
+      </section>
+      <section id="projet" class="question-panel" aria-label="Description de projet" tabindex="-1" hidden>
+        <p id="chargement-projet" role="status">Chargement de la description de projet…</p>
+        <button id="reessayer-projet" type="button" class="button secondary" hidden>Réessayer</button>
       </section>
       <section id="synthese-impression" class="print-summary" aria-label="Synthèse à imprimer" hidden>
-        <h1>Votre synthèse</h1>
+        <h1>Votre situation et vos pistes d’amélioration</h1>
         <p id="texte-impression"></p>
       </section>
     </div>
@@ -53,7 +63,7 @@
   <footer class="site-footer">
     <div class="wrap footer-bar">
       <div><a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a><p>Conseil, formation et ingénierie. En Occitanie et à distance en France.</p></div>
-      <div class="footer-links"><a data-contact hidden>Échanger avec nous</a><a href="../confidentialite/">Confidentialité</a></div>
+      <div class="footer-links"><a href="../#contact">Échanger avec nous</a><a href="../confidentialite/">Confidentialité</a></div>
     </div>
   </footer>
 </body>

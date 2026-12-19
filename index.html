@@ -20,6 +20,7 @@
         <a href="./missions/">Nos missions</a>
         <a href="./methode/">Notre méthode</a>
         <a href="./evaluer-vos-besoins/" class="button nav-action">Évaluer vos besoins</a>
+        <a class="nav-contact" href="#contact">Échanger avec nous</a>
       </nav>
     </div>
   </header>
@@ -48,6 +49,34 @@
         <circle cx="281" cy="91" r="4" class="hero-junction-secondary"/>
         <circle cx="228" cy="154" r="3" class="hero-junction-secondary"/>
       </svg>
+    </section>
+    <section class="wrap parcours-section" aria-labelledby="titre-parcours">
+      <h2 id="titre-parcours">Où en êtes-vous dans votre réflexion&nbsp;?</h2>
+      <svg class="parcours-branches" viewBox="0 0 900 42" preserveAspectRatio="none" aria-hidden="true"><path d="M450 0v19M150 42V24q0-5 5-5h590q5 0 5 5v18M450 19v23"/></svg>
+      <nav aria-label="Choisir un parcours">
+        <ul class="parcours-choix">
+          <li>
+            <h3>Je me pose des questions</h3>
+            <p>Vous souhaitez identifier les possibilités d’amélioration de votre organisation, de vos outils ou des compétences de vos équipes.</p>
+            <a class="button secondary" href="./evaluer-vos-besoins/?mode=exploration">Explorer mes besoins <span aria-hidden="true">→</span></a>
+            <p class="parcours-resultat">Une synthèse personnalisée</p>
+          </li>
+          <li>
+            <h3>J’ai déjà un projet</h3>
+            <p>Vous avez identifié une difficulté, une idée ou un projet et vous souhaitez étudier sa faisabilité.</p>
+            <a class="button secondary" href="./evaluer-vos-besoins/?mode=projet">Décrire mon projet <span aria-hidden="true">→</span></a>
+            <p class="parcours-resultat">Un résumé structuré de votre projet</p>
+          </li>
+          <li>
+            <h3>Je souhaite vous découvrir</h3>
+            <p>Vous souhaitez comprendre nos expertises, notre méthode et découvrir des exemples de missions.</p>
+            <a class="button secondary" href="./missions/">Découvrir nos missions <span aria-hidden="true">→</span></a>
+            <p class="parcours-resultat">Des exemples de missions</p>
+          </li>
+        </ul>
+      </nav>
+      <svg class="parcours-branches parcours-reunion" viewBox="0 0 900 42" preserveAspectRatio="none" aria-hidden="true"><path d="M450 0v19M150 42V24q0-5 5-5h590q5 0 5 5v18M450 19v23"/></svg>
+      <p class="parcours-contact"><a class="text-link" href="#contact">Échanger avec nous <span aria-hidden="true">↓</span></a><span>Facultatif, accessible directement</span></p>
     </section>
     <section class="vision-section" id="vision" aria-labelledby="titre-vision">
       <div class="wrap">
@@ -160,14 +189,28 @@
       <div><p class="eyebrow">Cas pédagogique · Chiffrage industriel</p><h2>Quand deux personnes savent faire les devis</h2><p>Dans un atelier qui fabrique sur mesure, la transmission commence par un devis déficitaire. Chaque cycle livre un outil utilisable et donne à l’équipe de quoi décider de la suite.</p><a class="text-link" href="./methode/#chiffrage">Suivre le cas industriel <span aria-hidden="true">→</span></a></div>
       <ol class="case-steps"><li>Rejouer un devis</li><li>Sécuriser le calcul</li><li class="decision-dot">Décider si le classeur suffit</li></ol>
     </section>
-    <section class="end-band">
-      <div class="wrap"><div><h2>Quel est votre point de départ&nbsp;?</h2><p>Partez d’une situation de travail et repartez avec un résumé à garder.</p></div><a class="button" href="./evaluer-vos-besoins/">Évaluer vos besoins <span aria-hidden="true">↗</span></a></div>
+    <section class="end-band contact-section" id="contact" aria-labelledby="titre-contact">
+      <div class="wrap">
+        <div>
+          <h2 id="titre-contact">Parlons de votre situation</h2>
+          <p>Une difficulté, une idée ou simplement une question ? Prenons le temps de comprendre votre contexte et d’identifier les premières pistes envisageables.</p>
+          <p data-premier-echange hidden>Premier échange gratuit et sans engagement.</p>
+        </div>
+        <div class="contact-coordonnees">
+          <div data-contact-disponible hidden>
+            <a class="button" data-adresse-contact>Écrire au cabinet <span aria-hidden="true">↗</span></a>
+            <p data-courriel-contact></p>
+            <p>Vous choisissez les informations que vous partagez.</p>
+          </div>
+          <p data-contact-indisponible>Les coordonnées du cabinet seront affichées ici dès qu’elles seront disponibles.</p>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-bar">
       <div><a class="brand" href="./" aria-label="TARASCA, accueil"><img src="./images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a><p>Conseil, formation et ingénierie. En Occitanie et à distance en France.</p></div>
-      <div class="footer-links"><a data-contact hidden>Échanger avec nous</a><a href="./confidentialite/">Confidentialité</a></div>
+      <div class="footer-links"><a href="#contact">Échanger avec nous</a><a href="./confidentialite/">Confidentialité</a></div>
     </div>
   </footer>
 </body>

@@ -1,0 +1,125 @@
+import { chargerProjet, element } from "./donnees.js";
+import { champ } from "./formulaires.js";
+import { contientUnProjet, evaluerProjet } from "./regles.js";
+import { dessinerSynthese, mettreAJourImpression } from "./synthese.js";
+
+const panneau = document.querySelector("#projet");
+const chargement = document.querySelector("#chargement-projet");
+const reessayer = document.querySelector("#reessayer-projet");
+let configuration;
+let fiches;
+let description = "";
+let reponses = {};
+let sujets = [];
+let brouillon = { id: "projet" };
+let precisionsOuvertes = false;
+let sujetsOuverts = false;
+
+function afficher(vue, cibler) {
+  const titre = vue.querySelector("h2");
+  titre.tabIndex = -1;
+  panneau.replaceChildren(vue);
+  mettreAJourImpression();
+  if (cibler && !panneau.hidden) titre.focus();
+}
+
+function afficherResultat(cibler) {
+  const resultat = evaluerProjet(configuration, description, reponses, sujets);
+  afficher(dessinerSynthese({
+    resultat, fiches, brouillon,
+    modifier: () => afficherFormulaire(true),
+    recommencer: () => {
+      if (!window.confirm("Effacer votre description et recommencer ?")) return;
+      description = "";
+      reponses = {};
+      sujets = [];
+      brouillon = { id: "projet" };
+      precisionsOuvertes = false;
+      sujetsOuverts = false;
+      afficherFormulaire(true);
+    },
+    actualiser: () => afficherResultat(true)
+  }), cibler);
+}
+
+function afficherFormulaire(cibler) {
+  const form = element("form", undefined, "project-form");
+  form.append(
+    element("h2", "Parlez-nous de votre projet"),
+    element("p", "Vous connaissez votre métier, vos contraintes et vos ambitions. Décrivez-nous simplement votre situation, même si vous n’avez pas encore identifié la solution.", "intro-question"),
+    champ("description-projet", "Votre description", description, valeur => { description = valeur; },
+      { exemple: configuration.exemple })
+  );
+
+  const precisions = element("details", undefined, "project-details");
+  precisions.open = precisionsOuvertes;
+  precisions.addEventListener("toggle", () => { precisionsOuvertes = precisions.open; });
+  precisions.append(element("summary", "Ajouter des précisions facultatives"));
+  const champs = element("div", undefined, "project-fields");
+  for (const { id, titre } of configuration.champs) {
+    champs.append(champ("projet-" + id, titre, reponses[id], valeur => { reponses[id] = valeur; },
+      { multilignes: false }));
+  }
+  precisions.append(champs);
+
+  const sujetsPanel = element("details", undefined, "project-details");
+  sujetsPanel.open = sujetsOuverts;
+  sujetsPanel.addEventListener("toggle", () => { sujetsOuverts = sujetsPanel.open; });
+  sujetsPanel.append(element("summary", "Choisir les sujets à examiner (facultatif)"));
+  sujetsPanel.append(element("p", "Vos choix permettent d’associer des pistes et des exemples à votre description."));
+  const choix = element("fieldset", undefined, "choices");
+  choix.append(element("legend", "Sujets à examiner", "sr-only"));
+  for (const { domaine, titre } of configuration.sujets) {
+    const ligne = element("label", undefined, "option");
+    const entree = element("input");
+    entree.type = "checkbox";
+    entree.value = domaine;
+    entree.checked = sujets.includes(domaine);
+    ligne.append(entree, element("span", titre));
+    choix.append(ligne);
+  }
+  choix.addEventListener("change", () => {
+    sujets = Array.from(choix.querySelectorAll("input:checked"), entree => entree.value);
+  });
+  sujetsPanel.append(choix);
+
+  const erreur = element("p", undefined, "form-error");
+  erreur.setAttribute("role", "alert");
+  form.addEventListener("input", () => { erreur.textContent = ""; });
+  const soumettre = element("button", "Voir ma synthèse", "button");
+  soumettre.type = "submit";
+  const actions = element("div", undefined, "actions");
+  actions.append(soumettre);
+  form.append(precisions, sujetsPanel, erreur, actions);
+  form.addEventListener("submit", evenement => {
+    evenement.preventDefault();
+    if (!contientUnProjet(description, reponses)) {
+      erreur.textContent = "Ajoutez une description ou renseignez une précision sur votre projet.";
+      form.querySelector("#description-projet").focus();
+      return;
+    }
+    afficherResultat(true);
+  });
+  afficher(form, cibler);
+}
+
+async function charger() {
+  const depuisBouton = document.activeElement === reessayer;
+  reessayer.hidden = true;
+  chargement.removeAttribute("data-erreur");
+  chargement.textContent = "Chargement de la description de projet…";
+  try {
+    ({ projet: configuration, fiches } = await chargerProjet());
+  } catch {
+    chargement.textContent = "La description de projet est indisponible pour le moment.";
+    chargement.dataset.erreur = "";
+    reessayer.hidden = false;
+    return;
+  }
+  afficherFormulaire(depuisBouton);
+}
+
+export function initialiserProjet() {
+  reessayer.addEventListener("click", charger);
+  charger();
+}
