@@ -2,7 +2,7 @@ export const domaines = {
   M01: "Préparer votre organisation à l’IA",
   M02: "Faire évoluer les pratiques et les compétences de vos équipes",
   M03: "Optimiser et automatiser vos processus",
-  M04: "Concevoir et intégrer des solutions numériques adaptées"
+  M04: "Concevoir des applications et des systèmes intelligents"
 };
 
 export const typesMissions = {
