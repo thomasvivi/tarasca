@@ -1,0 +1,87 @@
+{
+  "exemple": "Nous sommes une entreprise de maintenance de 35 salariés. Nous utilisons plusieurs fichiers Excel pour suivre nos interventions. Nous rencontrons régulièrement des problèmes de ressaisie et certaines prestations ne sont pas facturées.",
+  "champs": [
+    {
+      "id": "secteur",
+      "titre": "Secteur d’activité",
+      "rubrique": "contexte"
+    },
+    {
+      "id": "taille",
+      "titre": "Taille de l’organisation",
+      "rubrique": "contexte"
+    },
+    {
+      "id": "service",
+      "titre": "Service concerné",
+      "rubrique": "contexte"
+    },
+    {
+      "id": "difficulte",
+      "titre": "Difficulté rencontrée",
+      "rubrique": "preoccupations"
+    },
+    {
+      "id": "outils",
+      "titre": "Outils actuellement utilisés",
+      "rubrique": "contexte"
+    },
+    {
+      "id": "frequence",
+      "titre": "Fréquence du problème",
+      "rubrique": "preoccupations"
+    },
+    {
+      "id": "consequences",
+      "titre": "Conséquences sur l’activité",
+      "rubrique": "preoccupations"
+    },
+    {
+      "id": "resultat",
+      "titre": "Résultat attendu",
+      "rubrique": "preoccupations"
+    },
+    {
+      "id": "contraintes",
+      "titre": "Contraintes particulières",
+      "rubrique": "contexte"
+    },
+    {
+      "id": "echeance",
+      "titre": "Échéance éventuelle",
+      "rubrique": "contexte"
+    },
+    {
+      "id": "divergences",
+      "titre": "Points de vue différents à examiner",
+      "rubrique": "aApprofondir"
+    }
+  ],
+  "sujets": [
+    {
+      "domaine": "M01",
+      "titre": "Cadrer les usages de l’IA",
+      "action": "Choisir un usage et noter ce qu’il doit améliorer, les risques à vérifier et les règles déjà en place.",
+      "exemple": "15"
+    },
+    {
+      "domaine": "M02",
+      "titre": "Développer les compétences et accompagner les équipes",
+      "action": "Choisir une situation de travail et repérer avec l’équipe ce qu’elle sait déjà faire et ce qu’elle souhaite apprendre.",
+      "exemple": "08"
+    },
+    {
+      "domaine": "M03",
+      "titre": "Fiabiliser les données, les outils ou les processus",
+      "action": "Rejouer un dossier récent avec les outils existants et repérer la première ressaisie, erreur ou donnée manquante.",
+      "exemple": "12"
+    },
+    {
+      "domaine": "M04",
+      "titre": "Concevoir une application ou un service",
+      "action": "Décrire le résultat minimal attendu et vérifier si un réglage ou une solution existante permet déjà de l’atteindre.",
+      "exemple": "20"
+    }
+  ],
+  "actionGenerale": "Choisir une situation de travail récente, décrire les étapes et vérifier les réglages disponibles dans les outils que vous utilisez déjà."
+}

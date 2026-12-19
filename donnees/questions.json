@@ -1,5 +1,5 @@
 {
-  "choixIncertain": "Je ne sais pas encore",
+  "choixIncertain": "Je ne sais pas encore par où commencer",
   "reponses": {
     "oui": "Oui",
     "partiel": "En partie",
@@ -71,6 +71,62 @@
       "domaine": "M02",
       "verification": "Faire rejouer un dossier par un collègue et relever les points à documenter.",
       "exemple": "16"
+    },
+    {
+      "id": "I",
+      "situation": "Définir un cadre d’usage de l’IA",
+      "question": "Avez-vous défini les règles d’utilisation de l’IA dans votre organisation ?",
+      "domaine": "M01",
+      "verification": "Lister les usages autorisés, les données à protéger et la personne qui valide les exceptions.",
+      "exemple": "02"
+    },
+    {
+      "id": "J",
+      "situation": "Préparer les compétences de demain",
+      "question": "Avez-vous identifié les compétences dont vos équipes auront besoin demain ?",
+      "domaine": "M02",
+      "verification": "Choisir un métier, comparer ses tâches actuelles et futures, puis repérer les compétences à développer.",
+      "exemple": "08"
+    },
+    {
+      "id": "K",
+      "situation": "Accompagner l’évolution des pratiques",
+      "question": "Vos salariés sont-ils accompagnés dans l’évolution de leurs pratiques professionnelles ?",
+      "domaine": "M02",
+      "verification": "Rejouer avec l’équipe une situation de travail qui a changé et noter où un appui serait utile.",
+      "exemple": "14"
+    },
+    {
+      "id": "L",
+      "situation": "Repérer les activités susceptibles d’évoluer",
+      "question": "Savez-vous quelles activités pourraient évoluer avec l’automatisation ?",
+      "domaine": "M01",
+      "verification": "Cartographier une activité récurrente, puis repérer les exceptions et les décisions qui doivent rester humaines.",
+      "exemple": "15"
+    },
+    {
+      "id": "M",
+      "situation": "Anticiper les conséquences de l’IA",
+      "question": "Avez-vous identifié les conséquences possibles de l’IA sur votre activité ?",
+      "domaine": "M01",
+      "verification": "Choisir un processus métier et décrire avec l’équipe ce qui pourrait changer, ainsi que les effets à vérifier.",
+      "exemple": "17"
+    },
+    {
+      "id": "N",
+      "situation": "Vérifier les données d’une décision",
+      "question": "Pouvez-vous retrouver les sources et les règles de calcul derrière les données qui guident vos décisions ?",
+      "domaine": "M03",
+      "verification": "Suivre un indicateur jusqu’à ses sources et vérifier sa définition avec les personnes qui l’utilisent.",
+      "exemple": "17"
+    },
+    {
+      "id": "O",
+      "situation": "Faire évoluer les outils en place",
+      "question": "Vos outils actuels permettent-ils de réaliser la tâche avec des règles fiables et sans contournement manuel ?",
+      "domaine": "M03",
+      "verification": "Rejouer une tâche avec votre outil actuel et vérifier ses réglages ou ses fonctions d’import avant d’envisager un remplacement.",
+      "exemple": "12"
     }
   ],
   "relance": {
@@ -90,5 +146,69 @@
   "accord": {
     "question": "Les personnes concernées s’accordent-elles sur le résultat attendu ?",
     "precision": "Quelles sont les deux versions à clarifier ?"
-  }
+  },
+  "preoccupations": [
+    {
+      "id": "preparer-ia",
+      "titre": "Préparer mon organisation à l’intelligence artificielle",
+      "questions": [
+        "A",
+        "I"
+      ]
+    },
+    {
+      "id": "competences",
+      "titre": "Développer les compétences de mes équipes",
+      "questions": [
+        "J",
+        "K"
+      ]
+    },
+    {
+      "id": "processus",
+      "titre": "Gagner du temps et simplifier mes processus",
+      "questions": [
+        "D",
+        "L"
+      ]
+    },
+    {
+      "id": "donnees",
+      "titre": "Fiabiliser mes données et mes décisions",
+      "questions": [
+        "C",
+        "N"
+      ]
+    },
+    {
+      "id": "outils",
+      "titre": "Améliorer mes outils existants",
+      "questions": [
+        "O"
+      ]
+    },
+    {
+      "id": "application",
+      "titre": "Concevoir une nouvelle application ou un nouveau service",
+      "questions": [
+        "G"
+      ]
+    },
+    {
+      "id": "anticiper",
+      "titre": "Anticiper l’évolution de mon activité et de mes métiers",
+      "questions": [
+        "M",
+        "L",
+        "J"
+      ]
+    },
+    {
+      "id": "transmettre",
+      "titre": "Préserver et transmettre les connaissances",
+      "questions": [
+        "H"
+      ]
+    }
+  ]
 }

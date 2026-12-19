@@ -8,7 +8,11 @@ function difficulte(reponse) {
 }
 
 export function situationsRetenues(questions, selection) {
-  return questions.situations.filter(situation => selection.includes(situation.id));
+  const ids = new Set(selection);
+  for (const theme of questions.preoccupations) {
+    if (ids.has(theme.id)) theme.questions.forEach(id => ids.add(id));
+  }
+  return questions.situations.filter(situation => ids.has(situation.id));
 }
 
 function situationsARelancer(questions, selection, reponses) {
@@ -19,10 +23,46 @@ function situationsARelancer(questions, selection, reponses) {
 export function parcours(questions, selection, reponses) {
   const etapes = situationsRetenues(questions, selection).map(situation => situation.id);
   if (situationsARelancer(questions, selection, reponses).length &&
-      !selection.includes(questions.relance.reutiliser)) etapes.push(RELANCE);
+      !etapes.includes(questions.relance.reutiliser)) etapes.push(RELANCE);
   if (selection.includes(INCERTAIN)) etapes.push(CONTEXTE, ACCORD);
   else etapes.push(ACCORD, CONTEXTE);
   return etapes;
+}
+
+export function contientUnProjet(description, reponses) {
+  return Boolean(description.trim() || Object.values(reponses).some(valeur => valeur.trim()));
+}
+
+// La description est reprise telle quelle. Seuls les sujets cochés orientent les pistes et les exemples.
+export function evaluerProjet(configuration, description, reponses, sujetsChoisis) {
+  const resultat = {
+    contexte: [], preoccupations: [], pistes: [], actions: [], aApprofondir: [], exemples: [],
+    bilan: ""
+  };
+  if (description.trim()) resultat.contexte.push(description.trim());
+
+  const manquants = [];
+  for (const { id, titre, rubrique } of configuration.champs) {
+    const valeur = reponses[id]?.trim();
+    if (valeur) resultat[rubrique].push(titre + " — " + valeur);
+    else if (rubrique !== "aApprofondir") manquants.push(titre.toLocaleLowerCase("fr"));
+  }
+  if (manquants.length) resultat.aApprofondir.push(
+    "Précisions à compléter si utile, en tenant compte de votre description (" + manquants.join(", ") + ")."
+  );
+
+  const sujets = configuration.sujets.filter(sujet => sujetsChoisis.includes(sujet.domaine));
+  for (const sujet of sujets) {
+    resultat.pistes.push({ domaine: sujet.domaine, motifs: ["Vous avez choisi d’examiner ce sujet dans votre projet."] });
+    resultat.preoccupations.push(sujet.titre);
+    resultat.actions.push(sujet.action);
+    resultat.exemples.push({ id: sujet.exemple, domaine: sujet.domaine });
+  }
+  if (!sujets.length) {
+    resultat.bilan = "Vous pouvez préciser votre besoin en partant d’un cas réel. Les pistes de mission s’affichent lorsque vous choisissez un sujet à examiner.";
+    resultat.actions.push(configuration.actionGenerale);
+  }
+  return resultat;
 }
 
 export function evaluer(questions, selection, reponses) {
@@ -57,7 +97,7 @@ export function evaluer(questions, selection, reponses) {
 
   // La relance ne compte que si une difficulté D, E ou F reste présente.
   // Lorsque G est retenue, sa propre réponse et sa vérification couvrent déjà la relance.
-  if (concernes.length && !selection.includes(reutilisee.id)) {
+  if (concernes.length && !retenues.includes(reutilisee)) {
     examiner({
       ...reutilisee, id: RELANCE, situation: "Vérifier les outils en place",
       question: questions.relance.question

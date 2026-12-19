@@ -5,6 +5,22 @@ export const domaines = {
   M04: "Conception et intégration de solutions"
 };
 
+export const typesMissions = {
+  exemple: "Exemple de mission",
+  demonstrateur: "Démonstrateur fonctionnel",
+  realisation: "Réalisation client"
+};
+
+export function lienRessource(chemin) {
+  if (!texte(chemin)) return null;
+  try {
+    const url = new URL(chemin, new URL("../", import.meta.url));
+    return ["https:", "http:"].includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export function element(balise, texte, classe) {
   const noeud = document.createElement(balise);
   if (texte !== undefined) noeud.textContent = texte;
@@ -33,6 +49,13 @@ export function validerMissions(fiches) {
     Array.isArray(fiche.domaines) && fiche.domaines.length && uniques(fiche.domaines) &&
     fiche.domaines.every(domaine => Object.hasOwn(domaines, domaine)) &&
     champs.every(champ => texte(fiche[champ])) &&
+    (!Object.hasOwn(fiche, "type") || Object.hasOwn(typesMissions, fiche.type)) &&
+    ["secteurs", "thematiques"].every(cle => !Object.hasOwn(fiche, cle) ||
+      Array.isArray(fiche[cle]) && fiche[cle].every(texte)) &&
+    (!Object.hasOwn(fiche, "benefice") || typeof fiche.benefice === "string") &&
+    (fiche.lienDemonstration == null || lienRessource(fiche.lienDemonstration)) &&
+    (!Object.hasOwn(fiche, "sources") || Array.isArray(fiche.sources) &&
+      fiche.sources.every(source => source && texte(source.titre) && lienRessource(source.url))) &&
     (!Object.hasOwn(fiche, "schema") || Array.isArray(fiche.schema) &&
       fiche.schema.length >= 3 && fiche.schema.length <= 4 && fiche.schema.every(texte)) &&
     (!Object.hasOwn(fiche, "comparaison") || fiche.comparaison === true && fiche.schema?.length === 3)
@@ -55,7 +78,14 @@ export function validerQuestions(questions, fiches) {
     throw new Error("Situations du questionnaire invalides");
   }
   const ids = new Set(questions.situations.map(situation => situation.id));
-  const { relance, accord } = questions;
+  const { relance, accord, preoccupations } = questions;
+  if (!Array.isArray(preoccupations) || !preoccupations.length || !preoccupations.every(theme =>
+    theme && typeof theme.id === "string" && /^[a-z][a-z-]*$/.test(theme.id) && texte(theme.titre) &&
+    Array.isArray(theme.questions) && theme.questions.length && uniques(theme.questions) &&
+    theme.questions.every(id => ids.has(id))
+  ) || !uniques(preoccupations.map(theme => theme.id))) {
+    throw new Error("Préoccupations du questionnaire invalides");
+  }
   if (!texte(relance?.question) || !ids.has(relance.reutiliser) || !Array.isArray(relance.apres) ||
     !uniques(relance.apres) || !relance.apres.every(id => ids.has(id) && id !== relance.reutiliser) ||
     !relance.exemples || !Object.entries(relance.exemples).every(([id, exemple]) =>
@@ -64,6 +94,28 @@ export function validerQuestions(questions, fiches) {
     throw new Error("Relances du questionnaire invalides");
   }
   return questions;
+}
+
+export function validerProjet(projet, fiches) {
+  const ids = new Set(fiches.map(fiche => fiche.id));
+  const rubriques = ["contexte", "preoccupations", "aApprofondir"];
+  if (!texte(projet?.exemple) || !texte(projet.actionGenerale) ||
+    !Array.isArray(projet.champs) || !projet.champs.length || !projet.champs.every(champ =>
+      champ && typeof champ.id === "string" && /^[a-z][a-z-]*$/.test(champ.id) &&
+      texte(champ.titre) && rubriques.includes(champ.rubrique)
+    ) || !uniques(projet.champs.map(champ => champ.id)) ||
+    !Array.isArray(projet.sujets) || !projet.sujets.length || !projet.sujets.every(sujet =>
+      sujet && Object.hasOwn(domaines, sujet.domaine) && texte(sujet.titre) &&
+      texte(sujet.action) && ids.has(sujet.exemple)
+    ) || !uniques(projet.sujets.map(sujet => sujet.domaine))) {
+    throw new Error("Champs du parcours projet invalides");
+  }
+  return projet;
+}
+
+export async function chargerProjet() {
+  const [projet, fiches] = await Promise.all([lireJSON("projet"), chargerMissions()]);
+  return { projet: validerProjet(projet, fiches), fiches };
 }
 
 export async function chargerMissions() {
