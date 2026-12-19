@@ -1,0 +1,22 @@
+{
+  "M01": {
+    "titre": "Préparer votre organisation à l’IA",
+    "introduction": "Vous envisagez d’utiliser l’IA ou souhaitez mieux cadrer des usages existants. Nous examinons les tâches, les données et les règles avec vos équipes pour choisir des usages utiles et maîtriser leurs risques."
+  },
+  "M02": {
+    "titre": "Former et accompagner vos équipes",
+    "introduction": "Vos équipes doivent s’adapter à de nouveaux outils ou transmettre un savoir-faire. Nous partons de situations de travail pour développer les compétences, aider à traiter les exceptions et renforcer l’autonomie."
+  },
+  "M03": {
+    "titre": "Optimiser et automatiser vos processus",
+    "introduction": "Recopies, écarts de chiffres ou oublis de facturation font perdre du temps et fragilisent le suivi. Nous vérifions d’abord vos outils actuels, puis ciblons les étapes à fiabiliser ou à automatiser."
+  },
+  "M04": {
+    "titre": "Concevoir et intégrer des solutions",
+    "introduction": "Un outil existant ne couvre pas un besoin métier ou vous souhaitez proposer un nouveau service. Nous étudions sa faisabilité, comparons les options et développons la solution lorsqu’elle apporte une valeur utile."
+  },
+  "combines": {
+    "titre": "Projets combinés",
+    "introduction": "Certains besoins mobilisent plusieurs expertises. Ces exemples montrent comment articuler conseil, formation et ingénierie autour d’un même problème, en avançant par étapes."
+  }
+}

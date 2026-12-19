@@ -1,15 +1,16 @@
 import { domaines, element, lienFiche } from "./donnees.js";
 import { bouton, champ } from "./formulaires.js";
+import { contactDisponible } from "./contact.js";
 
 const titre = "Votre situation et vos pistes d’amélioration";
 const mention = "Cette synthèse est indicative. Elle constitue une première réflexion à approfondir avec vos équipes ou avec notre cabinet.";
 const rubriques = {
-  contexte: ["Votre contexte", "Vous n’avez pas ajouté de contexte libre."],
-  preoccupations: ["Vos préoccupations", "Vous n’avez pas indiqué d’objectif ou de difficulté spécifique."],
-  pistes: ["Les pistes à explorer", "Aucune piste de mission à proposer pour le moment."],
-  actions: ["Les premières actions envisageables", "Aucune action prioritaire ne ressort de vos réponses."],
-  aApprofondir: ["Les points à approfondir", "Aucune précision à ajouter pour le moment."],
-  exemples: ["Les exemples de missions associés", "Aucun exemple associé à votre synthèse pour le moment."]
+  contexte: "Votre situation",
+  preoccupations: "Vos objectifs",
+  pistes: "Les pistes à explorer",
+  actions: "Les premières actions possibles",
+  aApprofondir: "Les points à approfondir",
+  exemples: "Les missions susceptibles de vous intéresser"
 };
 
 function liste(contenu) {
@@ -23,9 +24,8 @@ function liste(contenu) {
 }
 
 function sectionResultat(id, items) {
-  const [titreRubrique, vide] = rubriques[id];
   const section = element("section", undefined, "result-block");
-  section.append(element("h3", titreRubrique), items.length ? liste(items) : element("p", vide));
+  section.append(element("h3", rubriques[id]), liste(items));
   return section;
 }
 
@@ -56,10 +56,10 @@ function construireTexte(resultat, exemples) {
       [domaines[domaine], ...motifs.map(motif => "  • " + motif)].join("\n")),
     exemples: exemples.map(exemple => exemple.titre)
   };
-  const sections = Object.entries(rubriques).map(([id, [titreRubrique, vide]]) =>
-    titreRubrique + "\n" + (valeurs[id].length ? valeurs[id].map(valeur => "• " + valeur).join("\n") : vide)
+  const sections = Object.entries(rubriques).flatMap(([id, titreRubrique]) =>
+    valeurs[id].length ? [titreRubrique + "\n" + valeurs[id].map(valeur => "• " + valeur).join("\n")] : []
   );
-  return [...sections, resultat.bilan, mention].filter(Boolean).join("\n\n");
+  return [resultat.bilan, ...sections, mention].filter(Boolean).join("\n\n");
 }
 
 export function mettreAJourImpression() {
@@ -81,7 +81,7 @@ async function copier(zone, editeur, info) {
   }
 }
 
-export function dessinerSynthese({ resultat, fiches, brouillon, modifier, recommencer, actualiser }) {
+export function dessinerSynthese({ resultat, fiches, brouillon, modifier, preciser, recommencer, actualiser }) {
   const exemples = exemplesLies(resultat.exemples, fiches);
   const proposition = construireTexte(resultat, exemples);
   const modifie = brouillon.texte !== undefined && brouillon.texte !== brouillon.proposition;
@@ -93,16 +93,19 @@ export function dessinerSynthese({ resultat, fiches, brouillon, modifier, recomm
 
   const vue = element("div");
   vue.append(element("h2", titre));
-  if (resultat.bilan) vue.append(element("p", resultat.bilan, "intro-question"));
-  vue.append(
-    sectionResultat("contexte", resultat.contexte),
-    sectionResultat("preoccupations", resultat.preoccupations),
-    sectionResultat("pistes", resultat.pistes.map(vuePiste)),
-    sectionResultat("actions", resultat.actions),
-    sectionResultat("aApprofondir", resultat.aApprofondir),
-    sectionResultat("exemples", exemples.map(exemple => exemple.lien)),
-    element("p", mention, "synthese-mention")
-  );
+  if (resultat.bilan) {
+    const bilan = element("div", undefined, "bilan-synthese");
+    bilan.append(element("p", resultat.bilan));
+    if (preciser && ["besoin-libre", "a-preciser"].includes(resultat.etat)) {
+      bilan.append(bouton("Choisir les sujets à approfondir", preciser, "button secondary"));
+    }
+    vue.append(bilan);
+  }
+  const contenu = { ...resultat, pistes: resultat.pistes.map(vuePiste), exemples: exemples.map(exemple => exemple.lien) };
+  for (const id of Object.keys(rubriques)) {
+    if (contenu[id].length) vue.append(sectionResultat(id, contenu[id]));
+  }
+  vue.append(element("p", mention, "synthese-mention"));
 
   const editeur = element("details", undefined, "result-editor");
   editeur.append(element("summary", "Modifier ma synthèse"));
@@ -125,11 +128,6 @@ export function dessinerSynthese({ resultat, fiches, brouillon, modifier, recomm
 
   const info = element("p", undefined, "summary-message");
   info.setAttribute("role", "status");
-  const contact = element("a", "Échanger avec le cabinet", "button secondary");
-  contact.append(element("span", " (nouvel onglet)", "sr-only"));
-  contact.href = "../#contact";
-  contact.target = "_blank";
-  contact.rel = "noopener";
   const actions = element("div", undefined, "actions");
   actions.append(
     bouton("Modifier mes réponses", modifier),
@@ -137,10 +135,17 @@ export function dessinerSynthese({ resultat, fiches, brouillon, modifier, recomm
     bouton("Enregistrer ma synthèse en PDF", () => {
       mettreAJourImpression();
       window.print();
-    }),
-    contact,
-    bouton("Recommencer", recommencer)
+    })
   );
+  if (contactDisponible) {
+    const contact = element("a", "Échanger avec le cabinet", "button secondary");
+    contact.append(element("span", " (nouvel onglet)", "sr-only"));
+    contact.href = "../#contact";
+    contact.target = "_blank";
+    contact.rel = "noopener";
+    actions.append(contact);
+  }
+  actions.append(bouton("Recommencer", recommencer));
   vue.append(editeur, actions,
     element("p", "Dans la fenêtre d’impression, choisissez « Enregistrer en PDF ».", "export-note"),
     info);

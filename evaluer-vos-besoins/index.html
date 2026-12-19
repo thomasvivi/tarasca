@@ -15,12 +15,13 @@
   <header class="site-header">
     <div class="wrap site-bar">
       <a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a>
-      <nav aria-label="Navigation principale">
+      <button class="menu-toggle" type="button" aria-label="Menu principal" aria-controls="menu-principal" aria-expanded="false" hidden><svg class="icone menu-ouvrir" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#menu"/></svg><svg class="icone menu-fermer" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#fermer"/></svg></button>
+      <nav id="menu-principal" aria-label="Navigation principale">
         <a href="../">Accueil</a>
         <a href="../missions/">Nos missions</a>
         <a href="../methode/">Notre méthode</a>
         <a href="../evaluer-vos-besoins/" aria-current="page" class="button nav-action">Évaluer vos besoins</a>
-        <a class="nav-contact" href="../#contact">Échanger avec nous</a>
+        <a class="nav-contact" href="../#contact" data-contact-link hidden>Échanger avec nous</a>
       </nav>
     </div>
   </header>
@@ -34,7 +35,7 @@
     <nav id="modes-evaluation" class="wrap modes-evaluation" aria-label="Choisir un mode d’évaluation">
       <a href="?mode=exploration" data-mode="exploration" aria-current="page">Explorer mes besoins</a>
       <a href="?mode=projet" data-mode="projet">Décrire mon projet</a>
-      <a class="text-link" href="../missions/">Découvrir nos missions <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="../missions/">Découvrir nos missions <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#fleche-droite"/></svg></a>
     </nav>
     <div class="wrap questionnaire">
       <aside class="question-aside">
@@ -62,8 +63,8 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-bar">
-      <div><a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a><p>Conseil, formation et ingénierie. En Occitanie et à distance en France.</p></div>
-      <div class="footer-links"><a href="../#contact">Échanger avec nous</a><a href="../confidentialite/">Confidentialité</a></div>
+      <div><a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a><p>Conseil, formation et ingénierie.<span data-zone-intervention></span></p></div>
+      <div class="footer-links"><a href="../#contact" data-contact-link hidden>Échanger avec nous</a><a href="../confidentialite/">Confidentialité</a></div>
     </div>
   </footer>
 </body>

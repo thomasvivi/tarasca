@@ -10,11 +10,39 @@
     "intervention": "Nous rapprochons les deux messages et présentons les versions au gestionnaire. Après confirmation, un seul import est préparé.",
     "livrable": "Un rapport journalier automatique sépare les commandes traitées des anomalies à vérifier.",
     "verification": "En rejouant les deux messages, le gestionnaire retrouve une seule commande de trois cartons de douze.",
-    "schema": [
-      "Bon PDF · 48 filtres",
-      "Courriel · 36 filtres",
-      "Le gestionnaire confirme 36",
-      "Un seul import · 3 cartons"
+    "schema": {
+      "type": "processus",
+      "etapes": [
+        "Bon PDF · 48 filtres",
+        "Courriel · 36 filtres",
+        "Le gestionnaire confirme 36",
+        "Un seul import · 3 cartons"
+      ]
+    },
+    "resume": "Des commandes corrigées par courriel peuvent être saisies deux fois.",
+    "picto": "documents",
+    "preoccupations": [
+      "processus",
+      "donnees"
+    ],
+    "questions": [
+      "D"
+    ],
+    "benefices": [
+      {
+        "titre": "Erreurs évitées",
+        "texte": "Un identifiant de commande commun aide à repérer et écarter un doublon."
+      },
+      {
+        "titre": "Temps libéré",
+        "texte": "Le contrôle cible les corrections et les exceptions."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Cas publié par Esker · FUCHS et le traitement des commandes reçues par courriel (PDF)",
+        "url": "https://cloud.esker.fr/fm/others/fr-esker-cas-client-fuchs-lubrifiants-demandes-commandes-clients-web.pdf#page=2"
+      }
     ]
   },
   {
@@ -27,7 +55,29 @@
     "situation": "Un avis rectificatif déplace la visite obligatoire d’un chantier. La synthèse confond l’heure limite de dépôt avec l’ouverture des offres.",
     "intervention": "Sur des dossiers clos, le chargé d’affaires compare sa lecture avec celle de l’IA et mesure le temps de vérification.",
     "livrable": "Un relevé des modifications indique la pièce, la page et la date remplacée.",
-    "verification": "Le chargé d’affaires retrouve chaque échéance critique dans l’avis et décide si l’assistance est assez fiable."
+    "verification": "Le chargé d’affaires retrouve chaque échéance critique dans l’avis et décide si l’assistance est assez fiable.",
+    "resume": "Un avis rectificatif déplace une échéance essentielle d’un appel d’offres.",
+    "picto": "recherche",
+    "preoccupations": [
+      "preparer-ia",
+      "donnees"
+    ],
+    "questions": [
+      "S",
+      "I"
+    ],
+    "benefices": [
+      {
+        "titre": "Réduction des risques",
+        "texte": "Les dates à vérifier restent reliées aux documents qui les justifient."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Avis officiel · BOAMP, visite obligatoire et échéances rectifiées à Achenheim (p. 5–6, PDF)",
+        "url": "https://www.boamp.fr/telechargements/FILES/PDF/2026/12/26-122085.pdf#page=5"
+      }
+    ]
   },
   {
     "id": "03",
@@ -39,7 +89,41 @@
     "situation": "Une agence compte trois interventions sur un même dossier. Son tableau de bord surestime le nombre de dossiers clôturés.",
     "intervention": "En atelier, les responsables relient les tables dans Power BI, définissent le taux de clôture et construisent une vue par agence.",
     "livrable": "Chaque participant repart avec un rapport actualisable et les définitions de ses indicateurs.",
-    "verification": "Sur les données du mois suivant, il retrouve le taux à partir des lignes sources et ne compte le dossier qu’une fois. Chaque responsable valide les chiffres de son agence avant de les partager."
+    "verification": "Sur les données du mois suivant, il retrouve le taux à partir des lignes sources et ne compte le dossier qu’une fois. Chaque responsable valide les chiffres de son agence avant de les partager.",
+    "resume": "Plusieurs interventions sur un même dossier faussent le tableau de bord.",
+    "picto": "graphique",
+    "preoccupations": [
+      "competences",
+      "donnees"
+    ],
+    "questions": [
+      "T"
+    ],
+    "benefices": [
+      {
+        "titre": "Développement des compétences",
+        "texte": "L’équipe apprend à construire le tableau et à expliquer le calcul."
+      },
+      {
+        "titre": "Amélioration de la qualité",
+        "texte": "Un dossier est compté une seule fois selon la définition retenue."
+      }
+    ],
+    "schema": {
+      "type": "processus",
+      "etapes": [
+        "Observer les pratiques",
+        "Apprendre sur un dossier réel",
+        "Tester avec un collègue",
+        "Expliquer le résultat en autonomie"
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Guide Microsoft · Compter les dossiers distincts dans Power BI",
+        "url": "https://learn.microsoft.com/fr-fr/dax/distinctcount-function-dax"
+      }
+    ]
   },
   {
     "id": "04",
@@ -51,7 +135,32 @@
     "situation": "Pour connaître la marge d’une commande, la direction doit ouvrir trois classeurs de ventes, d’achats et de transport.",
     "intervention": "Nous installons un assistant local qui consulte les fichiers en lecture seule. Une fonction vérifiée regroupe les frais par commande et calcule la marge.",
     "livrable": "La réponse présente les postes retenus, les montants manquants et les lignes sources.",
-    "verification": "Le responsable peut refaire le calcul et vérifier que les frais de transport communs aux deux articles ne sont comptés qu’une fois. Il décide s’il peut utiliser la marge dans son bilan."
+    "verification": "Le responsable peut refaire le calcul et vérifier que les frais de transport communs aux deux articles ne sont comptés qu’une fois. Il décide s’il peut utiliser la marge dans son bilan.",
+    "resume": "Trois classeurs doivent être consultés pour calculer la marge d’une commande.",
+    "picto": "tableaux",
+    "preoccupations": [
+      "outils",
+      "donnees"
+    ],
+    "questions": [
+      "N"
+    ],
+    "benefices": [
+      {
+        "titre": "Temps libéré",
+        "texte": "Les données utiles sont rassemblées au même endroit."
+      },
+      {
+        "titre": "Autonomie",
+        "texte": "Le responsable peut refaire le calcul à partir des sources."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Documentation Ollama · Confier un calcul à une fonction appelée par le modèle (anglais)",
+        "url": "https://docs.ollama.com/capabilities/tool-calling"
+      }
+    ]
   },
   {
     "id": "07",
@@ -65,7 +174,45 @@
     "situation": "Un prospect écrit deux fois sous des noms commerciaux différents. Plusieurs sociétés portent un nom proche.",
     "intervention": "Nous rapprochons les demandes. Un agent consulte les sources autorisées pour retrouver le SIREN et le dernier bilan public disponible.",
     "livrable": "Une fiche indique les sources, leur date, les homonymies et les informations introuvables.",
-    "verification": "Le commercial vérifie l’identité avant de décider s’il souhaite prendre contact. Aucun message ne part automatiquement."
+    "verification": "Le commercial vérifie l’identité avant de décider s’il souhaite prendre contact. Aucun message ne part automatiquement.",
+    "resume": "Deux demandes peuvent désigner le même prospect, alors que des sociétés portent des noms proches.",
+    "picto": "dossier",
+    "preoccupations": [
+      "processus",
+      "donnees"
+    ],
+    "questions": [
+      "U"
+    ],
+    "benefices": [
+      {
+        "titre": "Erreurs évitées",
+        "texte": "Les correspondances incertaines sont signalées avant tout rapprochement."
+      },
+      {
+        "titre": "Temps libéré",
+        "texte": "Les sources et les informations manquantes sont regroupées dans une fiche."
+      }
+    ],
+    "schema": {
+      "type": "processus",
+      "etapes": [
+        "Demande entrante",
+        "Recherche et rapprochement des informations",
+        "Fiche de qualification",
+        "Décision du commercial"
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Cas publié par Pipedrive · Comment AGILiCOM qualifie ses prospects",
+        "url": "https://www.pipedrive.com/fr/case-studies/etude-de-cas-agilicom"
+      },
+      {
+        "titre": "Service public · Rechercher et identifier une entreprise par son SIREN",
+        "url": "https://recherche-entreprises.api.gouv.fr/docs/"
+      }
+    ]
   },
   {
     "id": "08",
@@ -77,7 +224,36 @@
     "situation": "Depuis que l’IA prépare les réponses courantes, les salariés traitent surtout les dossiers difficiles. Le manager manque de repères pour répartir la charge.",
     "intervention": "Avec les salariés, nous observons une journée de travail et identifions les tâches déplacées. L’équipe s’entraîne sur un cas délicat.",
     "livrable": "Une fiche précise ce que chacun vérifie et quand solliciter un collègue.",
-    "verification": "Après quelques semaines, les salariés et leur manager réexaminent les exceptions et ajustent la répartition du travail."
+    "verification": "Après quelques semaines, les salariés et leur manager réexaminent les exceptions et ajustent la répartition du travail.",
+    "resume": "Après l’adoption de l’IA, les salariés traitent surtout les dossiers difficiles.",
+    "picto": "equipe",
+    "preoccupations": [
+      "competences",
+      "anticiper"
+    ],
+    "questions": [
+      "K"
+    ],
+    "benefices": [
+      {
+        "titre": "Développement des compétences",
+        "texte": "Les salariés acquièrent des repères pour traiter les exceptions."
+      },
+      {
+        "titre": "Amélioration de la qualité",
+        "texte": "L’équipe clarifie les cas à traiter seule et ceux à transmettre."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Témoignages Anact · Comment quatre établissements ont accompagné un changement numérique",
+        "url": "https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages"
+      },
+      {
+        "titre": "Guide Aract Occitanie · Les étapes d’un projet numérique",
+        "url": "https://www.anact.fr/quelques-cles-pour-reussir-votre-projet-numerique"
+      }
+    ]
   },
   {
     "id": "09",
@@ -90,12 +266,40 @@
     "intervention": "Nous clarifions la différence entre taux de marge et taux de marque. L’IA prépare le texte et une formule contrôlée calcule le prix.",
     "livrable": "Un classeur de contrôle accompagne la fiche des règles de calcul.",
     "verification": "Le responsable retrouve 10 000 € HT et peut expliquer les 400 € d’écart avant de signer.",
-    "schema": [
-      "Coût · 8 000 € HT",
-      "Marge de 20 % du coût · 9 600 €",
-      "Marque de 20 % du prix · 10 000 €"
+    "schema": {
+      "type": "comparaison",
+      "etapes": [
+        "Coût · 8 000 € HT",
+        "Marge de 20 % du coût · 9 600 €",
+        "Marque de 20 % du prix · 10 000 €"
+      ]
+    },
+    "resume": "Un devis préparé par l’IA paraît cohérent, mais sa marge mérite d’être recalculée.",
+    "picto": "calcul",
+    "preoccupations": [
+      "preparer-ia",
+      "donnees"
     ],
-    "comparaison": true
+    "questions": [
+      "N",
+      "I"
+    ],
+    "benefices": [
+      {
+        "titre": "Pertes financières potentiellement évitées",
+        "texte": "Le contrôle du taux retenu aide à repérer un prix sous-évalué avant la signature."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Repère comptable · Taux de marge et taux de marque, quelle différence ?",
+        "url": "https://www.compta-facile.com/taux-de-marge-taux-de-marque-definition-calcul/"
+      },
+      {
+        "titre": "Étude FinanceBench · Évaluer les réponses de l’IA à des questions financières (anglais)",
+        "url": "https://arxiv.org/abs/2311.11944"
+      }
+    ]
   },
   {
     "id": "10",
@@ -107,7 +311,36 @@
     "situation": "Sur le terrain, les chefs de site n’ont besoin de modifier que la date et le statut d’une intervention. Une mauvaise saisie peut écraser une formule.",
     "intervention": "Nous créons une vue web mobile limitée aux dossiers et champs autorisés, avec des alertes sur les dates incohérentes.",
     "livrable": "Un formulaire relié au planning conserve l’historique des modifications.",
-    "verification": "Si deux personnes modifient une même intervention, la seconde voit les versions et choisit la suite avant tout écrasement."
+    "verification": "Si deux personnes modifient une même intervention, la seconde voit les versions et choisit la suite avant tout écrasement.",
+    "resume": "Les chefs de site modifient un planning depuis le terrain et risquent d’écraser une formule.",
+    "picto": "planning",
+    "preoccupations": [
+      "outils",
+      "application"
+    ],
+    "questions": [
+      "F"
+    ],
+    "benefices": [
+      {
+        "titre": "Erreurs évitées",
+        "texte": "Les modifications restent limitées aux champs autorisés."
+      },
+      {
+        "titre": "Amélioration de la qualité",
+        "texte": "Les conflits de modification peuvent être signalés au moment de la saisie."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Documentation Microsoft · Lire et modifier un classeur via Microsoft Graph",
+        "url": "https://learn.microsoft.com/fr-fr/graph/api/resources/excel?view=graph-rest-1.0"
+      },
+      {
+        "titre": "Documentation Microsoft · Limites des modifications simultanées dans Excel Online",
+        "url": "https://learn.microsoft.com/fr-fr/connectors/excelonlinebusiness/"
+      }
+    ]
   },
   {
     "id": "11",
@@ -122,7 +355,34 @@
     "situation": "Dans le cas pédagogique ProdConnect, le chef d’atelier reçoit une alerte de maintenance. Faut-il inspecter la machine ou demander une mesure supplémentaire ?",
     "intervention": "Nous rapprochons les capteurs des incidents, regroupons les signaux et formons les équipes à examiner les incertitudes.",
     "livrable": "Un écran relie l’alerte aux mesures et aux consignes de sécurité qui priment sur le calcul économique.",
-    "verification": "Sur les données d’exercice, 11 des 23 alertes ont précédé une panne, 12 sont restées sans panne dans le délai étudié et 7 pannes ont échappé au dispositif. Le chef d’atelier décide de la suite selon les consignes de sécurité."
+    "verification": "Sur les données d’exercice, 11 des 23 alertes ont précédé une panne, 12 sont restées sans panne dans le délai étudié et 7 pannes ont échappé au dispositif. Le chef d’atelier décide de la suite selon les consignes de sécurité.",
+    "resume": "Une alerte de maintenance pose une question concrète : inspecter ou mesurer à nouveau ?",
+    "picto": "signal",
+    "preoccupations": [
+      "anticiper",
+      "donnees"
+    ],
+    "questions": [
+      "N",
+      "M"
+    ],
+    "benefices": [
+      {
+        "titre": "Réduction des risques",
+        "texte": "Le rapprochement des signaux aide à examiner les incertitudes avant une décision."
+      },
+      {
+        "titre": "Autonomie",
+        "texte": "Le chef d’atelier conserve la décision selon les consignes de sécurité."
+      }
+    ],
+    "mention": "Cas pédagogique",
+    "sources": [
+      {
+        "titre": "Cas industriel publié par IBM · Les inspections de Sund & Bælt et la maintenance prédictive",
+        "url": "https://www.ibm.com/fr-fr/case-studies/sund-and-baelt"
+      }
+    ]
   },
   {
     "id": "12",
@@ -135,11 +395,40 @@
     "intervention": "Nous automatisons l’import, le contrôle des colonnes et la préparation d’une alerte quand une source manque.",
     "livrable": "Le rapport indique les fichiers reçus et précise si le total est provisoire. Le responsable décide de la diffusion.",
     "verification": "Un collègue peut intégrer le fichier retardataire et relancer le rapport sans doubler les ventes.",
-    "schema": [
-      "Fichiers des agences",
-      "Contrôle des sources",
-      "Total complet ou provisoire",
-      "Le responsable décide de diffuser"
+    "schema": {
+      "type": "processus",
+      "etapes": [
+        "Fichiers des agences",
+        "Consolidation et contrôles",
+        "Rapport automatique",
+        "Validation et traitement des anomalies"
+      ]
+    },
+    "resume": "Un fichier d’agence manquant peut être confondu avec une journée sans vente.",
+    "picto": "graphique",
+    "preoccupations": [
+      "rapports",
+      "donnees",
+      "outils"
+    ],
+    "questions": [
+      "C"
+    ],
+    "benefices": [
+      {
+        "titre": "Temps libéré",
+        "texte": "L’import des ventes réduit les recopies."
+      },
+      {
+        "titre": "Amélioration de la qualité",
+        "texte": "Le rapport distingue une source manquante d’une source qui indique zéro vente."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Guide Microsoft · Combiner les fichiers d’un dossier avec Power Query",
+        "url": "https://learn.microsoft.com/fr-fr/power-query/combine-files-overview"
+      }
     ]
   },
   {
@@ -153,7 +442,38 @@
     "situation": "Des dossiers papier s’accumulent. Retrouver un montant oblige à feuilleter les archives avant de ressaisir la valeur dans Excel.",
     "intervention": "Sur un lot témoin, nous numérisons les pièces, reconnaissons les caractères et isolons les champs incertains pour relecture.",
     "livrable": "Un export vers Excel ou une base de données relie chaque valeur au document numérisé.",
-    "verification": "Le gestionnaire retrouve la pièce originale, valide la correction d’un montant illisible et vérifie qu’un second import ne crée aucun doublon."
+    "verification": "Le gestionnaire retrouve la pièce originale, valide la correction d’un montant illisible et vérifie qu’un second import ne crée aucun doublon.",
+    "resume": "Retrouver un montant dans des archives papier oblige à feuilleter les dossiers et à ressaisir la valeur.",
+    "picto": "archives",
+    "preoccupations": [
+      "processus",
+      "donnees",
+      "outils"
+    ],
+    "questions": [
+      "N",
+      "O"
+    ],
+    "benefices": [
+      {
+        "titre": "Temps libéré",
+        "texte": "La recherche commence dans les données extraites."
+      },
+      {
+        "titre": "Amélioration de la qualité",
+        "texte": "Chaque valeur peut être vérifiée dans la pièce source."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Cas publié par ABBYY · Gaches Chimie extrait les données des documents de réception",
+        "url": "https://www.abbyy.com/fr/customer-stories/gaches-chimie-numerise-les-documents-reception-fournisseur-pour-en-extraire-les-donnees-pertinentes-avec-abbyy-flexicapture/"
+      },
+      {
+        "titre": "Cas publié par ABBYY · Indexer un million de dossiers d’archives par reconnaissance de caractères (anglais)",
+        "url": "https://www.abbyy.com/customer-stories/automated-ocr-helps-pioneering-medical-archive-create-searchable-index-of-1000000-files/"
+      }
+    ]
   },
   {
     "id": "14",
@@ -165,7 +485,33 @@
     "situation": "Une IA transforme une date souhaitée par le client en engagement ferme de l’entreprise.",
     "intervention": "À partir de notes de rendez-vous anonymisées, les participants préparent un compte rendu et un courriel de suivi. Ils comparent chaque engagement aux propos consignés.",
     "livrable": "Une trame de rédaction et une grille de relecture restent à disposition de l’équipe.",
-    "verification": "Sur un nouveau dossier, le participant repère une remise inventée et reformule la date avant de décider de l’envoi."
+    "verification": "Sur un nouveau dossier, le participant repère une remise inventée et reformule la date avant de décider de l’envoi.",
+    "resume": "Un brouillon généré par l’IA transforme une date souhaitée en engagement ferme.",
+    "picto": "plume",
+    "preoccupations": [
+      "preparer-ia",
+      "competences"
+    ],
+    "questions": [
+      "I",
+      "K"
+    ],
+    "benefices": [
+      {
+        "titre": "Réduction des risques",
+        "texte": "La relecture repère les engagements que l’entreprise n’a pas pris."
+      },
+      {
+        "titre": "Développement des compétences",
+        "texte": "Les participants disposent d’une grille qu’ils peuvent réutiliser."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Article de presse · The Guardian, un chatbot d’Air Canada donne une information erronée (anglais)",
+        "url": "https://www.theguardian.com/world/2024/feb/16/air-canada-chatbot-lawsuit"
+      }
+    ]
   },
   {
     "id": "15",
@@ -178,7 +524,32 @@
     "situation": "Une direction envisage des licences IA pour toute l’équipe. Elle veut connaître le coût réel par tâche réussie.",
     "intervention": "Nous comparons les outils existants, les abonnements, la facturation à l’usage et une option locale si elle est pertinente. Nous incluons les corrections et le temps de relecture.",
     "livrable": "Un tableau de suivi sépare dépenses, économies constatées, heures libérées et pertes potentiellement évitées. Il prévoit des alertes budgétaires.",
-    "verification": "La direction peut expliquer quels usages justifient un abonnement et décider de conserver, réduire ou arrêter la dépense."
+    "verification": "La direction peut expliquer quels usages justifient un abonnement et décider de conserver, réduire ou arrêter la dépense.",
+    "resume": "Une direction veut comparer des licences IA avec le coût réel de chaque tâche.",
+    "picto": "calcul",
+    "preoccupations": [
+      "couts-ia",
+      "preparer-ia"
+    ],
+    "questions": [
+      "A"
+    ],
+    "benefices": [
+      {
+        "titre": "Autonomie",
+        "texte": "La direction dispose de critères pour conserver, adapter ou arrêter un abonnement."
+      },
+      {
+        "titre": "Réduction des risques",
+        "texte": "La comparaison tient compte des coûts de vérification."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Étude du gouvernement britannique · Usages de Copilot et gains de temps déclarés (anglais)",
+        "url": "https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html"
+      }
+    ]
   },
   {
     "id": "16",
@@ -191,7 +562,32 @@
     "situation": "Le salarié qui maîtrise le classeur de calcul des marges part à la retraite. Une macro cesse de fonctionner dès qu’une colonne change de place.",
     "intervention": "Nous reconstituons les règles avec lui, simplifions les étapes fragiles et formons un collègue aux exceptions.",
     "livrable": "L’équipe conserve le classeur documenté et une procédure de reprise.",
-    "verification": "Le collègue exécute seul le traitement, explique le résultat et retrouve l’origine d’une anomalie sans solliciter l’auteur. Il décide quand interrompre le traitement pour vérifier une exception."
+    "verification": "Le collègue exécute seul le traitement, explique le résultat et retrouve l’origine d’une anomalie sans solliciter l’auteur. Il décide quand interrompre le traitement pour vérifier une exception.",
+    "resume": "Le salarié qui maîtrise un classeur de marge part et son équipe doit pouvoir reprendre la macro.",
+    "picto": "transmission",
+    "preoccupations": [
+      "transmettre",
+      "competences"
+    ],
+    "questions": [
+      "H"
+    ],
+    "benefices": [
+      {
+        "titre": "Autonomie",
+        "texte": "Un collègue peut reprendre le traitement et expliquer le résultat."
+      },
+      {
+        "titre": "Développement des compétences",
+        "texte": "L’équipe apprend à diagnostiquer les anomalies courantes."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Guide ICAEW · Documenter un tableur pour faciliter sa reprise (anglais)",
+        "url": "https://www.icaew.com/technical/technology/excel-community/20-principles-for-good-spreadsheet-practice-2024-edition"
+      }
+    ]
   },
   {
     "id": "17",
@@ -204,7 +600,31 @@
     "situation": "Une commande signée en mars et réglée en avril apparaît dans deux rapports à des dates différentes. La direction demande quel chiffre retenir.",
     "intervention": "Nous examinons la décision de chaque service, puis distinguons les commandes, les factures et les encaissements.",
     "livrable": "Un référentiel indique pour chaque mesure la date, la source et la personne qui peut modifier la règle.",
-    "verification": "Sur un paiement partiel, les responsables expliquent les écarts et retrouvent le solde restant dû. Chaque service choisit l’indicateur adapté à sa décision."
+    "verification": "Sur un paiement partiel, les responsables expliquent les écarts et retrouvent le solde restant dû. Chaque service choisit l’indicateur adapté à sa décision.",
+    "resume": "Deux rapports datent différemment la même commande et la direction hésite entre leurs chiffres.",
+    "picto": "tableaux",
+    "preoccupations": [
+      "donnees"
+    ],
+    "questions": [
+      "N"
+    ],
+    "benefices": [
+      {
+        "titre": "Amélioration de la qualité",
+        "texte": "Les écarts deviennent explicables à partir des règles de calcul."
+      },
+      {
+        "titre": "Autonomie",
+        "texte": "Les responsables peuvent choisir l’indicateur adapté à leur décision."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Guide Microsoft · Distinguer dates de commande, d’expédition et de livraison",
+        "url": "https://learn.microsoft.com/fr-fr/power-bi/guidance/star-schema"
+      }
+    ]
   },
   {
     "id": "18",
@@ -217,7 +637,47 @@
     "situation": "Un nouveau conseiller du service après-vente sollicite ses collègues pour des cas déjà résolus. Il hésite entre plusieurs versions de la procédure.",
     "intervention": "Nous créons un assistant qui recherche les dossiers et procédures autorisés. Les conseillers apprennent à contrôler la source proposée.",
     "livrable": "Le brouillon de réponse renvoie aux pièces consultées et signale les informations manquantes.",
-    "verification": "Si la procédure applicable manque, le conseiller sait suspendre sa réponse et transmettre le cas à un expert."
+    "verification": "Si la procédure applicable manque, le conseiller sait suspendre sa réponse et transmettre le cas à un expert.",
+    "resume": "Un conseiller SAV hésite entre plusieurs versions d’une procédure pour traiter un cas déjà connu.",
+    "picto": "dialogue",
+    "preoccupations": [
+      "transmettre",
+      "competences",
+      "preparer-ia"
+    ],
+    "questions": [
+      "E",
+      "K"
+    ],
+    "benefices": [
+      {
+        "titre": "Temps libéré",
+        "texte": "La recherche cible les procédures autorisées."
+      },
+      {
+        "titre": "Réduction des risques",
+        "texte": "Le conseiller vérifie les sources et fait remonter les incertitudes."
+      }
+    ],
+    "schema": {
+      "type": "processus",
+      "etapes": [
+        "Question du conseiller",
+        "Recherche dans les procédures autorisées",
+        "Proposition de réponse avec sources",
+        "Validation du conseiller"
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Étude NBER · L’assistance par IA auprès de 5 179 agents de support (anglais)",
+        "url": "https://www.nber.org/papers/w31161"
+      },
+      {
+        "titre": "Guide Microsoft · Comment un assistant retrouve les documents utiles à sa réponse",
+        "url": "https://learn.microsoft.com/fr-fr/azure/search/retrieval-augmented-generation-overview"
+      }
+    ]
   },
   {
     "id": "19",
@@ -229,7 +689,43 @@
     "situation": "Une entreprise de maintenance retrouve des interventions terminées sans facture associée. Certaines relèvent d’un contrat ou d’une garantie.",
     "intervention": "Nous rapprochons le planning, les bons d’intervention et les factures en tenant compte des prestations déjà couvertes.",
     "livrable": "Un rapport hebdomadaire indique les écarts et les montants à examiner.",
-    "verification": "Le responsable écarte une intervention sous garantie et décide de la régularisation des oublis confirmés. Un montant signalé reste à vérifier avant de le compter comme revenu."
+    "verification": "Le responsable écarte une intervention sous garantie et décide de la régularisation des oublis confirmés. Un montant signalé reste à vérifier avant de le compter comme revenu.",
+    "resume": "Des interventions achevées ne figurent pas dans les factures, tandis que d’autres sont couvertes par un contrat.",
+    "picto": "facture",
+    "preoccupations": [
+      "donnees",
+      "anomalies",
+      "suivi-interventions",
+      "pertes-financieres"
+    ],
+    "questions": [
+      "P"
+    ],
+    "benefices": [
+      {
+        "titre": "Pertes financières potentiellement évitées",
+        "texte": "Le contrôle fait ressortir les oublis de facturation à vérifier."
+      },
+      {
+        "titre": "Erreurs évitées",
+        "texte": "Les prestations couvertes sont distinguées avant toute régularisation."
+      }
+    ],
+    "schema": {
+      "type": "processus",
+      "etapes": [
+        "Interventions réalisées",
+        "Rapprochement avec contrats et factures",
+        "Oublis possibles à vérifier",
+        "Décision de régulariser"
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Documentation Microsoft · De l’intervention à la facturation dans Dynamics 365",
+        "url": "https://learn.microsoft.com/fr-fr/dynamics365/field-service/work-order-status-booking-status"
+      }
+    ]
   },
   {
     "id": "20",
@@ -241,7 +737,34 @@
     "situation": "Un organisme de formation veut commercialiser un service qui permette aux commerciaux de s’entraîner entre deux séances avec un formateur.",
     "intervention": "Nous définissons le modèle économique, écrivons les scénarios avec les experts, développons le simulateur de clients virtuels et accompagnons son déploiement.",
     "livrable": "L’organisme dispose de l’application, de ses grilles d’évaluation et d’un suivi du coût par séance.",
-    "verification": "Les formateurs testent les retours sur plusieurs dialogues et décident quels scénarios ouvrir aux apprenants."
+    "verification": "Les formateurs testent les retours sur plusieurs dialogues et décident quels scénarios ouvrir aux apprenants.",
+    "resume": "Un organisme de formation envisage un service pour entraîner les commerciaux entre deux séances.",
+    "picto": "application",
+    "preoccupations": [
+      "application",
+      "faisabilite",
+      "developper-activite"
+    ],
+    "questions": [
+      "G",
+      "Q"
+    ],
+    "benefices": [
+      {
+        "titre": "Nouvelles sources de revenus",
+        "texte": "Le service peut être proposé à des clients si les essais et l’étude de faisabilité le justifient."
+      },
+      {
+        "titre": "Développement des compétences",
+        "texte": "Les commerciaux peuvent s’entraîner entre deux séances."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Exemple du marché · Yoodli et la simulation d’entretiens commerciaux (anglais)",
+        "url": "https://yoodli.ai/"
+      }
+    ]
   },
   {
     "id": "21",
@@ -252,10 +775,71 @@
       "M03",
       "M04"
     ],
-    "titre": "Repenser le chiffrage d’une PME industrielle",
-    "situation": "Dans une PME industrielle, deux personnes savent chiffrer les fabrications sur mesure. Les devis tardent et certaines commandes absorbent la marge prévue.",
-    "intervention": "Nous sécurisons le classeur et formons un relais. Si les écarts persistent, nous développons une application puis testons une assistance IA sur les demandes incomplètes.",
-    "livrable": "Chaque cycle fournit un outil utilisable et une méthode de contrôle.",
-    "verification": "L’atelier compare coûts prévus et réels. La direction décide avec les équipes de poursuivre, d’ajuster ou de s’arrêter à chaque cycle."
+    "titre": "Automatiser sans perdre la connaissance métier",
+    "situation": "Une PME chiffre des prestations sur mesure. Deux collaborateurs expérimentés s’appuient sur plusieurs fichiers Excel, les catalogues fournisseurs, les anciens devis et des règles apprises sur le terrain. La direction veut réduire les délais, fiabiliser les calculs et les marges et préserver la capacité de l’équipe à reprendre le chiffrage.",
+    "intervention": "Nous formalisons les règles et les exceptions, sécurisons Excel et formons un relais. L’équipe peut ensuite centraliser les données, automatiser les calculs et consulter les connaissances documentées via un assistant RAG aux sources vérifiables. Chaque cycle peut être retenu pour sa valeur propre.",
+    "livrable": "Selon le cycle choisi, un référentiel métier, des classeurs fiabilisés, une application avec moteur de calcul, un assistant documentaire ou un suivi des écarts et des retours d’expérience.",
+    "verification": "Un autre collaborateur sait établir un devis courant, expliquer l’origine d’un montant et vérifier les sources d’une réponse. Le prix de vente et la validation relèvent du collaborateur. Les écarts entre coûts prévisionnels et réels servent à faire évoluer les règles après validation humaine.",
+    "resume": "Deux collaborateurs maîtrisent le chiffrage sur mesure. La PME souhaite automatiser les devis et rendre leur savoir-faire transmissible.",
+    "picto": "calcul",
+    "preoccupations": [
+      "outils",
+      "processus",
+      "transmettre"
+    ],
+    "questions": [
+      "O",
+      "H"
+    ],
+    "benefices": [
+      {
+        "titre": "Performance",
+        "texte": "Réduire le temps de préparation des devis et augmenter si besoin la capacité de traitement."
+      },
+      {
+        "titre": "Sécurisation",
+        "texte": "Repérer les erreurs ou les oublis de chiffrage et limiter les pertes financières potentielles."
+      },
+      {
+        "titre": "Transmission",
+        "texte": "Capitaliser les connaissances et faciliter la montée en compétences des nouveaux collaborateurs."
+      },
+      {
+        "titre": "Autonomie",
+        "texte": "Permettre à l’équipe de comprendre, de contrôler et de faire évoluer les outils et les règles métier."
+      }
+    ],
+    "lienMethode": "chiffrage",
+    "sousTitre": "Le chiffrage des devis dans une PME industrielle",
+    "mention": "Cas pédagogique",
+    "thematiques": [
+      "Automatisation",
+      "Intelligence artificielle",
+      "RAG",
+      "Gestion des connaissances",
+      "Architecture des données",
+      "Développement métier",
+      "Formation",
+      "Accompagnement au changement"
+    ],
+    "schema": {
+      "type": "processus",
+      "etapes": [
+        "Comprendre et formaliser",
+        "Structurer et automatiser",
+        "Mobiliser les connaissances",
+        "Mesurer, apprendre et améliorer"
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Documentation Odoo · Comparer le coût estimé au coût réel de fabrication",
+        "url": "https://www.odoo.com/documentation/18.0/fr/applications/inventory_and_mrp/manufacturing/basic_setup/mo_costs.html"
+      },
+      {
+        "titre": "Guide Microsoft · Retrouver les connaissances documentées avec le RAG",
+        "url": "https://learn.microsoft.com/fr-fr/azure/search/retrieval-augmented-generation-overview"
+      }
+    ]
   }
 ]

@@ -1,4 +1,8 @@
 export const courriel = "";
+export const telephone = "";
+export const linkedin = "";
+export const rendezVous = "";
+export const zoneIntervention = "En Occitanie et à distance en France.";
 export const premierEchangeGratuit = false;
 export const identiteJuridique = "";
 export const hebergeur = "";

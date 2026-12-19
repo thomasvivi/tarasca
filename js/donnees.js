@@ -43,6 +43,20 @@ function uniques(liste) {
   return new Set(liste).size === liste.length;
 }
 
+export function schemaMission(fiche) {
+  return Array.isArray(fiche.schema)
+    ? { type: fiche.comparaison ? "comparaison" : "processus", etapes: fiche.schema }
+    : fiche.schema;
+}
+
+function validerSchema(fiche) {
+  if (!Object.hasOwn(fiche, "schema")) return !Object.hasOwn(fiche, "comparaison");
+  const schema = schemaMission(fiche);
+  return schema && ["processus", "comparaison"].includes(schema.type) &&
+    Array.isArray(schema.etapes) && schema.etapes.length >= 3 && schema.etapes.length <= 4 &&
+    schema.etapes.every(texte) && (schema.type !== "comparaison" || schema.etapes.length === 3);
+}
+
 export function validerMissions(fiches) {
   const champs = ["titre", "situation", "intervention", "livrable", "verification"];
   if (!Array.isArray(fiches) || !fiches.length || !fiches.every(fiche =>
@@ -57,9 +71,13 @@ export function validerMissions(fiches) {
     (fiche.lienDemonstration == null || lienRessource(fiche.lienDemonstration)) &&
     (!Object.hasOwn(fiche, "sources") || Array.isArray(fiche.sources) &&
       fiche.sources.every(source => source && texte(source.titre) && lienRessource(source.url))) &&
-    (!Object.hasOwn(fiche, "schema") || Array.isArray(fiche.schema) &&
-      fiche.schema.length >= 3 && fiche.schema.length <= 4 && fiche.schema.every(texte)) &&
-    (!Object.hasOwn(fiche, "comparaison") || fiche.comparaison === true && fiche.schema?.length === 3)
+    ["resume", "mention", "sousTitre"].every(cle => !Object.hasOwn(fiche, cle) || texte(fiche[cle])) &&
+    ["picto", "lienMethode"].every(cle => !Object.hasOwn(fiche, cle) || /^[a-z][a-z-]*$/.test(fiche[cle])) &&
+    ["preoccupations", "questions"].every(cle => !Object.hasOwn(fiche, cle) ||
+      Array.isArray(fiche[cle]) && uniques(fiche[cle]) && fiche[cle].every(texte)) &&
+    (!Object.hasOwn(fiche, "benefices") || Array.isArray(fiche.benefices) &&
+      fiche.benefices.every(benefice => benefice && texte(benefice.titre) && texte(benefice.texte))) &&
+    validerSchema(fiche)
   ) || !uniques(fiches.map(fiche => fiche.id))) {
     throw new Error("Catalogue des missions invalide");
   }
@@ -86,6 +104,11 @@ export function validerQuestions(questions, fiches) {
     theme.questions.every(id => ids.has(id))
   ) || !uniques(preoccupations.map(theme => theme.id))) {
     throw new Error("Préoccupations du questionnaire invalides");
+  }
+  const idsPreoccupations = new Set(preoccupations.map(theme => theme.id));
+  if (!fiches.every(fiche => (fiche.preoccupations ?? []).every(id => idsPreoccupations.has(id)) &&
+      (fiche.questions ?? []).every(id => ids.has(id)))) {
+    throw new Error("Associations entre les missions et le questionnaire invalides");
   }
   if (!texte(relance?.question) || !ids.has(relance.reutiliser) || !Array.isArray(relance.apres) ||
     !uniques(relance.apres) || !relance.apres.every(id => ids.has(id) && id !== relance.reutiliser) ||
@@ -123,8 +146,12 @@ export async function chargerMissions() {
   return validerMissions(await lireJSON("missions"));
 }
 
-export async function chargerQuestions(fiches) {
-  return validerQuestions(await lireJSON("questions"), fiches);
+export async function chargerDomaines() {
+  const contenu = await lireJSON("domaines");
+  if (![...Object.keys(domaines), "combines"].every(id =>
+    texte(contenu?.[id]?.titre) && texte(contenu[id].introduction)
+  )) throw new Error("Présentations des domaines invalides");
+  return contenu;
 }
 
 export async function chargerQuestionnaire() {

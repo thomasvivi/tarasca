@@ -1,8 +1,10 @@
-import { chargerMissions, chargerQuestions, domaines, element, fichesDuFiltre, lienFiche, lienRessource, typesMissions } from "./donnees.js";
+import { chargerDomaines, chargerMissions, domaines, element, fichesDuFiltre, lienFiche, lienRessource, schemaMission, typesMissions } from "./donnees.js";
+import { icone } from "./icones.js";
 
 const filtres = document.querySelector("#filtres");
 const titre = document.querySelector("#domaine-titre");
 const compteur = document.querySelector("#compte-exemples");
+const introduction = document.querySelector("#domaine-introduction");
 const zone = document.querySelector("#exemples");
 const message = document.querySelector("#chargement");
 const reessayer = document.querySelector("#reessayer");
@@ -23,9 +25,9 @@ function connecteur(trace, vue, classe) {
   return dessin;
 }
 
-function schema(fiche) {
-  const [depart, ...suite] = fiche.schema;
-  if (fiche.comparaison) {
+function dessinerSchema({ type, etapes }) {
+  const [depart, ...suite] = etapes;
+  if (type === "comparaison") {
     const dessin = element("div", undefined, "mini-comparison");
     dessin.setAttribute("role", "group");
     dessin.setAttribute("aria-label", "Comparaison des deux calculs");
@@ -37,7 +39,7 @@ function schema(fiche) {
   }
   const flux = element("ol", undefined, "mini-diagram");
   flux.setAttribute("aria-label", "Étapes de l’exemple");
-  for (const [index, texte] of fiche.schema.entries()) {
+  for (const [index, texte] of etapes.entries()) {
     const noeud = element("li");
     if (index > 0) noeud.append(connecteur("M1 7h15m-4-4 4 4-4 4", "0 0 18 14", "mini-arrow"));
     noeud.append(element("span", texte, "mini-node"));
@@ -46,13 +48,24 @@ function schema(fiche) {
   return flux;
 }
 
-function themesProches(fiche) {
-  const questions = catalogue.questions;
-  if (!questions) return [];
-  const directs = questions.situations.filter(situation =>
-    situation.exemple === fiche.id || questions.relance.exemples[situation.id] === fiche.id);
-  if (directs.length) return directs;
-  return questions.situations.filter(situation => fiche.domaines.includes(situation.domaine)).slice(0, 1);
+function lienEvaluation(fiche) {
+  const themes = [...(fiche.preoccupations ?? []), ...(fiche.questions ?? [])];
+  const parametres = new URLSearchParams({ mode: themes.length ? "exploration" : "projet" });
+  if (themes.length) parametres.set("themes", themes.join(","));
+  return "../evaluer-vos-besoins/?" + parametres;
+}
+
+function dessinerBenefices(benefices) {
+  const section = element("div", undefined, "fiche-benefices");
+  section.append(element("h3", "Bénéfices recherchés"));
+  const liste = element("dl");
+  for (const benefice of benefices) {
+    const item = element("div");
+    item.append(element("dt", benefice.titre), element("dd", benefice.texte));
+    liste.append(item);
+  }
+  section.append(liste);
+  return section;
 }
 
 function dessinerFiche(fiche, filtre, ouverte) {
@@ -63,16 +76,20 @@ function dessinerFiche(fiche, filtre, ouverte) {
   const codes = element("span", undefined, "example-codes");
   fiche.domaines.forEach(domaine => codes.append(element("span", domaine, "mission-code " + domaine.toLowerCase())));
   const type = fiche.type ?? "exemple";
-  const titreFiche = element("strong", fiche.titre);
-  if (fiche.id === "11") titreFiche.append(element("small", "Cas pédagogique", "fiche-signal"));
-  else if (type !== "exemple") titreFiche.append(element("small", typesMissions[type], "fiche-signal"));
-  resume.append(codes, titreFiche);
+  const presentation = element("span", undefined, "fiche-presentation");
+  presentation.append(element("strong", fiche.titre, "fiche-titre"));
+  if (fiche.sousTitre) presentation.append(element("span", fiche.sousTitre, "fiche-sous-titre"));
+  presentation.append(element("span", fiche.resume ?? fiche.situation, "fiche-resume"));
+  const mention = fiche.mention ?? (type === "exemple" ? "" : typesMissions[type]);
+  if (mention) presentation.append(element("small", mention, "fiche-signal"));
+  resume.append(icone(fiche.picto ?? "documents", "icone fiche-icone"), presentation, codes);
   const contenu = element("div", undefined, "example-detail");
-  const qualification = fiche.id === "11" ? typesMissions[type] + " · Cas pédagogique" : typesMissions[type];
+  const qualification = fiche.mention ? typesMissions[type] + " · " + fiche.mention : typesMissions[type];
   contenu.append(element("p", qualification, "fiche-type eyebrow"));
   const etiquettes = [...(fiche.secteurs ?? []), ...(fiche.thematiques ?? [])];
   if (etiquettes.length) contenu.append(element("p", etiquettes.join(" · "), "fiche-thematiques"));
-  const texte = element("dl");
+  if (fiche.schema) contenu.append(dessinerSchema(schemaMission(fiche)));
+  const texte = element("dl", undefined, "fiche-contenu");
   for (const [cle, libelle] of Object.entries({
     situation: "Situation", intervention: "Notre intervention", livrable: "Ce que l’équipe garde",
     benefice: "Bénéfice attendu", verification: "Comment le vérifier"
@@ -83,7 +100,7 @@ function dessinerFiche(fiche, filtre, ouverte) {
     texte.append(bloc);
   }
   contenu.append(texte);
-  if (fiche.schema) contenu.append(schema(fiche));
+  if (fiche.benefices?.length) contenu.append(dessinerBenefices(fiche.benefices));
   const liens = element("div", undefined, "example-links");
   if (fiche.lienDemonstration) {
     const demo = element("a", "Ouvrir le démonstrateur (nouvel onglet)");
@@ -92,22 +109,33 @@ function dessinerFiche(fiche, filtre, ouverte) {
     demo.rel = "noopener";
     liens.append(demo);
   }
-  for (const source of fiche.sources ?? []) {
-    const lien = element("a", source.titre);
-    lien.href = lienRessource(source.url);
-    liens.append(lien);
+  if (fiche.sources?.length) {
+    const section = element("section", undefined, "example-sources");
+    const liste = element("ul");
+    for (const source of fiche.sources) {
+      const item = element("li");
+      const lien = element("a", source.titre);
+      lien.href = lienRessource(source.url);
+      lien.target = "_blank";
+      lien.rel = "noopener noreferrer";
+      item.append(lien);
+      liste.append(item);
+    }
+    section.append(element("h3", "Sources externes"),
+      element("p", "Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet."),
+      liste);
+    contenu.append(section);
   }
   const direct = element("a", "Lien direct vers la fiche");
   direct.href = lienFiche(fiche.id, filtre);
   liens.append(direct);
-  if (fiche.id === "21") {
+  if (fiche.lienMethode) {
     const methode = element("a", "Lire le récit complet");
-    methode.href = "../methode/#chiffrage";
+    methode.href = "../methode/#" + fiche.lienMethode;
     liens.append(methode);
   }
   const consulter = element("a", "Évaluer une situation proche");
-  const themes = themesProches(fiche).map(situation => situation.id);
-  consulter.href = "../evaluer-vos-besoins/?mode=exploration" + (themes.length ? "&themes=" + themes.join(",") : "");
+  consulter.href = lienEvaluation(fiche);
   liens.append(consulter);
   contenu.append(liens);
   panneau.append(resume, contenu);
@@ -126,8 +154,10 @@ function afficher({ defiler = false, cibler = false } = {}) {
   if (selection !== courant) voirTout = false;
   selection = courant;
   const illustratifs = exemples.every(fiche => (fiche.type ?? "exemple") === "exemple");
-  titre.textContent = domaines[courant] ?? (courant === "combines" ? "Projets combinés"
-    : illustratifs ? "Exemples de missions" : "Catalogue des missions");
+  const presentation = catalogue.presentations[courant];
+  titre.textContent = presentation?.titre ?? (illustratifs ? "Exemples de missions" : "Catalogue des missions");
+  introduction.textContent = presentation?.introduction ?? "";
+  introduction.hidden = !presentation;
   const libelle = illustratifs ? " exemple" : " fiche";
   compteur.textContent = exemples.length + libelle + (exemples.length === 1 ? "" : "s");
   for (const lien of filtres.querySelectorAll("a")) {
@@ -173,9 +203,8 @@ async function charger() {
   message.removeAttribute("data-erreur");
   message.textContent = "Chargement des exemples…";
   try {
-    const fiches = await chargerMissions();
-    const questions = await chargerQuestions(fiches).catch(() => null);
-    catalogue = { fiches, questions };
+    const [fiches, presentations] = await Promise.all([chargerMissions(), chargerDomaines()]);
+    catalogue = { fiches, presentations };
   } catch {
     message.textContent = "Impossible de charger le catalogue. Vérifiez les fichiers de données et réessayez.";
     message.dataset.erreur = "";

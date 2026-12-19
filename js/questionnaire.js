@@ -51,23 +51,27 @@ function afficherSituations() {
   const form = element("form");
   const titre = element("h2", "Quelles sont vos préoccupations aujourd’hui ?");
   const aide = element("p", "Vous pouvez choisir plusieurs sujets. Les questions qui suivent s’adaptent à vos choix.", "intro-question");
-  const propositions = questions.situations.filter(situation => themes.includes(situation.id));
+  const propositions = themes.map(id => questions.preoccupations.find(theme => theme.id === id) ??
+    questions.situations.find(situation => situation.id === id)).filter(Boolean);
   form.append(titre, aide);
-  const choix = element("fieldset", undefined, "choices");
-  choix.append(element("legend", "Préoccupations à examiner", "sr-only"));
-  const sujets = [...questions.preoccupations, { id: INCERTAIN, titre: questions.choixIncertain }];
-  for (const sujet of sujets) {
-    choix.append(option("checkbox", "situation", sujet.id, sujet.titre, selection.includes(sujet.id)));
-  }
-  form.append(choix);
-  if (propositions.length) {
-    const cas = element("fieldset", undefined, "choices catalogue-choices");
-    cas.append(element("legend", "Situations proposées depuis le catalogue"));
-    for (const situation of propositions) {
-      cas.append(option("checkbox", "situation", situation.id, situation.situation, selection.includes(situation.id)));
+  function groupe(sujets, legende, classe = "choices") {
+    const choix = element("fieldset", undefined, classe);
+    choix.append(element("legend", legende, classe === "choices" ? "sr-only" : undefined));
+    for (const sujet of sujets) {
+      choix.append(option("checkbox", "situation", sujet.id, sujet.titre ?? sujet.situation, selection.includes(sujet.id)));
     }
-    form.append(cas);
+    return choix;
   }
+  const autres = questions.preoccupations.filter(theme => !theme.contextuelle && !themes.includes(theme.id));
+  const sujets = [...autres, { id: INCERTAIN, titre: questions.choixIncertain }];
+  const choix = groupe(sujets, "Préoccupations à examiner");
+  if (propositions.length) {
+    form.append(groupe(propositions, "Sujets suggérés pour cette mission", "choices catalogue-choices"));
+    const complement = element("details", undefined, "project-details");
+    complement.open = sujets.some(sujet => selection.includes(sujet.id));
+    complement.append(element("summary", "Choisir d’autres préoccupations"), choix);
+    form.append(complement);
+  } else form.append(choix);
   const erreur = element("p", undefined, "intro-question");
   erreur.setAttribute("role", "alert");
   form.append(erreur);
@@ -86,7 +90,7 @@ function afficherSituations() {
     evenement.preventDefault();
     if (!selection.length) {
       erreur.textContent = "Choisissez une préoccupation ou « " + questions.choixIncertain + " ».";
-      choix.querySelector("input").focus();
+      form.querySelector("input").focus();
       return;
     }
     mettreAjour(parcours(questions, selection, reponses)[0]);
@@ -211,9 +215,11 @@ function afficherSynthese() {
       return motif.situation + ". Vous avez répondu « " + questions.reponses[motif.reponse] + " » à la question « " + motif.question + " ».";
     }) });
   }
-  const message = pistes.length ? "Ces pistes traduisent les difficultés que vous avez signalées."
-    : aApprofondir.length ? "Les informations disponibles appellent des précisions avant de conclure."
-    : "Rien ne justifie une intervention à ce stade.";
+  const message = {
+    pistes: "Ces pistes traduisent les difficultés que vous avez signalées.",
+    "a-preciser": "Vos réponses indiquent les points à préciser avant de pouvoir proposer une piste.",
+    "sans-besoin": "Vos réponses ne font ressortir aucun besoin d’intervention à ce stade."
+  }[bilan.etat];
   const resultat = {
     contexte, preoccupations, pistes, actions: [...actions], aApprofondir, exemples: [...exemples.values()], bilan: message
   };

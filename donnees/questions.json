@@ -54,7 +54,7 @@
       "question": "Les règles actuelles vous permettent-elles de repérer les conflits de planning ?",
       "domaine": "M03",
       "verification": "Examiner un conflit et distinguer les contraintes impératives des préférences.",
-      "exemple": "19"
+      "exemple": "10"
     },
     {
       "id": "G",
@@ -127,6 +127,46 @@
       "domaine": "M03",
       "verification": "Rejouer une tâche avec votre outil actuel et vérifier ses réglages ou ses fonctions d’import avant d’envisager un remplacement.",
       "exemple": "12"
+    },
+    {
+      "id": "P",
+      "situation": "Repérer les prestations non facturées",
+      "question": "Savez-vous rapprocher chaque intervention terminée de son contrat et de sa facture pour repérer les oublis ?",
+      "domaine": "M03",
+      "verification": "Comparer un échantillon d’interventions, de factures et de contrats avec l’outil existant. Mettre à part les prestations couvertes avant toute régularisation.",
+      "exemple": "19"
+    },
+    {
+      "id": "Q",
+      "situation": "Étudier la faisabilité d’un nouveau service",
+      "question": "Avez-vous défini les premiers utilisateurs, le résultat minimum et les conditions de faisabilité du service ?",
+      "domaine": "M04",
+      "verification": "Décrire une première utilisation, vérifier qu’elle répond à un besoin réel et comparer les options existantes avant d’investir.",
+      "exemple": "20"
+    },
+    {
+      "id": "S",
+      "situation": "Vérifier les informations extraites d’un document",
+      "question": "L’équipe peut-elle retrouver les informations décisives dans les documents d’origine et vérifier qu’elles sont à jour ?",
+      "domaine": "M01",
+      "verification": "Comparer une extraction avec deux versions d’un document et vérifier qui valide les échéances.",
+      "exemple": "02"
+    },
+    {
+      "id": "T",
+      "situation": "Construire et expliquer un tableau de bord",
+      "question": "Vos équipes peuvent-elles construire un indicateur et expliquer à partir de quelles données il est calculé ?",
+      "domaine": "M02",
+      "verification": "Faire reconstruire un indicateur sur un dossier réel, puis vérifier qu’un collègue peut expliquer son calcul.",
+      "exemple": "03"
+    },
+    {
+      "id": "U",
+      "situation": "Rapprocher des fiches de prospection",
+      "question": "L’équipe peut-elle repérer les demandes d’un même prospect et distinguer les sociétés dont les noms sont proches ?",
+      "domaine": "M03",
+      "verification": "Rapprocher quelques demandes réelles, noter les similitudes et garder les correspondances incertaines pour une vérification humaine.",
+      "exemple": "07"
     }
   ],
   "relance": {
@@ -176,7 +216,6 @@
       "id": "donnees",
       "titre": "Fiabiliser mes données et mes décisions",
       "questions": [
-        "C",
         "N"
       ]
     },
@@ -209,6 +248,63 @@
       "questions": [
         "H"
       ]
+    },
+    {
+      "id": "rapports",
+      "titre": "Automatiser les rapports et réduire les recopies",
+      "questions": [
+        "C"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "couts-ia",
+      "titre": "Mesurer le coût, les bénéfices et les risques des usages de l’IA",
+      "questions": [
+        "A"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "anomalies",
+      "titre": "Détecter les oublis et les anomalies",
+      "questions": [
+        "P"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "suivi-interventions",
+      "titre": "Améliorer le suivi des interventions",
+      "questions": [
+        "P"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "pertes-financieres",
+      "titre": "Réduire les pertes liées aux oublis de facturation",
+      "questions": [
+        "P"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "faisabilite",
+      "titre": "Étudier la faisabilité d’un projet",
+      "questions": [
+        "Q"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "developper-activite",
+      "titre": "Développer une nouvelle activité",
+      "questions": [
+        "Q",
+        "G"
+      ],
+      "contextuelle": true
     }
   ]
 }

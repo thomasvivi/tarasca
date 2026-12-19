@@ -35,23 +35,24 @@ export function contientUnProjet(description, reponses) {
 
 // La description est reprise telle quelle. Seuls les sujets cochés orientent les pistes et les exemples.
 export function evaluerProjet(configuration, description, reponses, sujetsChoisis) {
+  const besoinLibre = description.trim();
+  const sujets = configuration.sujets.filter(sujet => sujetsChoisis.includes(sujet.domaine));
   const resultat = {
     contexte: [], preoccupations: [], pistes: [], actions: [], aApprofondir: [], exemples: [],
+    etat: sujets.length ? "pistes" : besoinLibre ? "besoin-libre" : "a-preciser",
     bilan: ""
   };
-  if (description.trim()) resultat.contexte.push(description.trim());
+  if (besoinLibre) resultat.contexte.push(besoinLibre);
 
-  const manquants = [];
   for (const { id, titre, rubrique } of configuration.champs) {
     const valeur = reponses[id]?.trim();
     if (valeur) resultat[rubrique].push(titre + "\n" + valeur);
-    else if (rubrique !== "aApprofondir") manquants.push(titre.toLocaleLowerCase("fr"));
   }
-  if (manquants.length) resultat.aApprofondir.push(
-    "Précisions à compléter si utile, en tenant compte de votre description (" + manquants.join(", ") + ")."
-  );
 
-  const sujets = configuration.sujets.filter(sujet => sujetsChoisis.includes(sujet.domaine));
+  if (!besoinLibre && !reponses.resultat?.trim()) {
+    resultat.aApprofondir.push("Quel résultat concret souhaitez-vous obtenir ?");
+  }
+
   for (const sujet of sujets) {
     resultat.pistes.push({ domaine: sujet.domaine, motifs: ["Vous avez choisi d’examiner ce sujet dans votre projet."] });
     resultat.preoccupations.push(sujet.titre);
@@ -59,7 +60,9 @@ export function evaluerProjet(configuration, description, reponses, sujetsChoisi
     resultat.exemples.push({ id: sujet.exemple, domaine: sujet.domaine });
   }
   if (!sujets.length) {
-    resultat.bilan = "Vous pouvez préciser votre besoin en partant d’un cas réel. Les pistes de mission s’affichent lorsque vous choisissez un sujet à examiner.";
+    resultat.bilan = besoinLibre
+      ? "Votre demande figure dans cette synthèse. Vous pouvez choisir les sujets à approfondir pour préciser les pistes d’accompagnement."
+      : "Quelques précisions aideront à cerner le projet. Choisissez les sujets concernés ou décrivez un cas de travail récent.";
     resultat.actions.push(configuration.actionGenerale);
   }
   return resultat;
@@ -114,6 +117,7 @@ export function evaluer(questions, selection, reponses) {
   }
   return {
     pistes: Array.from(pistes, ([domaine, motifs]) => ({ domaine, motifs })),
+    etat: pistes.size ? "pistes" : incertitudes.length || desaccord ? "a-preciser" : "sans-besoin",
     incertitudes,
     desaccord
   };

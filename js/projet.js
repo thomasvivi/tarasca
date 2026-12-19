@@ -28,6 +28,11 @@ function afficherResultat(cibler) {
   afficher(dessinerSynthese({
     resultat, fiches, brouillon,
     modifier: () => afficherFormulaire(true),
+    preciser: () => {
+      sujetsOuverts = true;
+      afficherFormulaire(false);
+      panneau.querySelector("#sujets-projet summary").focus();
+    },
     recommencer: () => {
       if (!window.confirm("Effacer votre description et recommencer ?")) return;
       description = "";
@@ -63,6 +68,7 @@ function afficherFormulaire(cibler) {
   precisions.append(champs);
 
   const sujetsPanel = element("details", undefined, "project-details");
+  sujetsPanel.id = "sujets-projet";
   sujetsPanel.open = sujetsOuverts;
   sujetsPanel.addEventListener("toggle", () => { sujetsOuverts = sujetsPanel.open; });
   sujetsPanel.append(element("summary", "Choisir les sujets à examiner (facultatif)"));

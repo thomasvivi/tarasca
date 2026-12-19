@@ -15,12 +15,13 @@
   <header class="site-header">
     <div class="wrap site-bar">
       <a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a>
-      <nav aria-label="Navigation principale">
+      <button class="menu-toggle" type="button" aria-label="Menu principal" aria-controls="menu-principal" aria-expanded="false" hidden><svg class="icone menu-ouvrir" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#menu"/></svg><svg class="icone menu-fermer" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#fermer"/></svg></button>
+      <nav id="menu-principal" aria-label="Navigation principale">
         <a href="../">Accueil</a>
         <a href="../missions/" aria-current="page">Nos missions</a>
         <a href="../methode/">Notre méthode</a>
         <a href="../evaluer-vos-besoins/" class="button nav-action">Évaluer vos besoins</a>
-        <a class="nav-contact" href="../#contact">Échanger avec nous</a>
+        <a class="nav-contact" href="../#contact" data-contact-link hidden>Échanger avec nous</a>
       </nav>
     </div>
   </header>
@@ -33,27 +34,30 @@
     </header>
     <section class="wrap catalogue" aria-label="Catalogue des missions">
       <nav class="filters" aria-label="Filtrer les exemples" hidden id="filtres">
-        <a href="../missions/" data-filtre="tout">Tout voir</a>
+        <a href="../missions/" data-filtre="tout">Toutes les missions</a>
         <a href="?domaine=M01" data-filtre="M01"><span class="mission-code m01">M01</span> Préparer l’IA</a>
         <a href="?domaine=M02" data-filtre="M02"><span class="mission-code m02">M02</span> Former les équipes</a>
         <a href="?domaine=M03" data-filtre="M03"><span class="mission-code m03">M03</span> Automatiser les processus</a>
         <a href="?domaine=M04" data-filtre="M04"><span class="mission-code m04">M04</span> Concevoir une solution</a>
         <a href="?domaine=combines" data-filtre="combines">Projets combinés</a>
       </nav>
-      <div class="catalogue-heading" id="catalogue-entete" hidden><h2 id="domaine-titre"></h2><p class="eyebrow" id="compte-exemples" role="status"></p></div>
+      <div id="catalogue-entete" hidden>
+        <div class="catalogue-heading"><h2 id="domaine-titre"></h2><p class="eyebrow" id="compte-exemples" role="status"></p></div>
+        <p id="domaine-introduction" class="domaine-introduction" hidden></p>
+      </div>
       <p id="chargement" role="status">Chargement des exemples…</p>
       <button id="reessayer" type="button" class="button secondary" hidden>Réessayer</button>
       <div id="exemples"></div>
       <noscript><p>Activez JavaScript pour charger le catalogue depuis les données locales.</p></noscript>
     </section>
     <section class="end-band">
-      <div class="wrap"><div><h2>Précisez votre propre situation.</h2><p>Le questionnaire vous aide à formuler votre besoin.</p></div><a class="button" href="../evaluer-vos-besoins/">Évaluer vos besoins <span aria-hidden="true">↗</span></a></div>
+      <div class="wrap"><div><h2>Précisez votre propre situation.</h2><p>Le questionnaire vous aide à formuler votre besoin.</p></div><a class="button" href="../evaluer-vos-besoins/">Évaluer vos besoins <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#fleche-oblique"/></svg></a></div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-bar">
-      <div><a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a><p>Conseil, formation et ingénierie. En Occitanie et à distance en France.</p></div>
-      <div class="footer-links"><a href="../#contact">Échanger avec nous</a><a href="../confidentialite/">Confidentialité</a></div>
+      <div><a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a><p>Conseil, formation et ingénierie.<span data-zone-intervention></span></p></div>
+      <div class="footer-links"><a href="../#contact" data-contact-link hidden>Échanger avec nous</a><a href="../confidentialite/">Confidentialité</a></div>
     </div>
   </footer>
 </body>
