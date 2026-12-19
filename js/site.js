@@ -23,7 +23,7 @@ for (const lien of document.querySelectorAll("[data-contact-fallback]")) lien.hi
 
 const menu = document.querySelector("#menu-principal");
 const declencheur = document.querySelector(".menu-toggle");
-const petitEcran = window.matchMedia("(max-width: 700px)");
+const petitEcran = window.matchMedia("(max-width: 1020px)");
 
 function fermerMenu(rendreFocus = false) {
   declencheur.setAttribute("aria-expanded", "false");
