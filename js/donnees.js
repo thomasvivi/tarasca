@@ -1,8 +1,8 @@
 export const domaines = {
-  M01: "Choix des usages de l’IA",
-  M02: "Formation et accompagnement des équipes",
-  M03: "Fiabilisation et automatisation des processus",
-  M04: "Conception et intégration de solutions"
+  M01: "Préparer votre organisation à l’IA",
+  M02: "Faire évoluer les pratiques et les compétences de vos équipes",
+  M03: "Optimiser et automatiser vos processus",
+  M04: "Concevoir et intégrer des solutions numériques adaptées"
 };
 
 export const typesMissions = {
@@ -99,7 +99,11 @@ export function validerQuestions(questions, fiches) {
     questions.situations.length === 0 || !questions.situations.every(situation =>
       situation && typeof situation.id === "string" && /^[A-Z][A-Z0-9-]*$/.test(situation.id) &&
       ["situation", "question", "verification"].every(champ => texte(situation[champ])) &&
-      Object.hasOwn(domaines, situation.domaine) && identifiants.has(situation.exemple)
+      Object.hasOwn(domaines, situation.domaine) && identifiants.has(situation.exemple) &&
+      (!Object.hasOwn(situation, "missionsComplementaires") ||
+        Array.isArray(situation.missionsComplementaires) && uniques(situation.missionsComplementaires) &&
+        situation.missionsComplementaires.every(domaine => domaine !== situation.domaine && Object.hasOwn(domaines, domaine))) &&
+      (!Object.hasOwn(situation, "rythme") || situation.rythme === "suivi")
     ) || !uniques(questions.situations.map(situation => situation.id))) {
     throw new Error("Situations du questionnaire invalides");
   }
@@ -113,6 +117,27 @@ export function validerQuestions(questions, fiches) {
     throw new Error("Préoccupations du questionnaire invalides");
   }
   const idsPreoccupations = new Set(preoccupations.map(theme => theme.id));
+  const { themes, complements } = questions;
+  const references = (liste, verifier) => Array.isArray(liste) && liste.length > 0 &&
+    uniques(liste) && liste.every(verifier);
+  if (!Array.isArray(themes) || !themes.length || !themes.every(theme =>
+    theme && /^T[0-9]{2}$/.test(theme.id) && !ids.has(theme.id) &&
+    ["titre", "description", "questionPrincipale", "picto"].every(champ => texte(theme[champ])) &&
+    (!Object.hasOwn(theme, "titreCourt") || texte(theme.titreCourt)) &&
+    references(theme.questions, id => ids.has(id)) &&
+    references(theme.questionsInitiales, id => theme.questions.includes(id)) &&
+    references(theme.preoccupations, id => idsPreoccupations.has(id)) &&
+    references(theme.pistes, domaine => Object.hasOwn(domaines, domaine))
+  ) || !uniques(themes.map(theme => theme.id))) {
+    throw new Error("Thèmes du questionnaire invalides");
+  }
+  const questionsThematiques = new Set(themes.flatMap(theme => theme.questions));
+  if (!questions.situations.every(situation => questionsThematiques.has(situation.id)) ||
+    !complements || Array.isArray(complements) || typeof complements !== "object" ||
+    !Object.entries(complements).every(([id, liste]) =>
+      ids.has(id) && references(liste, complement => ids.has(complement) && complement !== id))) {
+    throw new Error("Compléments du questionnaire invalides");
+  }
   if (!fiches.every(fiche => (fiche.preoccupations ?? []).every(id => idsPreoccupations.has(id)) &&
       (fiche.questions ?? []).every(id => ids.has(id)))) {
     throw new Error("Associations entre les missions et le questionnaire invalides");

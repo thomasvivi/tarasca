@@ -74,6 +74,7 @@ document.querySelector("#effacer-brouillon").addEventListener("click", () => {
   effacerBrouillon();
   const url = new URL(location.href);
   url.searchParams.delete("mode");
+  url.searchParams.delete("theme");
   history.replaceState(null, "", url);
   reinitialiserQuestionnaire();
   reinitialiserProjet();

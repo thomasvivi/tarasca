@@ -111,33 +111,99 @@
         </div>
       </div>
     </section>
-    <section class="wrap parcours-section" aria-labelledby="titre-parcours">
-      <h2 id="titre-parcours">Où en êtes-vous dans votre réflexion&nbsp;?</h2>
-      <svg class="parcours-branches" viewBox="0 0 900 42" preserveAspectRatio="none" aria-hidden="true"><path d="M450 0v19M150 42V24q0-5 5-5h590q5 0 5 5v18M450 19v23"/></svg>
-      <nav aria-label="Choisir un parcours">
-        <ul class="parcours-choix">
+    <section class="wrap preparation-section" aria-labelledby="titre-parcours">
+      <header class="preparation-intro">
+        <h2 id="titre-parcours">Votre entreprise <span class="preparation-titre-lie">est-elle</span> prête pour l’IA&nbsp;?</h2>
+        <p>Au-delà des outils, la transformation concerne aussi vos collaborateurs, vos compétences, vos processus et votre organisation.</p>
+        <p>Identifier les opportunités, comprendre les risques et anticiper les évolutions de votre activité sont autant de moyens de préparer votre entreprise aux transformations du travail.</p>
+      </header>
+
+      <p class="preparation-invitation" id="invitation-themes">Explorez les cinq dimensions de votre entreprise.</p>
+      <div class="preparation-schema">
+        <svg class="preparation-connecteurs" viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M500 0v32M100 32V16h800v16M300 16v16m400-16v16"/>
+        </svg>
+        <ul class="preparation-themes" aria-labelledby="invitation-themes">
+          <!-- Début : thèmes de l’accueil générés -->
           <li>
-            <h3>Je me pose des questions</h3>
-            <p>Vous souhaitez identifier les possibilités d’amélioration de votre organisation, de vos outils ou des compétences de vos équipes.</p>
-            <a class="button secondary" href="./evaluer-vos-besoins/?mode=exploration">Explorer mes besoins <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg></a>
-            <p class="parcours-resultat">Une synthèse personnalisée</p>
+            <a href="./evaluer-vos-besoins/?mode=exploration&amp;theme=T01">
+              <span class="preparation-repere">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#signal"/></svg>
+                <span>01</span>
+              </span>
+              <strong>Stratégie et IA</strong>
+              <span class="preparation-question">Savez-vous où l’intelligence artificielle pourrait réellement vous être utile ?</span>
+              <svg class="icone preparation-fleche" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg>
+            </a>
           </li>
           <li>
-            <h3>J’ai déjà un projet</h3>
-            <p>Vous avez identifié une difficulté, une idée ou un projet et vous souhaitez étudier sa faisabilité.</p>
-            <a class="button secondary" href="./evaluer-vos-besoins/?mode=projet">Décrire mon projet <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg></a>
-            <p class="parcours-resultat">Un résumé structuré de votre projet</p>
+            <a href="./evaluer-vos-besoins/?mode=exploration&amp;theme=T02">
+              <span class="preparation-repere">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#equipe"/></svg>
+                <span>02</span>
+              </span>
+              <strong>Équipes et compétences</strong>
+              <span class="preparation-question">Vos collaborateurs sont-ils préparés aux évolutions de leur métier ?</span>
+              <svg class="icone preparation-fleche" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg>
+            </a>
           </li>
           <li>
-            <h3>Je souhaite vous découvrir</h3>
-            <p>Vous souhaitez comprendre nos expertises, notre méthode et découvrir des exemples de missions.</p>
-            <a class="button secondary" href="./missions/">Découvrir nos missions <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg></a>
-            <p class="parcours-resultat">Des exemples de missions</p>
+            <a href="./evaluer-vos-besoins/?mode=exploration&amp;theme=T03">
+              <span class="preparation-repere">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#planning"/></svg>
+                <span>03</span>
+              </span>
+              <strong>Processus et organisation</strong>
+              <span class="preparation-question">Certaines activités pourraient-elles être simplifiées ou automatisées ?</span>
+              <svg class="icone preparation-fleche" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg>
+            </a>
           </li>
+          <li>
+            <a href="./evaluer-vos-besoins/?mode=exploration&amp;theme=T04">
+              <span class="preparation-repere">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#application"/></svg>
+                <span>04</span>
+              </span>
+              <strong>Outils et données</strong>
+              <span class="preparation-question">Vos outils répondent-ils encore aux besoins de votre activité ?</span>
+              <svg class="icone preparation-fleche" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="./evaluer-vos-besoins/?mode=exploration&amp;theme=T05">
+              <span class="preparation-repere">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#transmission"/></svg>
+                <span>05</span>
+              </span>
+              <strong>Anticipation et autonomie</strong>
+              <span class="preparation-question">Disposez-vous des ressources nécessaires pour anticiper et accompagner les évolutions technologiques ?</span>
+              <svg class="icone preparation-fleche" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg>
+            </a>
+          </li>
+          <!-- Fin : thèmes de l’accueil générés -->
         </ul>
+        <svg class="preparation-connecteurs preparation-convergence" viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M500 0v32M100 32V16h800v16M300 16v16m400-16v16"/>
+        </svg>
+        <div class="preparation-action">
+          <a class="button" href="./evaluer-vos-besoins/?mode=exploration">Évaluer mes besoins <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg></a>
+          <p>Gratuit · Sans inscription · Synthèse personnalisée</p>
+        </div>
+      </div>
+      <p class="preparation-principe">Être prêt pour l’IA, c’est aussi savoir quand l’utiliser, quand s’en passer et comment conserver la maîtrise de son métier.</p>
+
+      <nav class="preparation-alternatives" aria-label="Autres façons de découvrir TARASCA">
+        <div>
+          <h3>J’ai déjà un projet</h3>
+          <p>Vous avez identifié une difficulté ou une solution à développer&nbsp;? Décrivez-nous votre situation.</p>
+          <a class="button secondary" href="./evaluer-vos-besoins/?mode=projet">Décrire mon projet <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg></a>
+        </div>
+        <div>
+          <h3>Je souhaite vous découvrir</h3>
+          <p>Explorez nos expertises et découvrez des exemples d’interventions dans différents métiers.</p>
+          <a class="button secondary" href="./missions/">Découvrir nos missions <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg></a>
+        </div>
       </nav>
-      <svg class="parcours-branches parcours-reunion" data-contact-link hidden viewBox="0 0 900 42" preserveAspectRatio="none" aria-hidden="true"><path d="M450 0v19M150 42V24q0-5 5-5h590q5 0 5 5v18M450 19v23"/></svg>
-      <p class="parcours-contact" data-contact-link hidden><a class="text-link" href="#contact">Échanger avec nous <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-bas"/></svg></a><span>Facultatif, accessible directement</span></p>
     </section>
     <div class="report-band">
       <section class="wrap report-feature" aria-labelledby="titre-maitrise">

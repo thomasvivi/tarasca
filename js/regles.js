@@ -7,26 +7,62 @@ function difficulte(reponse) {
   return reponse === "non" || reponse === "partiel";
 }
 
-export function situationsRetenues(questions, selection) {
+function situationsDirectes(questions, selection) {
   const ids = new Set(selection);
-  for (const theme of questions.preoccupations) {
-    if (ids.has(theme.id)) theme.questions.forEach(id => ids.add(id));
+  for (const preoccupation of questions.preoccupations) {
+    if (ids.has(preoccupation.id)) preoccupation.questions.forEach(id => ids.add(id));
   }
-  return questions.situations.filter(situation => ids.has(situation.id));
+  return ids;
 }
 
-function situationsARelancer(questions, selection, reponses) {
-  return situationsRetenues(questions, selection).filter(situation =>
+export function themesPourSelection(questions, selection) {
+  const ids = situationsDirectes(questions, selection);
+  return questions.themes.filter(theme =>
+    ids.has(theme.id) || theme.questions.some(id => ids.has(id)) ||
+    theme.preoccupations.some(id => ids.has(id)));
+}
+
+function themesApprofondis(questions, selection, reponses) {
+  return questions.themes.filter(theme => selection.includes(theme.id) ||
+    (selection.includes(INCERTAIN) && reponses[theme.id] === "explorer"));
+}
+
+export function situationsRetenues(questions, selection, reponses = {}) {
+  const themes = themesApprofondis(questions, selection, reponses);
+  const directes = situationsDirectes(questions, selection);
+  const situations = new Map(questions.situations.map(situation => [situation.id, situation]));
+  const ids = [...new Set([
+    ...questions.situations.filter(situation => directes.has(situation.id)).map(situation => situation.id),
+    ...themes.flatMap(theme => theme.questionsInitiales)
+  ])];
+  const retenues = new Set(ids);
+  const autorisees = new Set(themes.flatMap(theme => theme.questions));
+  // Les compléments viennent après les questions de départ, une seule fois même si leurs déclencheurs se recoupent.
+  for (const id of ids) {
+    if (!difficulte(reponses[id]) && reponses[id] !== "incertain") continue;
+    for (const complement of questions.complements[id] ?? []) {
+      if (!autorisees.has(complement) || retenues.has(complement)) continue;
+      retenues.add(complement);
+      ids.push(complement);
+    }
+  }
+  return ids.map(id => situations.get(id));
+}
+
+function situationsARelancer(questions, situations, reponses) {
+  return situations.filter(situation =>
     questions.relance.apres.includes(situation.id) && difficulte(reponses[situation.id]));
 }
 
 export function parcours(questions, selection, reponses) {
-  const etapes = situationsRetenues(questions, selection).map(situation => situation.id);
-  if (situationsARelancer(questions, selection, reponses).length &&
+  const situations = situationsRetenues(questions, selection, reponses);
+  const etapes = situations.map(situation => situation.id);
+  if (situationsARelancer(questions, situations, reponses).length &&
       !etapes.includes(questions.relance.reutiliser)) etapes.push(RELANCE);
-  if (selection.includes(INCERTAIN)) etapes.push(CONTEXTE, ACCORD);
-  else etapes.push(ACCORD, CONTEXTE);
-  return etapes;
+  if (selection.includes(INCERTAIN)) {
+    return [...questions.themes.map(theme => theme.id), ...etapes, CONTEXTE, ACCORD];
+  }
+  return [...etapes, ACCORD, CONTEXTE];
 }
 
 export function contientUnProjet(description, reponses) {
@@ -69,20 +105,23 @@ export function evaluerProjet(configuration, description, reponses, sujetsChoisi
 }
 
 export function evaluer(questions, selection, reponses) {
-  const retenues = situationsRetenues(questions, selection);
-  const concernes = situationsARelancer(questions, selection, reponses);
+  const retenues = situationsRetenues(questions, selection, reponses);
+  const concernes = situationsARelancer(questions, retenues, reponses);
   const reutilisee = questions.situations.find(situation => situation.id === questions.relance.reutiliser);
   const pistes = new Map();
   const incertitudes = [];
 
   function examiner(question, reponse, exemples = [question.exemple]) {
     if (difficulte(reponse)) {
-      if (!pistes.has(question.domaine)) pistes.set(question.domaine, []);
-      pistes.get(question.domaine).push({
+      const motif = {
         id: question.id, situation: question.situation, question: question.question, reponse,
-        verification: question.verification, exemples: [...new Set(exemples)]
-      });
-    } else if (reponse !== "oui" && reponse !== "horsSujet") {
+        verification: question.verification, exemples: [...new Set(exemples)], rythme: question.rythme
+      };
+      for (const domaine of [question.domaine, ...(question.missionsComplementaires ?? [])]) {
+        if (!pistes.has(domaine)) pistes.set(domaine, []);
+        pistes.get(domaine).push(motif);
+      }
+    } else if (reponse === "incertain" || reponse === null) {
       incertitudes.push({
         id: question.id, texte: question.question,
         etat: reponse === "incertain" ? "Réponse incertaine" : "Question passée"
@@ -107,7 +146,7 @@ export function evaluer(questions, selection, reponses) {
     }, reponses[RELANCE], concernes.map(item => questions.relance.exemples[item.id] ?? reutilisee.exemple));
   }
 
-  if (selection.includes(INCERTAIN) || !retenues.length) {
+  if (!retenues.length) {
     incertitudes.push({ id: INCERTAIN, texte: "Décrire le dernier incident et préciser le résultat attendu." });
   }
   const desaccord = difficulte(reponses[ACCORD]);
@@ -115,10 +154,58 @@ export function evaluer(questions, selection, reponses) {
     incertitudes.push({ id: ACCORD, texte: questions.accord.question,
       etat: reponses[ACCORD] === null ? "Question passée" : "Réponse incertaine" });
   }
+  const incomplet = parcours(questions, selection, reponses).some(id =>
+    id !== ACCORD && id !== CONTEXTE && !Object.hasOwn(reponses, id));
   return {
     pistes: Array.from(pistes, ([domaine, motifs]) => ({ domaine, motifs })),
-    etat: pistes.size ? "pistes" : incertitudes.length || desaccord ? "a-preciser" : "sans-besoin",
+    etat: pistes.size ? "pistes" : incertitudes.length || desaccord || incomplet ? "a-preciser" : "sans-besoin",
+    incomplet,
     incertitudes,
     desaccord
   };
+}
+
+export function organiserParThemes(questions, selection, reponses, bilan) {
+  const retenues = situationsRetenues(questions, selection, reponses);
+  const parcoursActif = parcours(questions, selection, reponses);
+  const prioritaires = themesApprofondis(questions, selection, reponses);
+  const themes = [...new Set([...prioritaires, ...themesPourSelection(questions, selection), ...questions.themes])];
+  const groupes = new Map();
+  const missions = new Map();
+  for (const { domaine, motifs } of bilan.pistes) {
+    for (const { id } of motifs) {
+      if (!missions.has(id)) missions.set(id, []);
+      missions.get(id).push(domaine);
+    }
+  }
+  if (parcoursActif.includes(RELANCE)) {
+    const source = situationsARelancer(questions, retenues, reponses)[0];
+    const question = questions.situations.find(situation => situation.id === questions.relance.reutiliser);
+    retenues.push({
+      ...question, id: RELANCE, source: source.id,
+      situation: "Vérifier les outils en place", question: questions.relance.question
+    });
+  }
+
+  for (const question of retenues) {
+    const reponse = reponses[question.id];
+    if (reponse === undefined || reponse === "horsSujet") continue;
+    // Une question transversale est présentée une fois, dans le premier thème pertinent du parcours.
+    const theme = themes.find(item => item.questions.includes(question.source ?? question.id));
+    if (!groupes.has(theme.id)) groupes.set(theme.id, {
+      id: theme.id, titre: theme.titre, maitrises: [], vigilances: [], aPreciser: [],
+      actions: new Set(), accompagnements: new Set()
+    });
+    const groupe = groupes.get(theme.id);
+    if (reponse === "oui") groupe.maitrises.push(question.situation);
+    if (difficulte(reponse)) groupe.vigilances.push(question.situation + " (" + questions.reponses[reponse] + ")");
+    if (reponse === "incertain" || reponse === null) groupe.aPreciser.push(
+      question.question + (reponse === null ? " (question passée)" : ""));
+    if (reponse !== null) groupe.actions.add(question.verification);
+    for (const domaine of missions.get(question.id) ?? []) groupe.accompagnements.add(domaine);
+  }
+  return questions.themes.flatMap(theme => {
+    const groupe = groupes.get(theme.id);
+    return groupe ? [{ ...groupe, actions: [...groupe.actions], accompagnements: [...groupe.accompagnements] }] : [];
+  });
 }

@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { canauxContact } from "../js/contact.js";
-import { schemaMission, typesMissions, validerMissions } from "../js/donnees.js";
+import { schemaMission, typesMissions, validerMissions, validerQuestions } from "../js/donnees.js";
 
 const racine = new URL("../", import.meta.url);
 const echapper = valeur => String(valeur).replace(/[&<>"']/g, signe =>
@@ -111,6 +111,22 @@ function ficheHtml(fiche) {
   ].filter(Boolean).join("\n");
 }
 
+function themeAccueil(theme) {
+  return [
+    "          <li>",
+    '            <a href="./evaluer-vos-besoins/?mode=exploration&amp;theme=' + echapper(theme.id) + '">',
+    '              <span class="preparation-repere">',
+    '                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#' + echapper(theme.picto) + '"/></svg>',
+    '                <span>' + echapper(theme.id.slice(1)) + '</span>',
+    '              </span>',
+    '              <strong>' + echapper(theme.titreCourt ?? theme.titre) + '</strong>',
+    '              <span class="preparation-question">' + echapper(theme.questionPrincipale) + '</span>',
+    '              <svg class="icone preparation-fleche" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg>',
+    "            </a>",
+    "          </li>"
+  ].join("\n");
+}
+
 async function remplacerBloc(chemin, marqueur, bloc) {
   const fichier = new URL(chemin, racine);
   const original = await readFile(fichier, "utf8");
@@ -135,6 +151,8 @@ const libellesContact = {
 const liens = Object.entries(canauxContact).filter(([, href]) => href).map(([canal, href]) =>
   '          <a class="button secondary" href="' + echapper(href) + '">' + libellesContact[canal] + '</a>');
 
+const questionnaire = validerQuestions(JSON.parse(await readFile(new URL("donnees/questions.json", racine), "utf8")), fiches);
+await remplacerBloc("index.html", "thèmes de l’accueil générés", questionnaire.themes.map(themeAccueil).join("\n"));
 await remplacerBloc("missions/index.html", "catalogue généré", fiches.map(ficheHtml).join("\n"));
 await remplacerBloc("evaluer-vos-besoins/index.html", "contact généré", liens.length ?
   ['        <div class="actions">', ...liens, "        </div>"].join("\n") : "");

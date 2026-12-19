@@ -14,6 +14,35 @@ const rubriques = {
   exemples: "Les missions susceptibles de vous intéresser"
 };
 
+const rubriquesTheme = {
+  maitrises: "Points maîtrisés",
+  vigilances: "Difficultés identifiées",
+  aPreciser: "Informations à préciser",
+  actions: "Premières actions pour vérifier",
+  accompagnements: "Accompagnement possible"
+};
+
+function titreTheme(theme) {
+  return "Thème " + theme.id.slice(1) + " · " + theme.titre;
+}
+
+function contenuTheme(theme) {
+  return {
+    ...theme,
+    accompagnements: theme.accompagnements.map(domaine => domaine + " · " + domaines[domaine])
+  };
+}
+
+function vueTheme(theme) {
+  const section = element("section", undefined, "result-block theme-resultat");
+  section.append(element("h3", titreTheme(theme)));
+  const contenu = contenuTheme(theme);
+  for (const [id, libelle] of Object.entries(rubriquesTheme)) {
+    if (contenu[id].length) section.append(element("h4", libelle), liste(contenu[id]));
+  }
+  return section;
+}
+
 function liste(contenu) {
   const noeud = element("ul");
   for (const valeur of contenu) {
@@ -30,12 +59,14 @@ function sectionResultat(id, items) {
   return section;
 }
 
-function vuePiste({ domaine, motifs }) {
+function vuePiste({ domaine, motifs, rythmes }) {
   const article = element("div");
   const enTete = element("p");
   enTete.append(element("span", domaine, "mission-code " + domaine.toLowerCase()), " ",
     element("strong", domaines[domaine]));
-  article.append(enTete, liste(motifs));
+  article.append(enTete);
+  if (rythmes?.length) article.append(element("p", rythmes.join(" · "), "rythmes-mission"));
+  article.append(liste(motifs));
   return article;
 }
 
@@ -53,14 +84,22 @@ function exemplesLies(exemples, fiches) {
 function construireTexte(resultat, exemples) {
   const valeurs = {
     ...resultat,
-    pistes: resultat.pistes.map(({ domaine, motifs }) =>
-      [domaines[domaine], ...motifs.map(motif => "  • " + motif)].join("\n")),
+    pistes: resultat.pistes.map(({ domaine, motifs, rythmes }) =>
+      [domaine + " · " + domaines[domaine], ...(rythmes ?? []), ...motifs.map(motif => "  • " + motif)].join("\n")),
     exemples: exemples.map(exemple => exemple.titre)
   };
-  const sections = Object.entries(rubriques).flatMap(([id, titreRubrique]) =>
-    valeurs[id]?.length ? [titreRubrique + "\n" + valeurs[id].map(valeur => "• " + valeur).join("\n")] : []
-  );
-  return [mention, resultat.bilan, ...sections].filter(Boolean).join("\n\n");
+  const formaterRubrique = (libelle, items) => libelle + "\n" + items.map(item => "• " + item).join("\n");
+  const themes = (resultat.themes ?? []).map(theme => {
+    const contenu = contenuTheme(theme);
+    const sections = Object.entries(rubriquesTheme).flatMap(([id, libelle]) =>
+      contenu[id].length ? [formaterRubrique(libelle, contenu[id])] : []);
+    return [titreTheme(theme), ...sections].join("\n\n");
+  });
+  const sections = Object.entries(rubriques).flatMap(([id, libelle]) => [
+    ...(id === "pistes" ? themes : []),
+    ...(valeurs[id]?.length ? [formaterRubrique(libelle, valeurs[id])] : [])
+  ]);
+  return [resultat.intermediaire ? "Synthèse intermédiaire" : "", mention, resultat.bilan, ...sections].filter(Boolean).join("\n\n");
 }
 
 export function mettreAJourImpression() {
@@ -106,7 +145,11 @@ export function dessinerSynthese({ resultat, fiches, brouillon, modifier, precis
   }
 
   const vue = element("div");
-  vue.append(element("h2", titre), element("p", mention, "synthese-mention"));
+  vue.append(element("h2", resultat.intermediaire ? "Votre synthèse intermédiaire" : titre),
+    element("p", mention, "synthese-mention"));
+  if (resultat.intermediaire) {
+    vue.append(element("p", "Cette synthèse reprend les réponses déjà données. Vous pouvez reprendre le questionnaire à tout moment.", "intro-question"));
+  }
   if (resultat.bilan) {
     const bilan = element("div", undefined, "bilan-synthese");
     bilan.append(element("p", resultat.bilan));
@@ -117,6 +160,7 @@ export function dessinerSynthese({ resultat, fiches, brouillon, modifier, precis
   }
   const contenu = { ...resultat, pistes: resultat.pistes.map(vuePiste), exemples: exemples.map(exemple => exemple.lien) };
   for (const id of Object.keys(rubriques)) {
+    if (id === "pistes") vue.append(...(resultat.themes ?? []).map(vueTheme));
     if (contenu[id]?.length) vue.append(sectionResultat(id, contenu[id]));
   }
 
@@ -150,7 +194,7 @@ export function dessinerSynthese({ resultat, fiches, brouillon, modifier, precis
   info.setAttribute("role", "status");
   const actions = element("div", undefined, "actions");
   actions.append(
-    bouton("Modifier mes réponses", modifier),
+    bouton(resultat.intermediaire ? "Reprendre le questionnaire" : "Modifier mes réponses", modifier),
     bouton("Copier ma synthèse", () => copier(zone, editeur, info), "button"),
     bouton("Télécharger ma synthèse (.txt)", () => telecharger(zone.value)),
     bouton("Enregistrer ma synthèse en PDF", () => {

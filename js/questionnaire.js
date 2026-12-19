@@ -1,7 +1,8 @@
 import { conserverBrouillon, lireBrouillon } from "./brouillon.js";
-import { chargerQuestionnaire, element } from "./donnees.js";
+import { chargerQuestionnaire, domaines, element } from "./donnees.js";
+import { icone } from "./icones.js";
 import { bouton, champ } from "./formulaires.js";
-import { ACCORD, CONTEXTE, INCERTAIN, RELANCE, evaluer, parcours, situationsRetenues } from "./regles.js";
+import { ACCORD, CONTEXTE, INCERTAIN, RELANCE, evaluer, organiserParThemes, parcours, situationsRetenues, themesPourSelection } from "./regles.js";
 import { dessinerSynthese, mettreAJourImpression } from "./synthese.js";
 
 const panneau = document.querySelector("#questionnaire");
@@ -15,12 +16,21 @@ let reponses = sauvegarde.reponses ?? {};
 let notes = sauvegarde.notes ?? {};
 let brouillon = sauvegarde.brouillon ?? { id: "exploration" };
 let etape = sauvegarde.etape ?? "situation";
+let reprise = sauvegarde.reprise ?? null;
+let origine = sauvegarde.origine ?? "";
+let themeAccueil = "";
 
 function sauvegarder() {
-  conserverBrouillon("exploration", { selection, reponses, notes, brouillon, etape });
+  if (themeAccueil) {
+    // Une nouvelle sélection ne remplace le brouillon précédent qu’au démarrage du parcours.
+    history.replaceState({ ...history.state, selectionAccueil: selection }, "");
+    return;
+  }
+  conserverBrouillon("exploration", { selection, reponses, notes, brouillon, etape, reprise, origine });
 }
 
 function mettreAjour(jeton) {
+  origine = suggestionsCatalogue().join(",") || origine;
   etape = jeton;
   afficher(true);
   sauvegarder();
@@ -42,6 +52,11 @@ function verificationPour(id) {
   return ["oui", "non", "partiel", "incertain"].includes(reponses[id]) ? texteVerification(id) : undefined;
 }
 
+function voirSynthese() {
+  reprise = etape;
+  mettreAjour("synthese");
+}
+
 function navigation(form, precedent, passer, libelle = "Continuer") {
   const actions = element("div", undefined, "actions");
   if (precedent) actions.append(bouton("Retour", precedent));
@@ -49,8 +64,8 @@ function navigation(form, precedent, passer, libelle = "Continuer") {
   suite.type = "submit";
   actions.append(suite);
   if (passer) actions.append(bouton("Passer", passer));
+  if (libelle !== "Voir ma synthèse") actions.append(bouton("Voir ma synthèse intermédiaire", voirSynthese));
   form.append(actions);
-  return suite;
 }
 
 function option(type, nom, valeur, libelle, coche = false) {
@@ -64,90 +79,186 @@ function option(type, nom, valeur, libelle, coche = false) {
   return ligne;
 }
 
+function suggestionsCatalogue() {
+  const valeurs = new URLSearchParams(location.search).get("themes")?.split(",") ?? [];
+  const valides = new Set([...questions.preoccupations, ...questions.situations].map(item => item.id));
+  return [...new Set(valeurs)].filter(id => valides.has(id));
+}
+
+function commencer(sujets) {
+  if (themeAccueil) {
+    themeAccueil = "";
+    const adresse = new URL(location.href);
+    adresse.searchParams.delete("theme");
+    history.replaceState(null, "", adresse);
+  }
+  if (sujets.includes(INCERTAIN) && !selection.includes(INCERTAIN)) {
+    for (const { id } of questions.themes) delete reponses[id];
+  }
+  selection = sujets;
+  reprise = null;
+  const chemin = parcours(questions, selection, reponses);
+  if (!chemin.includes(RELANCE)) delete reponses[RELANCE];
+  mettreAjour(chemin[0]);
+}
+
+function carteTheme(theme, suggeres) {
+  const etiquette = element("label", undefined, "theme-card");
+  const controle = element("input");
+  controle.type = "checkbox";
+  controle.name = "situation";
+  controle.value = theme.id;
+  controle.checked = selection.includes(theme.id);
+  controle.setAttribute("aria-labelledby", "titre-" + theme.id);
+  controle.setAttribute("aria-describedby", "question-" + theme.id + " description-" + theme.id);
+  const enTete = element("span", undefined, "theme-card-head");
+  const numero = element("span", theme.id.slice(1), "theme-numero");
+  numero.setAttribute("aria-hidden", "true");
+  enTete.append(icone(theme.picto), numero, controle);
+
+  const titre = element("strong", theme.titre, "theme-titre");
+  titre.id = "titre-" + theme.id;
+  const question = element("span", theme.questionPrincipale, "theme-question");
+  question.id = "question-" + theme.id;
+  const description = element("span", theme.description, "theme-description");
+  description.id = "description-" + theme.id;
+  etiquette.append(enTete, titre, question, description);
+  if (suggeres.has(theme.id)) etiquette.append(element("span", "En lien avec la fiche consultée", "theme-suggere"));
+  return etiquette;
+}
+
 function afficherSituations() {
-  const themes = new URLSearchParams(location.search).get("themes")?.split(",") ?? [];
-  const sujetsRepris = selection.filter(id =>
-    questions.situations.some(situation => situation.id === id) ||
-    questions.preoccupations.some(theme => theme.id === id && theme.contextuelle));
-  const sujetsSuggeres = [...new Set([...themes, ...sujetsRepris])];
-  const form = element("form");
-  const titre = element("h2", "Quelles sont vos préoccupations aujourd’hui ?");
-  const aide = element("p", "Vous pouvez choisir plusieurs sujets. Les questions qui suivent s’adaptent à vos choix.", "intro-question");
-  const propositions = sujetsSuggeres.map(id => questions.preoccupations.find(theme => theme.id === id) ??
-    questions.situations.find(situation => situation.id === id)).filter(Boolean);
-  form.append(titre, aide);
-  function groupe(sujets, legende, classe = "choices") {
-    const choix = element("fieldset", undefined, classe);
-    choix.append(element("legend", legende, classe === "choices" ? "sr-only" : undefined));
-    for (const sujet of sujets) {
+  const liens = suggestionsCatalogue();
+  const suggestions = [...new Set([...liens, ...selection])];
+  const propositions = [...questions.preoccupations, ...questions.situations].filter(item => suggestions.includes(item.id));
+  const suggeres = new Set(themesPourSelection(questions, liens).map(theme => theme.id));
+  const form = element("form", undefined, "entree-questionnaire");
+  form.append(
+    element("h2", "Quels sont les enjeux de votre organisation\u00a0?"),
+    element("p", "Explorez les sujets qui vous préoccupent, identifiez des pistes d’amélioration et repartez avec une première synthèse de vos besoins.", "intro-question")
+  );
+
+  if (propositions.length) {
+    const contexte = element("fieldset", undefined, "catalogue-choices suggestions-mission");
+    contexte.append(element("legend", liens.length ? "Questions liées à la mission consultée" : "Sujets de votre parcours précédent"));
+    const choix = element("div", undefined, "choices");
+    for (const sujet of propositions) {
       choix.append(option("checkbox", "situation", sujet.id, sujet.titre ?? sujet.situation, selection.includes(sujet.id)));
     }
-    return choix;
+    contexte.append(choix);
+    if (liens.length) contexte.append(bouton("Explorer les questions de cette fiche", () => commencer(liens)));
+    form.append(contexte);
   }
-  const autres = questions.preoccupations.filter(theme => !theme.contextuelle && !sujetsSuggeres.includes(theme.id));
-  const sujets = [...autres, { id: INCERTAIN, titre: questions.choixIncertain }];
-  const choix = groupe(sujets, "Préoccupations à examiner");
-  if (propositions.length) {
-    form.append(groupe(propositions, "Sujets proposés depuis le catalogue", "choices catalogue-choices"));
-    const complement = element("details", undefined, "project-details");
-    complement.open = sujets.some(sujet => selection.includes(sujet.id));
-    complement.append(element("summary", "Choisir d’autres préoccupations"), choix);
-    form.append(complement);
-  } else form.append(choix);
+
+  const choixThemes = element("fieldset", undefined, "choix-themes");
+  choixThemes.append(element("legend", "Sélectionnez un ou plusieurs thèmes"));
+  const cartes = element("div", undefined, "theme-cartes");
+  for (const theme of questions.themes) cartes.append(carteTheme(theme, suggeres));
+  choixThemes.append(cartes);
+  form.append(choixThemes);
+
   const estimation = element("p", undefined, "intro-question");
   estimation.setAttribute("role", "status");
   function annoncerQuestions() {
     const nombre = situationsRetenues(questions, selection).length;
-    estimation.textContent = selection.includes(INCERTAIN) ? "Deux précisions facultatives vous aident à décrire votre situation."
-      : nombre === 0 ? "Le nombre de questions dépend des sujets choisis."
-      : nombre + (nombre === 1 ? " question sur le sujet retenu" : " questions sur les sujets retenus") +
-        ", puis des précisions facultatives.";
+    estimation.textContent = nombre ? nombre + (nombre === 1 ? " question de départ" : " questions de départ") +
+      ". Des précisions peuvent s’ajouter selon vos réponses." : "";
   }
   annoncerQuestions();
-  form.append(estimation);
   const erreur = element("p", undefined, "intro-question");
   erreur.setAttribute("role", "alert");
-  form.append(erreur);
+  form.append(estimation, erreur);
   form.addEventListener("change", evenement => {
-    const choisi = evenement.target;
-    if (choisi.checked) {
-      for (const entree of form.querySelectorAll('input[name="situation"]:checked')) {
-        if (entree !== choisi && (choisi.value === INCERTAIN || entree.value === INCERTAIN)) entree.checked = false;
-      }
-    }
-    selection = Array.from(form.querySelectorAll('input[name="situation"]:checked'), entree => entree.value);
-    if (!parcours(questions, selection, reponses).includes(RELANCE)) delete reponses[RELANCE];
+    if (evenement.target.name !== "situation") return;
+    selection = [...form.querySelectorAll('input[name="situation"]:checked')].map(entree => entree.value);
     annoncerQuestions();
+    if (!parcours(questions, selection, reponses).includes(RELANCE)) delete reponses[RELANCE];
     sauvegarder();
     erreur.textContent = "";
   });
   form.addEventListener("submit", evenement => {
     evenement.preventDefault();
-    if (!selection.length) {
-      erreur.textContent = "Choisissez une préoccupation ou « " + questions.choixIncertain + " ».";
-      form.querySelector("input").focus();
+    if (!selection.some(id => id !== INCERTAIN)) {
+      erreur.textContent = "Sélectionnez au moins un thème ou choisissez le parcours d’orientation.";
+      choixThemes.querySelector("input").focus();
       return;
     }
-    mettreAjour(parcours(questions, selection, reponses)[0]);
+    commencer(selection);
   });
-  navigation(form);
+  const actions = element("div", undefined, "actions");
+  const continuer = element("button", "Explorer ma sélection", "button");
+  continuer.type = "submit";
+  actions.append(continuer,
+    bouton("Explorer les cinq thèmes", () => commencer(questions.themes.map(theme => theme.id))),
+    bouton(questions.choixIncertain, () => commencer([INCERTAIN])));
+  if (Object.keys(reponses).length) actions.append(bouton("Voir ma synthèse intermédiaire", voirSynthese));
+  form.append(actions);
+  if (themeAccueil && lireBrouillon("exploration")?.selection?.length) {
+    const reprise = element("a", "Reprendre mon questionnaire précédent", "text-link reprise-questionnaire");
+    reprise.href = "./?mode=exploration";
+    form.append(reprise);
+  }
+
+  const reperes = element("details", undefined, "project-details");
+  reperes.append(element("summary", "Comment les thèmes, les missions et les expertises s’articulent"),
+    element("p", "Les cinq thèmes orientent votre parcours. Vos réponses aux questions de maîtrise aident à repérer des améliorations possibles, parfois avec les outils dont vous disposez déjà."),
+    element("p", "Une mission peut répondre à plusieurs thèmes. Selon le projet, le cabinet mobilise le conseil, la formation et la pédagogie ou l’ingénierie."));
+  const missions = element("ul");
+  for (const [id, titre] of Object.entries(domaines)) {
+    const ligne = element("li");
+    ligne.append(element("span", id, "mission-code " + id.toLowerCase()), " ", titre);
+    missions.append(ligne);
+  }
+  reperes.append(missions);
+  form.append(reperes);
   return form;
 }
 
-function etapeSuivante(id) {
+function avancer(id) {
   const chemin = parcours(questions, selection, reponses);
-  return chemin[chemin.indexOf(id) + 1] ?? "synthese";
+  const suite = chemin[chemin.indexOf(id) + 1];
+  if (!suite) reprise = null;
+  mettreAjour(suite ?? "synthese");
+}
+
+function afficherOrientation(theme, chemin) {
+  const vue = element("div");
+  const position = questions.themes.indexOf(theme);
+  vue.append(element("p", "Orientation " + (position + 1) + " sur " + questions.themes.length, "eyebrow"),
+    element("h2", theme.questionPrincipale),
+    element("p", "Thème " + theme.id.slice(1) + " · " + theme.titre, "theme-repere"),
+    element("p", theme.description, "intro-question"),
+    element("p", "Souhaitez-vous approfondir ce thème\u00a0?", "intro-question"));
+  if (reponses[theme.id]) {
+    vue.append(element("p", reponses[theme.id] === "explorer" ?
+      "Votre choix précédent était d’approfondir ce thème." : "Vous aviez passé ce thème.", "intro-question"));
+  }
+  const decider = (valeur) => {
+    enregistrer(theme.id, valeur);
+    avancer(theme.id);
+  };
+  const actions = element("div", undefined, "actions");
+  actions.append(
+    bouton("Retour", () => mettreAjour(chemin[position - 1] ?? "situation")),
+    bouton("Approfondir ce thème", () => decider("explorer"), "button"),
+    bouton("Passer ce thème", () => decider("passer")),
+    bouton("Voir ma synthèse intermédiaire", voirSynthese)
+  );
+  vue.append(actions);
+  return vue;
 }
 
 function afficherPrecision() {
   const id = etape;
   const chemin = parcours(questions, selection, reponses);
+  const orientation = selection.includes(INCERTAIN) && questions.themes.find(theme => theme.id === id);
+  if (orientation) return afficherOrientation(orientation, chemin);
   const index = chemin.indexOf(id);
   const form = element("form");
   const progression = element("p", undefined, "eyebrow");
   function actualiserProgression() {
     const total = parcours(questions, selection, reponses).length;
-    progression.textContent = "Précision " + (index + 1) + " sur " + total + " à ce stade";
+    progression.textContent = "Étape " + (index + 1) + " sur " + total + " à ce stade";
   }
   actualiserProgression();
   form.append(progression);
@@ -160,16 +271,16 @@ function afficherPrecision() {
       ? "Pensez au dernier incident. Que faisiez-vous et qu’auriez-vous voulu obtenir ?"
       : "Vous pouvez préciser le dossier, la tâche ou le résultat que vous attendez.", "intro-question"));
     form.append(champ("contexte-libre", "Votre contexte (facultatif)", notes.contexte, valeur => { notes.contexte = valeur; sauvegarder(); }));
-    const suite = etapeSuivante(id);
+    const fin = index === chemin.length - 1;
     form.addEventListener("submit", evenement => {
       evenement.preventDefault();
       notes.contextePasse = false;
-      mettreAjour(suite);
+      avancer(id);
     });
     navigation(form, revenir, () => {
       notes.contextePasse = true;
-      mettreAjour(suite);
-    }, suite === "synthese" ? "Voir ma synthèse" : "Continuer");
+      avancer(id);
+    }, fin ? "Voir ma synthèse" : "Continuer");
     return form;
   }
 
@@ -224,12 +335,12 @@ function afficherPrecision() {
 
   form.addEventListener("submit", evenement => {
     evenement.preventDefault();
-    mettreAjour(etapeSuivante(id));
+    avancer(id);
   });
   navigation(form, revenir, () => {
     enregistrer(id, null);
-    mettreAjour(etapeSuivante(id));
-  });
+    avancer(id);
+  }, index === chemin.length - 1 ? "Voir ma synthèse" : "Continuer");
   return form;
 }
 
@@ -237,40 +348,43 @@ function afficherSynthese() {
   const bilan = evaluer(questions, selection, reponses);
   const contexte = [];
   if (!notes.contextePasse && notes.contexte?.trim()) contexte.push(notes.contexte.trim());
-  const preoccupations = questions.preoccupations.filter(theme => selection.includes(theme.id)).map(theme => theme.titre);
-  preoccupations.push(...questions.situations.filter(situation => selection.includes(situation.id)).map(situation => situation.situation));
-  if (selection.includes(INCERTAIN)) preoccupations.push(questions.choixIncertain);
-
-  const aApprofondir = bilan.incertitudes.map(point => point.etat
-    ? point.texte + " (" + point.etat.toLocaleLowerCase("fr") + ")" : point.texte);
+  const aApprofondir = bilan.incertitudes.filter(point => [ACCORD, INCERTAIN].includes(point.id)).map(point =>
+    point.etat ? point.texte + " (" + point.etat.toLocaleLowerCase("fr") + ")" : point.texte);
   if (bilan.desaccord) {
     aApprofondir.push("Les personnes concernées ne s’accordent pas entièrement sur le résultat. Clarifiez les définitions ensemble avant de choisir une solution.");
     if (notes.versionA?.trim()) aApprofondir.push("Première version\n" + notes.versionA.trim());
     if (notes.versionB?.trim()) aApprofondir.push("Deuxième version\n" + notes.versionB.trim());
+  } else if (verificationPour(ACCORD) && reponses[ACCORD] === "incertain") {
+    aApprofondir.push(verificationPour(ACCORD));
   }
-
-  const pistes = [];
-  const verifications = [...new Set(parcours(questions, selection, reponses).map(verificationPour).filter(Boolean))];
+  const themes = organiserParThemes(questions, selection, reponses, bilan);
   const exemples = new Map();
-  for (const { domaine, motifs } of bilan.pistes) {
-    pistes.push({ domaine, motifs: motifs.map(motif => {
+  const pistes = bilan.pistes.map(({ domaine, motifs }) => ({
+    domaine,
+    rythmes: [...new Set(motifs.map(motif => motif.rythme === "suivi" ?
+      "Accompagnement dans la durée" : "Intervention ponctuelle possible"))],
+    motifs: motifs.map(motif => {
       for (const id of motif.exemples) if (!exemples.has(id)) exemples.set(id, { id, domaine });
-      return motif.situation + ". Vous avez répondu « " + questions.reponses[motif.reponse] + " » à la question « " + motif.question + " ».";
-    }) });
-  }
+      return motif.situation + " (" + questions.reponses[motif.reponse] + ").";
+    })
+  }));
   const message = {
-    pistes: "Ces pistes traduisent les difficultés que vous avez signalées.",
-    "a-preciser": "Vos réponses indiquent les points à préciser avant de pouvoir proposer une piste.",
+    pistes: "Les difficultés signalées font ressortir des premières actions et des pistes d’accompagnement possibles.",
+    "a-preciser": "Certains points restent à préciser pour déterminer si un accompagnement serait utile.",
     "sans-besoin": "Vos réponses ne font ressortir aucun besoin d’intervention à ce stade."
   }[bilan.etat];
   const resultat = {
-    contexte, preoccupations, pistes, actions: [], verifications, aApprofondir, exemples: [...exemples.values()], bilan: message
+    contexte, themes, pistes, aApprofondir, exemples: [...exemples.values()], bilan: message,
+    intermediaire: Boolean(reprise || bilan.incomplet)
   };
   return dessinerSynthese({
     resultat, fiches, brouillon,
-    modifier: () => mettreAjour(parcours(questions, selection, reponses).at(-1)),
+    modifier: () => {
+      const chemin = parcours(questions, selection, reponses);
+      mettreAjour(chemin.includes(reprise) || reprise === "situation" ? reprise : chemin.at(-1) ?? "situation");
+    },
     recommencer: () => {
-      if (!window.confirm("Effacer les réponses et le résumé pour recommencer ?")) return;
+      if (!window.confirm("Effacer les réponses et le résumé pour recommencer\u00a0?")) return;
       reinitialiserQuestionnaire(true);
       sauvegarder();
     },
@@ -308,17 +422,38 @@ async function charger() {
     reessayer.hidden = false;
     return;
   }
+  const demande = new URLSearchParams(location.search).get("theme");
+  if (questions.themes.some(theme => theme.id === demande)) {
+    const memoire = history.state?.selectionAccueil;
+    reinitialiserEtat();
+    themeAccueil = demande;
+    selection = Array.isArray(memoire) ? memoire.filter(id => questions.themes.some(theme => theme.id === id)) : [demande];
+    afficher(true);
+    return;
+  }
+  const contexte = suggestionsCatalogue();
+  if (contexte.length && contexte.join(",") !== origine) {
+    etape = "situation";
+    if (!selection.length) selection = contexte;
+  }
   const chemin = parcours(questions, selection, reponses);
-  if (!selection.length || !["situation", "synthese", ...chemin].includes(etape)) etape = "situation";
+  if (!["situation", "synthese", ...chemin].includes(etape)) etape = "situation";
   afficher(depuisBouton);
 }
 
-export function reinitialiserQuestionnaire(cibler = false) {
+function reinitialiserEtat() {
   selection = [];
   reponses = {};
   notes = {};
   brouillon = { id: "exploration" };
   etape = "situation";
+  reprise = null;
+  origine = "";
+  themeAccueil = "";
+}
+
+export function reinitialiserQuestionnaire(cibler = false) {
+  reinitialiserEtat();
   if (questions) afficher(cibler);
 }
 

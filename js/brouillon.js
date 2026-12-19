@@ -13,7 +13,10 @@ try {
 function stockageIndisponible() {
   stockage = undefined;
   const note = document.querySelector("#information-brouillon");
-  if (note) note.textContent = "Le stockage de session est indisponible. Vos réponses restent dans cette page et seront perdues si vous la quittez ou la rechargez.";
+  if (note) {
+    note.textContent = "Le stockage de session est indisponible. Vos réponses restent dans cette page et seront perdues si vous la quittez ou la rechargez.";
+    note.closest("details").open = true;
+  }
 }
 
 export function lireBrouillon(partie) {

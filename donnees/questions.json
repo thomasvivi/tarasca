@@ -7,6 +7,232 @@
     "incertain": "Je ne sais pas",
     "horsSujet": "Non concerné"
   },
+  "themes": [
+    {
+      "id": "T01",
+      "picto": "signal",
+      "titre": "Stratégie et intelligence artificielle",
+      "titreCourt": "Stratégie et IA",
+      "questionPrincipale": "Savez-vous où l’intelligence artificielle pourrait réellement vous être utile ?",
+      "description": "Identifier les opportunités, évaluer les risques et orienter les investissements.",
+      "questionsInitiales": [
+        "A",
+        "I",
+        "FEUILLE-ROUTE"
+      ],
+      "questions": [
+        "A",
+        "I",
+        "FEUILLE-ROUTE",
+        "RENTABILITE",
+        "RISQUES",
+        "S"
+      ],
+      "preoccupations": [
+        "preparer-ia",
+        "couts-ia"
+      ],
+      "pistes": [
+        "M01",
+        "M02"
+      ]
+    },
+    {
+      "id": "T02",
+      "picto": "equipe",
+      "titre": "Équipes et compétences",
+      "questionPrincipale": "Vos collaborateurs sont-ils préparés aux évolutions de leur métier ?",
+      "description": "Développer les compétences, accompagner les changements et préserver les savoir-faire.",
+      "questionsInitiales": [
+        "B",
+        "J",
+        "H"
+      ],
+      "questions": [
+        "B",
+        "J",
+        "H",
+        "K",
+        "T",
+        "IA-RESPONSABLE",
+        "CONNAISSANCES"
+      ],
+      "preoccupations": [
+        "competences",
+        "transmettre"
+      ],
+      "pistes": [
+        "M01",
+        "M02",
+        "M03"
+      ]
+    },
+    {
+      "id": "T03",
+      "picto": "planning",
+      "titre": "Processus et organisation du travail",
+      "titreCourt": "Processus et organisation",
+      "questionPrincipale": "Certaines activités pourraient-elles être simplifiées ou automatisées ?",
+      "description": "Réduire les tâches répétitives, les erreurs, les délais et les pertes évitables.",
+      "questionsInitiales": [
+        "D",
+        "C",
+        "P",
+        "F"
+      ],
+      "questions": [
+        "D",
+        "C",
+        "P",
+        "F",
+        "EXCEPTIONS",
+        "CONTROLES",
+        "PERTES",
+        "U",
+        "L",
+        "O"
+      ],
+      "preoccupations": [
+        "processus",
+        "rapports",
+        "anomalies",
+        "suivi-interventions",
+        "pertes-financieres"
+      ],
+      "pistes": [
+        "M02",
+        "M03",
+        "M04"
+      ]
+    },
+    {
+      "id": "T04",
+      "picto": "application",
+      "titre": "Outils, données et système d’information",
+      "titreCourt": "Outils et données",
+      "questionPrincipale": "Vos outils répondent-ils encore aux besoins de votre activité ?",
+      "description": "Fiabiliser les données, améliorer les outils existants et concevoir les solutions manquantes.",
+      "questionsInitiales": [
+        "INTEROPERABILITE",
+        "N",
+        "O"
+      ],
+      "questions": [
+        "INTEROPERABILITE",
+        "N",
+        "O",
+        "G",
+        "E",
+        "ACCES",
+        "S",
+        "Q",
+        "EVOLUTION-OUTILS",
+        "C",
+        "F"
+      ],
+      "preoccupations": [
+        "donnees",
+        "outils",
+        "application",
+        "faisabilite",
+        "developper-activite"
+      ],
+      "pistes": [
+        "M01",
+        "M03",
+        "M04"
+      ]
+    },
+    {
+      "id": "T05",
+      "picto": "transmission",
+      "titre": "Anticipation et autonomie",
+      "questionPrincipale": "Disposez-vous des ressources nécessaires pour anticiper et accompagner les évolutions technologiques ?",
+      "description": "Préparer l’avenir, préserver la maîtrise de vos outils et organiser leur évolution dans la durée.",
+      "questionsInitiales": [
+        "M",
+        "MAINTENANCE",
+        "SUIVI"
+      ],
+      "questions": [
+        "M",
+        "MAINTENANCE",
+        "SUIVI",
+        "VEILLE",
+        "RESPONSABILITES",
+        "AUTONOMIE",
+        "COMPRENDRE-AUTOMATISATIONS",
+        "H",
+        "J",
+        "L",
+        "EVOLUTION-OUTILS"
+      ],
+      "preoccupations": [
+        "anticiper"
+      ],
+      "pistes": [
+        "M01",
+        "M02",
+        "M03",
+        "M04"
+      ]
+    }
+  ],
+  "complements": {
+    "A": [
+      "RENTABILITE",
+      "RISQUES"
+    ],
+    "I": [
+      "S",
+      "RISQUES"
+    ],
+    "B": [
+      "T",
+      "IA-RESPONSABLE"
+    ],
+    "J": [
+      "K"
+    ],
+    "H": [
+      "CONNAISSANCES"
+    ],
+    "D": [
+      "EXCEPTIONS",
+      "CONTROLES",
+      "U"
+    ],
+    "P": [
+      "PERTES"
+    ],
+    "INTEROPERABILITE": [
+      "E"
+    ],
+    "N": [
+      "ACCES",
+      "S"
+    ],
+    "O": [
+      "G",
+      "EVOLUTION-OUTILS"
+    ],
+    "G": [
+      "Q"
+    ],
+    "M": [
+      "VEILLE",
+      "L",
+      "J"
+    ],
+    "MAINTENANCE": [
+      "AUTONOMIE",
+      "COMPRENDRE-AUTOMATISATIONS",
+      "H"
+    ],
+    "SUIVI": [
+      "RESPONSABILITES"
+    ]
+  },
   "situations": [
     {
       "id": "A",
@@ -167,6 +393,146 @@
       "domaine": "M03",
       "verification": "Rapprocher quelques demandes réelles, noter les similitudes et garder les correspondances incertaines pour une vérification humaine.",
       "exemple": "07"
+    },
+    {
+      "id": "RENTABILITE",
+      "situation": "Évaluer ce que rapporte un usage de l’IA",
+      "question": "Savez-vous comparer le coût d’un usage de l’IA à ce qu’il vous apporte ?",
+      "domaine": "M01",
+      "verification": "Comparer une tâche avec et sans IA en comptant les abonnements, le temps de relecture et les corrections.",
+      "exemple": "15"
+    },
+    {
+      "id": "RISQUES",
+      "situation": "Évaluer les risques d’un usage de l’IA",
+      "question": "Savez-vous quelles erreurs ou divulgations poseront problème pour l’usage envisagé ?",
+      "domaine": "M01",
+      "verification": "Prendre un cas d’usage, recenser ses données sensibles et imaginer les conséquences d’une réponse fausse.",
+      "exemple": "09"
+    },
+    {
+      "id": "FEUILLE-ROUTE",
+      "situation": "Prioriser les projets numériques",
+      "question": "Avez-vous défini les prochaines étapes de vos projets numériques ?",
+      "domaine": "M01",
+      "verification": "Classer les projets par utilité, effort, risques et capacité de l’équipe, puis choisir un premier essai.",
+      "exemple": "15"
+    },
+    {
+      "id": "IA-RESPONSABLE",
+      "situation": "Utiliser l’IA avec discernement",
+      "question": "Vos collaborateurs savent-ils vérifier une réponse produite par une IA avant de l’utiliser ?",
+      "domaine": "M02",
+      "verification": "Relire ensemble un brouillon produit par une IA, comparer les sources et vérifier quelles données peuvent être partagées.",
+      "exemple": "14"
+    },
+    {
+      "id": "CONNAISSANCES",
+      "situation": "Partager les connaissances essentielles",
+      "question": "Les règles métier essentielles sont-elles accessibles aux personnes qui en ont besoin ?",
+      "domaine": "M02",
+      "verification": "Choisir une procédure importante, demander à un collègue de la retrouver et signaler les exceptions qui manquent.",
+      "exemple": "16"
+    },
+    {
+      "id": "EXCEPTIONS",
+      "situation": "Traiter les situations inhabituelles",
+      "question": "Vos équipes savent-elles comment traiter un dossier qui sort de la procédure habituelle ?",
+      "domaine": "M03",
+      "verification": "Rejouer une exception récente et préciser qui intervient, à quel moment et avec quelles informations.",
+      "exemple": "01"
+    },
+    {
+      "id": "CONTROLES",
+      "situation": "Détecter les oublis dans le travail courant",
+      "question": "Disposez-vous d’un contrôle pour repérer les dossiers oubliés ?",
+      "domaine": "M03",
+      "verification": "Choisir un passage de relais entre deux équipes et vérifier comment elles repèrent un dossier resté sans suite.",
+      "exemple": "19"
+    },
+    {
+      "id": "PERTES",
+      "situation": "Repérer les pertes évitables",
+      "question": "Savez-vous repérer les dysfonctionnements qui entraînent une perte financière ?",
+      "domaine": "M03",
+      "verification": "Examiner quelques dossiers et rapprocher ressaisies, retards ou prestations non facturées de leurs conséquences observables.",
+      "exemple": "19"
+    },
+    {
+      "id": "INTEROPERABILITE",
+      "situation": "Faire circuler les données entre logiciels",
+      "question": "Les informations utiles passent-elles d’un logiciel à l’autre sans nouvelle saisie ?",
+      "domaine": "M03",
+      "verification": "Suivre une donnée entre deux outils et vérifier les fonctions d’import ou d’export avant d’envisager une intégration.",
+      "exemple": "10"
+    },
+    {
+      "id": "ACCES",
+      "situation": "Adapter les accès aux responsabilités",
+      "question": "Chaque collaborateur peut-il accéder aux seules données nécessaires à son travail ?",
+      "domaine": "M01",
+      "verification": "Choisir un fichier sensible, vérifier les droits des personnes concernées et convenir de qui les met à jour.",
+      "exemple": "02"
+    },
+    {
+      "id": "EVOLUTION-OUTILS",
+      "situation": "Adapter les outils lorsque le métier évolue",
+      "question": "Pouvez-vous faire évoluer un outil quand vos règles métier changent ?",
+      "domaine": "M04",
+      "verification": "Prendre une règle susceptible de changer, vérifier qui peut la modifier et comment tester le résultat sur un dossier.",
+      "exemple": "21"
+    },
+    {
+      "id": "VEILLE",
+      "situation": "Suivre les évolutions utiles au métier",
+      "question": "Savez-vous où repérer les évolutions technologiques utiles à votre activité ?",
+      "domaine": "M01",
+      "verification": "Choisir deux sources métier et noter quand et avec qui faire le point sur une évolution pertinente.",
+      "exemple": "15"
+    },
+    {
+      "id": "COMPRENDRE-AUTOMATISATIONS",
+      "situation": "Comprendre les traitements automatisés",
+      "question": "Vos équipes peuvent-elles expliquer ce qu’un traitement automatisé fait sur un dossier ?",
+      "domaine": "M02",
+      "verification": "Faire suivre un dossier à un collègue de l’entrée au résultat et lui demander de repérer une étape qui exige un contrôle humain.",
+      "exemple": "12"
+    },
+    {
+      "id": "MAINTENANCE",
+      "situation": "Maintenir les solutions en service",
+      "question": "Disposez-vous des compétences nécessaires pour entretenir vos outils essentiels ?",
+      "domaine": "M04",
+      "verification": "Choisir une intervention de maintenance courante. Vérifier qui sait l’effectuer, où sont les consignes et comment tester le résultat.",
+      "exemple": "21",
+      "missionsComplementaires": [
+        "M02"
+      ]
+    },
+    {
+      "id": "AUTONOMIE",
+      "situation": "Poursuivre une activité sans un prestataire",
+      "question": "Pouvez-vous poursuivre une activité essentielle si votre prestataire est indisponible ?",
+      "domaine": "M02",
+      "verification": "Simuler une absence de prestataire. Vérifier les accès, la documentation et les tâches qu’un collègue peut reprendre.",
+      "exemple": "16"
+    },
+    {
+      "id": "RESPONSABILITES",
+      "situation": "Décider des évolutions numériques",
+      "question": "Savez-vous qui décide lorsqu’un outil numérique doit évoluer ?",
+      "domaine": "M01",
+      "verification": "Prendre une demande récente et nommer les personnes qui proposent, testent, valident et suivent le changement.",
+      "exemple": "17"
+    },
+    {
+      "id": "SUIVI",
+      "situation": "Organiser le suivi dans la durée",
+      "question": "Avez-vous prévu des points réguliers pour revoir vos outils et vos priorités numériques ?",
+      "domaine": "M01",
+      "verification": "Fixer un premier point de revue pour examiner les incidents, les compétences à transmettre et les décisions à prendre.",
+      "exemple": "21",
+      "rythme": "suivi"
     }
   ],
   "relance": {
