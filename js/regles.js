@@ -44,7 +44,7 @@ export function evaluerProjet(configuration, description, reponses, sujetsChoisi
   const manquants = [];
   for (const { id, titre, rubrique } of configuration.champs) {
     const valeur = reponses[id]?.trim();
-    if (valeur) resultat[rubrique].push(titre + " — " + valeur);
+    if (valeur) resultat[rubrique].push(titre + "\n" + valeur);
     else if (rubrique !== "aApprofondir") manquants.push(titre.toLocaleLowerCase("fr"));
   }
   if (manquants.length) resultat.aApprofondir.push(

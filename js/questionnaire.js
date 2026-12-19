@@ -197,8 +197,8 @@ function afficherSynthese() {
     ? point.texte + " (" + point.etat.toLocaleLowerCase("fr") + ")" : point.texte);
   if (bilan.desaccord) {
     aApprofondir.push("Les personnes concernées ne s’accordent pas entièrement sur le résultat. Clarifiez les définitions ensemble avant de choisir une solution.");
-    if (notes.versionA?.trim()) aApprofondir.push("Première version — " + notes.versionA.trim());
-    if (notes.versionB?.trim()) aApprofondir.push("Deuxième version — " + notes.versionB.trim());
+    if (notes.versionA?.trim()) aApprofondir.push("Première version\n" + notes.versionA.trim());
+    if (notes.versionB?.trim()) aApprofondir.push("Deuxième version\n" + notes.versionB.trim());
   }
 
   const pistes = [];
@@ -208,7 +208,7 @@ function afficherSynthese() {
     pistes.push({ domaine, motifs: motifs.map(motif => {
       actions.add(motif.verification);
       for (const id of motif.exemples) if (!exemples.has(id)) exemples.set(id, { id, domaine });
-      return motif.situation + " — « " + questions.reponses[motif.reponse] + " » à la question « " + motif.question + " »";
+      return motif.situation + ". Vous avez répondu « " + questions.reponses[motif.reponse] + " » à la question « " + motif.question + " ».";
     }) });
   }
   const message = pistes.length ? "Ces pistes traduisent les difficultés que vous avez signalées."
