@@ -295,6 +295,20 @@ p { color: var(--body); }
 .end-band .button:hover { background: var(--mint); }
 .end-band :focus-visible { outline-color: #ffc4a4; }
 
+.about-teaser, .about-profile {
+  display: grid; grid-template-columns: minmax(0, min(30vw, 10.5rem)) minmax(0, 1fr);
+  align-items: start; gap: clamp(.85rem, 3vw, 2rem);
+}
+.about-teaser { padding-bottom: clamp(30px, 4vw, 56px); }
+.about-teaser p { margin-block: .45rem; }
+.portrait-placeholder {
+  display: grid; align-content: center; aspect-ratio: 1; padding: .35rem;
+  color: var(--body); background: var(--wash); border: 1px solid var(--wire); border-radius: 8px;
+  font-size: .79rem; text-align: center;
+}
+.profile-details { display: grid; gap: .75rem; margin-top: .75rem; }
+.profile-details dt { font-weight: 700; }
+.profile-details dd { color: var(--body); }
 .credibility-band { background: var(--wash); border-top: 1px solid var(--line); }
 .credibility-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
