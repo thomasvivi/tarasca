@@ -1,6 +1,8 @@
-import { initialiserQuestionnaire } from "./questionnaire.js";
-import { initialiserProjet } from "./projet.js";
+import { initialiserQuestionnaire, reinitialiserQuestionnaire } from "./questionnaire.js";
+import { initialiserProjet, reinitialiserProjet } from "./projet.js";
 import { mettreAJourImpression } from "./synthese.js";
+
+import { conserverBrouillon, effacerBrouillon, lireBrouillon } from "./brouillon.js";
 
 const navigation = document.querySelector("#modes-evaluation");
 const liens = navigation.querySelectorAll("[data-mode]");
@@ -15,10 +17,17 @@ function modeCourant() {
   return new URLSearchParams(location.search).get("mode") === "projet" ? "projet" : "exploration";
 }
 
+const adresse = new URL(location.href);
+if (!adresse.searchParams.has("mode") && lireBrouillon("mode") === "projet") {
+  adresse.searchParams.set("mode", "projet");
+  history.replaceState(null, "", adresse);
+}
+
 let dernierMode;
 
-function afficherMode(cibler = false) {
+function afficherMode(cibler = false, memoriser = true) {
   const courant = modeCourant();
+  if (memoriser && lireBrouillon("mode") !== courant) conserverBrouillon("mode", courant);
   const changement = dernierMode !== courant;
   dernierMode = courant;
   const themes = new URLSearchParams(location.search).get("themes");
@@ -37,6 +46,7 @@ function afficherMode(cibler = false) {
     modes[courant].initialiser();
   }
   mettreAJourImpression();
+  document.querySelector("#preparer-besoin").hidden = modes[courant].panneau.hasAttribute("data-pret");
   if (cibler && changement) {
     const panneau = modes[courant].panneau;
     panneau.scrollIntoView({ block: "start" });
@@ -48,8 +58,29 @@ navigation.addEventListener("click", evenement => {
   const lien = evenement.target.closest("[data-mode]");
   if (!lien || evenement.button !== 0 || evenement.metaKey || evenement.ctrlKey || evenement.shiftKey || evenement.altKey) return;
   evenement.preventDefault();
-  if (modeCourant() !== lien.dataset.mode) history.pushState(null, "", lien.href);
+  if (modeCourant() !== lien.dataset.mode) {
+    const depart = new URL(location.href);
+    if (!depart.searchParams.has("mode")) {
+      depart.searchParams.set("mode", modeCourant());
+      history.replaceState(null, "", depart);
+    }
+    history.pushState(null, "", lien.href);
+  }
   afficherMode(true);
 });
 window.addEventListener("popstate", () => afficherMode(true));
+document.querySelector("#effacer-brouillon").addEventListener("click", () => {
+  if (!confirm("Effacer les réponses, la description du projet et le texte de la synthèse dans cet onglet ?")) return;
+  effacerBrouillon();
+  const url = new URL(location.href);
+  url.searchParams.delete("mode");
+  history.replaceState(null, "", url);
+  reinitialiserQuestionnaire();
+  reinitialiserProjet();
+  afficherMode(true, false);
+  document.querySelector("#etat-brouillon").textContent = "Vos réponses et vos brouillons ont été effacés.";
+});
+
+navigation.hidden = false;
+document.querySelector("#parcours-evaluation").hidden = false;
 afficherMode();

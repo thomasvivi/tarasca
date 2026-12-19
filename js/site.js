@@ -11,14 +11,15 @@ for (const lien of document.querySelectorAll("[data-canal-contact]")) {
   if (valeur) valeur.textContent = canal === "courriel" ? courriel.trim() : telephone.trim();
   lien.hidden = false;
 }
-for (const noeud of document.querySelectorAll("[data-canal-manquant]")) {
-  noeud.hidden = Boolean(canauxContact[noeud.dataset.canalManquant]);
-}
 for (const noeud of document.querySelectorAll("[data-zone-intervention]")) {
   if (zoneIntervention.trim()) noeud.textContent = " " + zoneIntervention.trim();
 }
 const premierContact = document.querySelector("[data-premier-echange]");
-if (premierContact && premierEchange.trim()) premierContact.textContent = premierEchange.trim();
+if (premierContact && premierEchange.trim()) {
+  premierContact.textContent = premierEchange.trim();
+  premierContact.parentElement.hidden = false;
+}
+for (const lien of document.querySelectorAll("[data-contact-fallback]")) lien.hidden = contactDisponible;
 
 const menu = document.querySelector("#menu-principal");
 const declencheur = document.querySelector(".menu-toggle");

@@ -1,0 +1,140 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { canauxContact } from "../js/contact.js";
+import { schemaMission, typesMissions, validerMissions } from "../js/donnees.js";
+
+const racine = new URL("../", import.meta.url);
+const echapper = valeur => String(valeur).replace(/[&<>"']/g, signe =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[signe]));
+
+function lienRessource(valeur) {
+  // Une référence relative est stockée depuis la racine du site, qui peut être /tarasca/.
+  const base = new URL("https://tarasca.invalid/");
+  const url = new URL(valeur, base);
+  return url.origin === base.origin ? ".." + url.pathname + url.search + url.hash : url.href;
+}
+
+function lienEvaluation(fiche) {
+  const themes = [...(fiche.preoccupations ?? []), ...(fiche.questions ?? [])];
+  const parametres = new URLSearchParams({ mode: themes.length ? "exploration" : "projet" });
+  if (themes.length) parametres.set("themes", themes.join(","));
+  return "../evaluer-vos-besoins/?" + parametres;
+}
+
+function dessin(trace, vue, classe) {
+  return '<svg class="' + classe + '" viewBox="' + vue +
+    '" aria-hidden="true"><path d="' + trace + '"/></svg>';
+}
+
+function schema(fiche) {
+  const { type, etapes } = schemaMission(fiche);
+  const noeud = texte => '<span class="mini-node">' + echapper(texte) + '</span>';
+  if (type === "comparaison") {
+    return '<div class="mini-comparison" role="group" aria-label="Comparaison des deux calculs">' +
+      '<p class="mini-node">' + echapper(etapes[0]) + '</p>' +
+      dessin("M50 0v9m-25 13V9h50v13", "0 0 100 22", "comparison-wire") +
+      '<ul>' + etapes.slice(1).map(texte => '<li>' + noeud(texte) + '</li>').join("") + '</ul></div>';
+  }
+  return '<ol class="mini-diagram" aria-label="Étapes de l’exemple">' + etapes.map((texte, index) =>
+    '<li>' + (index ? dessin("M1 7h15m-4-4 4 4-4 4", "0 0 18 14", "mini-arrow") : "") +
+    noeud(texte) + '</li>').join("") + '</ol>';
+}
+
+const rubriques = {
+  situation: "Situation", intervention: "Notre intervention", livrable: "Ce que vous recevez",
+  reprise: "Ce que vous pouvez reprendre sans nous", benefice: "Bénéfice attendu", verification: "Comment le vérifier"
+};
+
+function termes(paires) {
+  return paires.map(([titre, texte]) =>
+    "              <div><dt>" + echapper(titre) + "</dt><dd>" + echapper(texte) + "</dd></div>"
+  ).join("\n");
+}
+
+function sourcesHtml(sources) {
+  if (!sources?.length) return [];
+  return [
+    '            <section class="example-sources">',
+    "              <h3>Sources externes</h3>",
+    "              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>",
+    "              <ul>",
+    ...sources.map(source => '                <li><a href="' + echapper(lienRessource(source.url)) +
+      '" target="_blank" rel="noopener noreferrer">' + echapper(source.titre) + '</a></li>'),
+    "              </ul>",
+    "            </section>"
+  ];
+}
+
+function ficheHtml(fiche) {
+  const type = fiche.type ?? "exemple";
+  const mention = fiche.mention ?? (type === "exemple" ? "" : typesMissions[type]);
+  const qualification = fiche.mention ? typesMissions[type] + " · " + fiche.mention : typesMissions[type];
+  const etiquettes = [...(fiche.secteurs ?? []), ...(fiche.thematiques ?? [])];
+  const codes = fiche.domaines.map(domaine => '<span class="mission-code ' + domaine.toLowerCase() +
+    '">' + domaine + '</span>').join("");
+  const methode = fiche.lienMethode === "chiffrage" ? "../methode/cas-chiffrage/" : "../methode/#" + fiche.lienMethode;
+  return [
+    '        <details id="exemple-' + fiche.id + '" data-domaines="' + fiche.domaines.join(" ") + '" data-type="' + type + '">',
+    '          <summary>',
+    '            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#' + (fiche.picto ?? "documents") + '"/></svg>',
+    '            <span class="fiche-presentation">',
+    '              <strong class="fiche-titre">' + echapper(fiche.titre) + '</strong>',
+    fiche.sousTitre && '              <span class="fiche-sous-titre">' + echapper(fiche.sousTitre) + '</span>',
+    '              <span class="fiche-resume">' + echapper(fiche.resume ?? fiche.situation) + '</span>',
+    mention && '              <small class="fiche-signal">' + echapper(mention) + '</small>',
+    '            </span>',
+    '            <span class="example-codes">' + codes + '</span>',
+    '          </summary>',
+    '          <div class="example-detail">',
+    '            <p class="fiche-type eyebrow">' + echapper(qualification) + '</p>',
+    etiquettes.length && '            <p class="fiche-thematiques">' + echapper(etiquettes.join(" · ")) + '</p>',
+    fiche.schema && '            ' + schema(fiche),
+    '            <dl class="fiche-contenu">',
+    termes(Object.entries(rubriques).filter(([cle]) => fiche[cle]?.trim()).map(([cle, titre]) => [titre, fiche[cle]])),
+    '            </dl>',
+    ...(fiche.benefices?.length ? [
+      '            <div class="fiche-benefices">',
+      '              <h3>Bénéfices recherchés</h3>',
+      '              <dl>',
+      termes(fiche.benefices.map(({ titre, texte }) => [titre, texte])),
+      '              </dl>',
+      '            </div>'
+    ] : []),
+    ...sourcesHtml(fiche.sources),
+    '            <div class="example-links">',
+    fiche.lienDemonstration && '              <a href="' + echapper(lienRessource(fiche.lienDemonstration)) + '" target="_blank" rel="noopener">Ouvrir le démonstrateur (nouvel onglet)</a>',
+    '              <a href="#exemple-' + fiche.id + '" data-lien-fiche>Lien direct vers la fiche</a>',
+    fiche.lienMethode && '              <a href="' + echapper(methode) + '">Lire le récit complet</a>',
+    '              <a href="' + echapper(lienEvaluation(fiche)) + '">Évaluer une situation proche</a>',
+    '            </div>',
+    '          </div>',
+    '        </details>'
+  ].filter(Boolean).join("\n");
+}
+
+async function remplacerBloc(chemin, marqueur, bloc) {
+  const fichier = new URL(chemin, racine);
+  const original = await readFile(fichier, "utf8");
+  const nl = original.includes("\r\n") ? "\r\n" : "\n";
+  const debut = "<!-- Début : " + marqueur + " -->";
+  const fin = "<!-- Fin : " + marqueur + " -->";
+  const premier = original.indexOf(debut);
+  const dernier = original.indexOf(fin);
+  if (premier < 0 || dernier <= premier || original.lastIndexOf(debut) !== premier ||
+      original.lastIndexOf(fin) !== dernier) throw new Error("Marqueurs invalides dans " + chemin);
+  const marge = original.slice(original.lastIndexOf("\n", premier) + 1, premier);
+  const resultat = original.slice(0, premier + debut.length) + nl +
+    (bloc ? bloc.replaceAll("\n", nl) + nl : "") + marge + original.slice(dernier);
+  if (resultat !== original) await writeFile(fichier, resultat);
+}
+
+const fiches = validerMissions(JSON.parse(await readFile(new URL("donnees/missions.json", racine), "utf8")));
+const libellesContact = {
+  courriel: "Écrire au cabinet", telephone: "Appeler le cabinet",
+  linkedin: "Contacter le cabinet sur LinkedIn", rendezVous: "Prendre rendez-vous"
+};
+const liens = Object.entries(canauxContact).filter(([, href]) => href).map(([canal, href]) =>
+  '          <a class="button secondary" href="' + echapper(href) + '">' + libellesContact[canal] + '</a>');
+
+await remplacerBloc("missions/index.html", "catalogue généré", fiches.map(ficheHtml).join("\n"));
+await remplacerBloc("evaluer-vos-besoins/index.html", "contact généré", liens.length ?
+  ['        <div class="actions">', ...liens, "        </div>"].join("\n") : "");

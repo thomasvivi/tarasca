@@ -11,9 +11,9 @@
     {
       "id": "A",
       "situation": "Choisir un usage de l’IA",
-      "question": "Savez-vous quand l’IA apporte assez de valeur pour justifier son coût et ses risques ?",
+      "question": "Savez-vous évaluer l’intérêt de l’IA pour une tâche précise ?",
       "domaine": "M01",
-      "verification": "Comparer une tâche avec et sans assistance, relecture incluse.",
+      "verification": "Comparer une tâche avec et sans IA. Inclure les coûts, le temps de relecture et les conséquences d’une erreur.",
       "exemple": "15"
     },
     {
@@ -115,17 +115,17 @@
     {
       "id": "N",
       "situation": "Vérifier les données d’une décision",
-      "question": "Pouvez-vous retrouver les sources et les règles de calcul derrière les données qui guident vos décisions ?",
+      "question": "Pouvez-vous expliquer d’où vient un indicateur sur lequel vous vous appuyez ?",
       "domaine": "M03",
-      "verification": "Suivre un indicateur jusqu’à ses sources et vérifier sa définition avec les personnes qui l’utilisent.",
+      "verification": "Prendre un indicateur utilisé pour décider, retrouver les données sources et vérifier sa règle de calcul avec l’équipe.",
       "exemple": "17"
     },
     {
       "id": "O",
       "situation": "Faire évoluer les outils en place",
-      "question": "Vos outils actuels permettent-ils de réaliser la tâche avec des règles fiables et sans contournement manuel ?",
+      "question": "Pouvez-vous réaliser la tâche de façon fiable avec l’outil actuel ?",
       "domaine": "M03",
-      "verification": "Rejouer une tâche avec votre outil actuel et vérifier ses réglages ou ses fonctions d’import avant d’envisager un remplacement.",
+      "verification": "Rejouer une tâche dans l’outil actuel. Vérifier ses règles de calcul ou d’import et noter les contournements manuels.",
       "exemple": "12"
     },
     {
@@ -139,9 +139,9 @@
     {
       "id": "Q",
       "situation": "Étudier la faisabilité d’un nouveau service",
-      "question": "Avez-vous défini les premiers utilisateurs, le résultat minimum et les conditions de faisabilité du service ?",
+      "question": "Avez-vous vérifié que votre service est réalisable dans un premier cas d’usage ?",
       "domaine": "M04",
-      "verification": "Décrire une première utilisation, vérifier qu’elle répond à un besoin réel et comparer les options existantes avant d’investir.",
+      "verification": "Décrire une première utilisation avec les personnes visées, préciser le résultat minimum et vérifier la faisabilité avant d’investir.",
       "exemple": "20"
     },
     {
@@ -185,7 +185,8 @@
   },
   "accord": {
     "question": "Les personnes concernées s’accordent-elles sur le résultat attendu ?",
-    "precision": "Quelles sont les deux versions à clarifier ?"
+    "precision": "Quelles sont les deux versions à clarifier ?",
+    "verification": "Comparer les deux versions d’un même dossier et convenir du résultat à vérifier ensemble."
   },
   "preoccupations": [
     {

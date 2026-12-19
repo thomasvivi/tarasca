@@ -46,7 +46,7 @@
     <header class="wrap page-intro">
       <p class="eyebrow"><span class="rule"></span> Nos missions</p>
       <h1>Quel problème cherchez-vous à résoudre&nbsp;?</h1>
-      <p class="lede">Choisissez un domaine et ouvrez une situation proche de la vôtre. Ces exemples illustrent des prestations possibles.</p>
+      <p class="lede">Ouvrez une situation proche de la vôtre. Ces exemples illustrent des prestations possibles dans nos quatre domaines.</p>
     </header>
     <section class="wrap catalogue" aria-label="Catalogue des missions">
       <nav class="filters" aria-label="Filtrer les exemples" hidden id="filtres">
@@ -57,15 +57,761 @@
         <a href="?domaine=M04" data-filtre="M04"><span class="mission-code m04">M04</span> Concevoir une solution</a>
         <a href="?domaine=combines" data-filtre="combines">Projets combinés</a>
       </nav>
-      <div id="catalogue-entete" hidden>
-        <div class="catalogue-heading"><h2 id="domaine-titre"></h2><p class="eyebrow" id="compte-exemples" role="status"></p></div>
+      <div id="catalogue-entete">
+        <div class="catalogue-heading"><h2 id="domaine-titre">Catalogue des missions</h2><p class="eyebrow" id="compte-exemples" role="status"></p></div>
         <p id="domaine-introduction" class="domaine-introduction" hidden></p>
         <dl id="catalogue-livrables" class="fiche-contenu" hidden></dl>
       </div>
-      <p id="chargement" role="status">Chargement des exemples…</p>
+      <p id="chargement" role="status" hidden></p>
       <button id="reessayer" type="button" class="button secondary" hidden>Réessayer</button>
-      <div id="exemples"></div>
-      <noscript><p>Activez JavaScript pour charger le catalogue depuis les données locales.</p></noscript>
+      <div id="exemples" class="example-list">
+        <!-- Début : catalogue généré -->
+        <details id="exemple-01" data-domaines="M03" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#documents"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Une commande corrigée par mail finit en double</strong>
+              <span class="fiche-resume">Des commandes corrigées par courriel peuvent être saisies deux fois.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m03">M03</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <ol class="mini-diagram" aria-label="Étapes de l’exemple"><li><span class="mini-node">Bon PDF · 48 filtres</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Courriel · 36 filtres</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Le gestionnaire confirme 36</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Un seul import · 3 cartons</span></li></ol>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Un distributeur reçoit une commande de 48 filtres. Un deuxième courriel ramène la quantité à 36, avec le premier bon en pièce jointe.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous rapprochons les deux messages et présentons les versions au gestionnaire. Après confirmation, un seul import est préparé.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un rapport journalier automatique sépare les commandes traitées des anomalies à vérifier.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Vérifier une commande signalée avant de la valider.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>En rejouant les deux messages, le gestionnaire retrouve une seule commande de trois cartons de douze.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Erreurs évitées</dt><dd>Un identifiant de commande commun aide à repérer et écarter un doublon.</dd></div>
+              <div><dt>Temps libéré</dt><dd>Le contrôle cible les corrections et les exceptions.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://cloud.esker.fr/fm/others/fr-esker-cas-client-fuchs-lubrifiants-demandes-commandes-clients-web.pdf#page=2" target="_blank" rel="noopener noreferrer">Cas publié par Esker · FUCHS et le traitement des commandes reçues par courriel (PDF)</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-01" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=processus%2Cdonnees%2CD">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-02" data-domaines="M01" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#recherche"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Peut-on confier la lecture d’un appel d’offres à l’IA ?</strong>
+              <span class="fiche-resume">Un avis rectificatif déplace une échéance essentielle d’un appel d’offres.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01">M01</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Un avis rectificatif déplace la visite obligatoire d’un chantier. La synthèse confond l’heure limite de dépôt avec l’ouverture des offres.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Sur des dossiers clos, le chargé d’affaires compare sa lecture avec celle de l’IA et mesure le temps de vérification.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un relevé des modifications indique la pièce, la page et la date remplacée.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Retrouver les pièces et contrôler les échéances avant de déposer un dossier.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Le chargé d’affaires retrouve chaque échéance critique dans l’avis et décide si l’assistance est assez fiable.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Réduction des risques</dt><dd>Les dates à vérifier restent reliées aux documents qui les justifient.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.boamp.fr/telechargements/FILES/PDF/2026/12/26-122085.pdf#page=5" target="_blank" rel="noopener noreferrer">Avis officiel · BOAMP, visite obligatoire et échéances rectifiées à Achenheim (p. 5–6, PDF)</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-02" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=preparer-ia%2Cdonnees%2CS%2CI">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-03" data-domaines="M02" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#graphique"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Construire et expliquer son premier tableau de bord Power BI</strong>
+              <span class="fiche-resume">Plusieurs interventions sur un même dossier faussent le tableau de bord.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m02">M02</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <ol class="mini-diagram" aria-label="Étapes de l’exemple"><li><span class="mini-node">Observer les pratiques</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Apprendre sur un dossier réel</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Tester avec un collègue</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Expliquer le résultat en autonomie</span></li></ol>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Une agence compte trois interventions sur un même dossier. Son tableau de bord surestime le nombre de dossiers clôturés.</dd></div>
+              <div><dt>Notre intervention</dt><dd>En atelier, les responsables relient les tables dans Power BI, définissent le taux de clôture et construisent une vue par agence.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Chaque participant repart avec un rapport actualisable et les définitions de ses indicateurs.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Actualiser le rapport, expliquer ses indicateurs et vérifier les chiffres avant diffusion.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Sur les données du mois suivant, il retrouve le taux à partir des lignes sources et ne compte le dossier qu’une fois. Chaque responsable valide les chiffres de son agence avant de les partager.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Développement des compétences</dt><dd>L’équipe apprend à construire le tableau et à expliquer le calcul.</dd></div>
+              <div><dt>Amélioration de la qualité</dt><dd>Un dossier est compté une seule fois selon la définition retenue.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://learn.microsoft.com/fr-fr/dax/distinctcount-function-dax" target="_blank" rel="noopener noreferrer">Guide Microsoft · Compter les dossiers distincts dans Power BI</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-03" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=competences%2Cdonnees%2CT">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-04" data-domaines="M04" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#tableaux"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Interroger plusieurs fichiers Excel en français</strong>
+              <span class="fiche-resume">Trois classeurs doivent être consultés pour calculer la marge d’une commande.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m04">M04</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Pour connaître la marge d’une commande, la direction doit ouvrir trois classeurs de ventes, d’achats et de transport.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous installons un assistant local qui consulte les fichiers en lecture seule. Une fonction vérifiée regroupe les frais par commande et calcule la marge.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>La réponse présente les postes retenus, les montants manquants et les lignes sources.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Refaire le calcul de marge depuis les lignes sources et traiter les montants manquants.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Le responsable peut refaire le calcul et vérifier que les frais de transport communs aux deux articles ne sont comptés qu’une fois. Il décide s’il peut utiliser la marge dans son bilan.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Temps libéré</dt><dd>Les données utiles sont rassemblées au même endroit.</dd></div>
+              <div><dt>Autonomie</dt><dd>Le responsable peut refaire le calcul à partir des sources.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://docs.ollama.com/capabilities/tool-calling" target="_blank" rel="noopener noreferrer">Documentation Ollama · Confier un calcul à une fonction appelée par le modèle (anglais)</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-04" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=outils%2Cdonnees%2CN">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-07" data-domaines="M01 M03 M04" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#dossier"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Préparer la qualification d’un prospect</strong>
+              <span class="fiche-resume">Deux demandes peuvent désigner le même prospect, alors que des sociétés portent des noms proches.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <ol class="mini-diagram" aria-label="Étapes de l’exemple"><li><span class="mini-node">Demande entrante</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Recherche et rapprochement des informations</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Fiche de qualification</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Décision du commercial</span></li></ol>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Un prospect écrit deux fois sous des noms commerciaux différents. Plusieurs sociétés portent un nom proche.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous rapprochons les demandes. Un agent consulte les sources autorisées pour retrouver le SIREN et le dernier bilan public disponible.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Une fiche indique les sources, leur date, les homonymies et les informations introuvables.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Vérifier l’identité d’un prospect et décider de le contacter.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Le commercial vérifie l’identité avant de décider s’il souhaite prendre contact. Aucun message ne part automatiquement.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Erreurs évitées</dt><dd>Les correspondances incertaines sont signalées avant tout rapprochement.</dd></div>
+              <div><dt>Temps libéré</dt><dd>Les sources et les informations manquantes sont regroupées dans une fiche.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.pipedrive.com/fr/case-studies/etude-de-cas-agilicom" target="_blank" rel="noopener noreferrer">Cas publié par Pipedrive · Comment AGILiCOM qualifie ses prospects</a></li>
+                <li><a href="https://recherche-entreprises.api.gouv.fr/docs/" target="_blank" rel="noopener noreferrer">Service public · Rechercher et identifier une entreprise par son SIREN</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-07" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=processus%2Cdonnees%2CU">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-08" data-domaines="M02" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#equipe"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Mon poste change avec l’IA</strong>
+              <span class="fiche-resume">Après l’adoption de l’IA, les salariés traitent surtout les dossiers difficiles.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m02">M02</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Depuis que l’IA prépare les réponses courantes, les salariés traitent surtout les dossiers difficiles. Le manager manque de repères pour répartir la charge.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Avec les salariés, nous observons une journée de travail et identifions les tâches déplacées. L’équipe s’entraîne sur un cas délicat.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Une fiche précise ce que chacun vérifie et quand solliciter un collègue.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Réexaminer les exceptions en équipe et ajuster la répartition des vérifications.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Après quelques semaines, les salariés et leur manager réexaminent les exceptions et ajustent la répartition du travail.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Développement des compétences</dt><dd>Les salariés acquièrent des repères pour traiter les exceptions.</dd></div>
+              <div><dt>Amélioration de la qualité</dt><dd>L’équipe clarifie les cas à traiter seule et ceux à transmettre.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages" target="_blank" rel="noopener noreferrer">Témoignages Anact · Comment quatre établissements ont accompagné un changement numérique</a></li>
+                <li><a href="https://www.anact.fr/quelques-cles-pour-reussir-votre-projet-numerique" target="_blank" rel="noopener noreferrer">Guide Aract Occitanie · Les étapes d’un projet numérique</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-08" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=competences%2Canticiper%2CK">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-09" data-domaines="M01" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#calcul"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Un devis plausible peut coûter 400 €</strong>
+              <span class="fiche-resume">Un devis préparé par l’IA paraît cohérent, mais sa marge mérite d’être recalculée.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01">M01</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <div class="mini-comparison" role="group" aria-label="Comparaison des deux calculs"><p class="mini-node">Coût · 8 000 € HT</p><svg class="comparison-wire" viewBox="0 0 100 22" aria-hidden="true"><path d="M50 0v9m-25 13V9h50v13"/></svg><ul><li><span class="mini-node">Marge de 20 % du coût · 9 600 €</span></li><li><span class="mini-node">Marque de 20 % du prix · 10 000 €</span></li></ul></div>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Un brouillon de devis produit par une IA propose 9 600 € HT pour un coût de 8 000 €. La direction souhaite conserver 20 % du prix de vente.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous clarifions la différence entre taux de marge et taux de marque. L’IA prépare le texte et une formule contrôlée calcule le prix.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un classeur de contrôle accompagne la fiche des règles de calcul.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Refaire le calcul du devis et expliquer un écart avant de signer.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Le responsable retrouve 10 000 € HT et peut expliquer les 400 € d’écart avant de signer.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Pertes financières potentiellement évitées</dt><dd>Le contrôle du taux retenu aide à repérer un prix sous-évalué avant la signature.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.compta-facile.com/taux-de-marge-taux-de-marque-definition-calcul/" target="_blank" rel="noopener noreferrer">Repère comptable · Taux de marge et taux de marque, quelle différence ?</a></li>
+                <li><a href="https://arxiv.org/abs/2311.11944" target="_blank" rel="noopener noreferrer">Étude FinanceBench · Évaluer les réponses de l’IA à des questions financières (anglais)</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-09" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=preparer-ia%2Cdonnees%2CN%2CI">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-10" data-domaines="M04" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#planning"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Mettre à jour un planning Excel depuis le terrain</strong>
+              <span class="fiche-resume">Les chefs de site modifient un planning depuis le terrain et risquent d’écraser une formule.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m04">M04</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Sur le terrain, les chefs de site n’ont besoin de modifier que la date et le statut d’une intervention. Une mauvaise saisie peut écraser une formule.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous créons une vue web mobile limitée aux dossiers et champs autorisés, avec des alertes sur les dates incohérentes.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un formulaire relié au planning conserve l’historique des modifications.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Mettre à jour le planning sur le terrain et choisir la version à retenir en cas de conflit.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Si deux personnes modifient une même intervention, la seconde voit les versions et choisit la suite avant tout écrasement.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Erreurs évitées</dt><dd>Les modifications restent limitées aux champs autorisés.</dd></div>
+              <div><dt>Amélioration de la qualité</dt><dd>Les conflits de modification peuvent être signalés au moment de la saisie.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://learn.microsoft.com/fr-fr/graph/api/resources/excel?view=graph-rest-1.0" target="_blank" rel="noopener noreferrer">Documentation Microsoft · Lire et modifier un classeur via Microsoft Graph</a></li>
+                <li><a href="https://learn.microsoft.com/fr-fr/connectors/excelonlinebusiness/" target="_blank" rel="noopener noreferrer">Documentation Microsoft · Limites des modifications simultanées dans Excel Online</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-10" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=outils%2Capplication%2CF">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-11" data-domaines="M01 M02 M03 M04" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#signal"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">ProdConnect, faut-il arrêter la machine ?</strong>
+              <span class="fiche-resume">Une alerte de maintenance pose une question concrète : inspecter ou mesurer à nouveau ?</span>
+              <small class="fiche-signal">Cas pédagogique</small>
+            </span>
+            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m02">M02</span><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission · Cas pédagogique</p>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Dans le cas pédagogique ProdConnect, le chef d’atelier reçoit une alerte de maintenance. Faut-il inspecter la machine ou demander une mesure supplémentaire ?</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous rapprochons les capteurs des incidents, regroupons les signaux et formons les équipes à examiner les incertitudes.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un écran relie l’alerte aux mesures et aux consignes de sécurité qui priment sur le calcul économique.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Examiner les mesures et appliquer les consignes de sécurité avant de décider de la suite.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Sur les données d’exercice, 11 des 23 alertes ont précédé une panne, 12 sont restées sans panne dans le délai étudié et 7 pannes ont échappé au dispositif. Le chef d’atelier décide de la suite selon les consignes de sécurité.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Réduction des risques</dt><dd>Le rapprochement des signaux aide à examiner les incertitudes avant une décision.</dd></div>
+              <div><dt>Autonomie</dt><dd>Le chef d’atelier conserve la décision selon les consignes de sécurité.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.ibm.com/fr-fr/case-studies/sund-and-baelt" target="_blank" rel="noopener noreferrer">Cas industriel publié par IBM · Les inspections de Sund &amp; Bælt et la maintenance prédictive</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-11" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=anticiper%2Cdonnees%2CN%2CM">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-12" data-domaines="M03" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#graphique"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Le rapport Excel à refaire tous les lundis</strong>
+              <span class="fiche-resume">Un fichier d’agence manquant peut être confondu avec une journée sans vente.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m03">M03</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <ol class="mini-diagram" aria-label="Étapes de l’exemple"><li><span class="mini-node">Fichiers des agences</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Consolidation et contrôles</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Rapport automatique</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Validation et traitement des anomalies</span></li></ol>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Chaque lundi, une assistante consolide les ventes de trois agences dans Excel. Un fichier manquant peut faire croire qu’une agence n’a rien vendu.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous automatisons l’import, le contrôle des colonnes et la préparation d’une alerte quand une source manque.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Le rapport indique les fichiers reçus et précise si le total est provisoire. Le responsable décide de la diffusion.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Intégrer un fichier retardataire, relancer le rapport et décider de sa diffusion.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Un collègue peut intégrer le fichier retardataire et relancer le rapport sans doubler les ventes.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Temps libéré</dt><dd>L’import des ventes réduit les recopies.</dd></div>
+              <div><dt>Amélioration de la qualité</dt><dd>Le rapport distingue une source manquante d’une source qui indique zéro vente.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://learn.microsoft.com/fr-fr/power-query/combine-files-overview" target="_blank" rel="noopener noreferrer">Guide Microsoft · Combiner les fichiers d’un dossier avec Power Query</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-12" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=rapports%2Cdonnees%2Coutils%2CC">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-13" data-domaines="M03 M04" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#archives"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Passer d’archives papier à des données exploitables</strong>
+              <span class="fiche-resume">Retrouver un montant dans des archives papier oblige à feuilleter les dossiers et à ressaisir la valeur.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Des dossiers papier s’accumulent. Retrouver un montant oblige à feuilleter les archives avant de ressaisir la valeur dans Excel.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Sur un lot témoin, nous numérisons les pièces, reconnaissons les caractères et isolons les champs incertains pour relecture.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un export vers Excel ou une base de données relie chaque valeur au document numérisé.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Retrouver le document original, corriger une valeur et contrôler les doublons.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Le gestionnaire retrouve la pièce originale, valide la correction d’un montant illisible et vérifie qu’un second import ne crée aucun doublon.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Temps libéré</dt><dd>La recherche commence dans les données extraites.</dd></div>
+              <div><dt>Amélioration de la qualité</dt><dd>Chaque valeur peut être vérifiée dans la pièce source.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.abbyy.com/fr/customer-stories/gaches-chimie-numerise-les-documents-reception-fournisseur-pour-en-extraire-les-donnees-pertinentes-avec-abbyy-flexicapture/" target="_blank" rel="noopener noreferrer">Cas publié par ABBYY · Gaches Chimie extrait les données des documents de réception</a></li>
+                <li><a href="https://www.abbyy.com/customer-stories/automated-ocr-helps-pioneering-medical-archive-create-searchable-index-of-1000000-files/" target="_blank" rel="noopener noreferrer">Cas publié par ABBYY · Indexer un million de dossiers d’archives par reconnaissance de caractères (anglais)</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-13" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=processus%2Cdonnees%2Coutils%2CN%2CO">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-14" data-domaines="M02" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#plume"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Utiliser l’IA générative dans les écrits professionnels</strong>
+              <span class="fiche-resume">Un brouillon généré par l’IA transforme une date souhaitée en engagement ferme.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m02">M02</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Une IA transforme une date souhaitée par le client en engagement ferme de l’entreprise.</dd></div>
+              <div><dt>Notre intervention</dt><dd>À partir de notes de rendez-vous anonymisées, les participants préparent un compte rendu et un courriel de suivi. Ils comparent chaque engagement aux propos consignés.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Une trame de rédaction et une grille de relecture restent à disposition de l’équipe.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Réutiliser la trame et la grille de relecture pour vérifier un brouillon avant de l’envoyer.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Sur un nouveau dossier, le participant repère une remise inventée et reformule la date avant de décider de l’envoi.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Réduction des risques</dt><dd>La relecture repère les engagements que l’entreprise n’a pas pris.</dd></div>
+              <div><dt>Développement des compétences</dt><dd>Les participants disposent d’une grille qu’ils peuvent réutiliser.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.theguardian.com/world/2024/feb/16/air-canada-chatbot-lawsuit" target="_blank" rel="noopener noreferrer">Article de presse · The Guardian, un chatbot d’Air Canada donne une information erronée (anglais)</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-14" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=preparer-ia%2Ccompetences%2CI%2CK">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-15" data-domaines="M01 M03" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#calcul"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Combien l’IA me coûte-t-elle et que me rapporte-t-elle ?</strong>
+              <span class="fiche-resume">Une direction veut comparer des licences IA avec le coût réel de chaque tâche.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m03">M03</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Une direction envisage des licences IA pour toute l’équipe. Elle veut connaître le coût réel par tâche réussie.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous comparons les outils existants, les abonnements, la facturation à l’usage et une option locale si elle est pertinente. Nous incluons les corrections et le temps de relecture.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un tableau de suivi sépare dépenses, économies constatées, heures libérées et pertes potentiellement évitées. Il prévoit des alertes budgétaires.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Suivre les coûts et décider quels usages de l’IA maintenir, réduire ou arrêter.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>La direction peut expliquer quels usages justifient un abonnement et décider de conserver, réduire ou arrêter la dépense.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Autonomie</dt><dd>La direction dispose de critères pour conserver, adapter ou arrêter un abonnement.</dd></div>
+              <div><dt>Réduction des risques</dt><dd>La comparaison tient compte des coûts de vérification.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html" target="_blank" rel="noopener noreferrer">Étude du gouvernement britannique · Usages de Copilot et gains de temps déclarés (anglais)</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-15" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=couts-ia%2Cpreparer-ia%2CA">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-16" data-domaines="M02 M03" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#transmission"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Qui saura reprendre ce classeur après un départ ?</strong>
+              <span class="fiche-resume">Le salarié qui maîtrise un classeur de marge part et son équipe doit pouvoir reprendre la macro.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m02">M02</span><span class="mission-code m03">M03</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Le salarié qui maîtrise le classeur de calcul des marges part à la retraite. Une macro cesse de fonctionner dès qu’une colonne change de place.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous reconstituons les règles avec lui, simplifions les étapes fragiles et formons un collègue aux exceptions.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>L’équipe conserve le classeur documenté et une procédure de reprise.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Relancer le traitement du classeur, expliquer le résultat et isoler une anomalie.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Le collègue exécute seul le traitement, explique le résultat et retrouve l’origine d’une anomalie sans solliciter l’auteur. Il décide quand interrompre le traitement pour vérifier une exception.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Autonomie</dt><dd>Un collègue peut reprendre le traitement et expliquer le résultat.</dd></div>
+              <div><dt>Développement des compétences</dt><dd>L’équipe apprend à diagnostiquer les anomalies courantes.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.icaew.com/technical/technology/excel-community/20-principles-for-good-spreadsheet-practice-2024-edition" target="_blank" rel="noopener noreferrer">Guide ICAEW · Documenter un tableur pour faciliter sa reprise (anglais)</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-16" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=transmettre%2Ccompetences%2CH">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-17" data-domaines="M01 M03" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#tableaux"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Pourquoi deux services annoncent-ils des chiffres différents ?</strong>
+              <span class="fiche-resume">Deux rapports datent différemment la même commande et la direction hésite entre leurs chiffres.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m03">M03</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Une commande signée en mars et réglée en avril apparaît dans deux rapports à des dates différentes. La direction demande quel chiffre retenir.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous examinons la décision de chaque service, puis distinguons les commandes, les factures et les encaissements.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un référentiel indique pour chaque mesure la date, la source et la personne qui peut modifier la règle.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Retrouver la source des indicateurs, expliquer leurs écarts et choisir la mesure à utiliser.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Sur un paiement partiel, les responsables expliquent les écarts et retrouvent le solde restant dû. Chaque service choisit l’indicateur adapté à sa décision.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Amélioration de la qualité</dt><dd>Les écarts deviennent explicables à partir des règles de calcul.</dd></div>
+              <div><dt>Autonomie</dt><dd>Les responsables peuvent choisir l’indicateur adapté à leur décision.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://learn.microsoft.com/fr-fr/power-bi/guidance/star-schema" target="_blank" rel="noopener noreferrer">Guide Microsoft · Distinguer dates de commande, d’expédition et de livraison</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-17" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=donnees%2CN">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-18" data-domaines="M02 M04" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#dialogue"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Aider un nouveau conseiller à répondre à une demande de SAV</strong>
+              <span class="fiche-resume">Un conseiller SAV hésite entre plusieurs versions d’une procédure pour traiter un cas déjà connu.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m02">M02</span><span class="mission-code m04">M04</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <ol class="mini-diagram" aria-label="Étapes de l’exemple"><li><span class="mini-node">Question du conseiller</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Recherche dans les procédures autorisées</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Proposition de réponse avec sources</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Validation du conseiller</span></li></ol>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Un nouveau conseiller du service après-vente sollicite ses collègues pour des cas déjà résolus. Il hésite entre plusieurs versions de la procédure.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous créons un assistant qui recherche les dossiers et procédures autorisés. Les conseillers apprennent à contrôler la source proposée.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Le brouillon de réponse renvoie aux pièces consultées et signale les informations manquantes.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Contrôler les sources du brouillon et savoir quand transmettre une demande à un expert.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Si la procédure applicable manque, le conseiller sait suspendre sa réponse et transmettre le cas à un expert.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Temps libéré</dt><dd>La recherche cible les procédures autorisées.</dd></div>
+              <div><dt>Réduction des risques</dt><dd>Le conseiller vérifie les sources et fait remonter les incertitudes.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener noreferrer">Étude NBER · L’assistance par IA auprès de 5 179 agents de support (anglais)</a></li>
+                <li><a href="https://learn.microsoft.com/fr-fr/azure/search/retrieval-augmented-generation-overview" target="_blank" rel="noopener noreferrer">Guide Microsoft · Comment un assistant retrouve les documents utiles à sa réponse</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-18" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=transmettre%2Ccompetences%2Cpreparer-ia%2CE%2CK">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-19" data-domaines="M03" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#facture"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Quelles interventions restent à facturer ?</strong>
+              <span class="fiche-resume">Des interventions achevées ne figurent pas dans les factures, tandis que d’autres sont couvertes par un contrat.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m03">M03</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <ol class="mini-diagram" aria-label="Étapes de l’exemple"><li><span class="mini-node">Interventions réalisées</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Rapprochement avec contrats et factures</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Oublis possibles à vérifier</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Décision de régulariser</span></li></ol>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Une entreprise de maintenance retrouve des interventions terminées sans facture associée. Certaines relèvent d’un contrat ou d’une garantie.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous rapprochons le planning, les bons d’intervention et les factures en tenant compte des prestations déjà couvertes.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un rapport hebdomadaire indique les écarts et les montants à examiner.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Vérifier les interventions signalées avant de décider d’une régularisation.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Le responsable écarte une intervention sous garantie et décide de la régularisation des oublis confirmés. Un montant signalé reste à vérifier avant de le compter comme revenu.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Pertes financières potentiellement évitées</dt><dd>Le contrôle fait ressortir les oublis de facturation à vérifier.</dd></div>
+              <div><dt>Erreurs évitées</dt><dd>Les prestations couvertes sont distinguées avant toute régularisation.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://learn.microsoft.com/fr-fr/dynamics365/field-service/work-order-status-booking-status" target="_blank" rel="noopener noreferrer">Documentation Microsoft · De l’intervention à la facturation dans Dynamics 365</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-19" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=donnees%2Canomalies%2Csuivi-interventions%2Cpertes-financieres%2CP">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-20" data-domaines="M04" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#application"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Créer un service numérique commercialisable</strong>
+              <span class="fiche-resume">Un organisme de formation envisage un service pour entraîner les commerciaux entre deux séances.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m04">M04</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Un organisme de formation veut commercialiser un service qui permette aux commerciaux de s’entraîner entre deux séances avec un formateur.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous définissons le modèle économique, écrivons les scénarios avec les experts, développons le simulateur de clients virtuels et accompagnons son déploiement.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>L’organisme dispose de l’application, de ses grilles d’évaluation et d’un suivi du coût par séance.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Tester les retours de l’application et choisir les scénarios à proposer aux apprenants.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Les formateurs testent les retours sur plusieurs dialogues et décident quels scénarios ouvrir aux apprenants.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Nouvelles sources de revenus</dt><dd>Le service peut être proposé à des clients si les essais et l’étude de faisabilité le justifient.</dd></div>
+              <div><dt>Développement des compétences</dt><dd>Les commerciaux peuvent s’entraîner entre deux séances.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://yoodli.ai/" target="_blank" rel="noopener noreferrer">Exemple du marché · Yoodli et la simulation d’entretiens commerciaux (anglais)</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-20" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=application%2Cfaisabilite%2Cdevelopper-activite%2CG%2CQ">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-21" data-domaines="M01 M02 M03 M04" data-type="exemple">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#calcul"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Automatiser sans perdre la connaissance métier</strong>
+              <span class="fiche-sous-titre">Le chiffrage des devis dans une PME industrielle</span>
+              <span class="fiche-resume">Deux collaborateurs maîtrisent le chiffrage sur mesure. La PME souhaite automatiser les devis et rendre leur savoir-faire transmissible.</span>
+              <small class="fiche-signal">Cas pédagogique</small>
+            </span>
+            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m02">M02</span><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission · Cas pédagogique</p>
+            <p class="fiche-thematiques">Automatisation · Intelligence artificielle · RAG · Gestion des connaissances · Architecture des données · Développement métier · Formation · Accompagnement au changement</p>
+            <ol class="mini-diagram" aria-label="Étapes de l’exemple"><li><span class="mini-node">Comprendre et formaliser</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Structurer et automatiser</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Mobiliser les connaissances</span></li><li><svg class="mini-arrow" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15m-4-4 4 4-4 4"/></svg><span class="mini-node">Mesurer, apprendre et améliorer</span></li></ol>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Une PME chiffre des prestations sur mesure. Deux collaborateurs expérimentés s’appuient sur plusieurs fichiers Excel, les catalogues fournisseurs, les anciens devis et des règles apprises sur le terrain. La direction veut réduire les délais, fiabiliser les calculs et les marges et préserver la capacité de l’équipe à reprendre le chiffrage.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Nous formalisons les règles et les exceptions, sécurisons Excel et formons un relais. L’équipe peut ensuite centraliser les données, automatiser les calculs et consulter les connaissances documentées via un assistant RAG aux sources vérifiables. Chaque cycle peut être retenu pour sa valeur propre.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Selon le cycle choisi, un référentiel métier, des classeurs fiabilisés, une application avec moteur de calcul, un assistant documentaire ou un suivi des écarts et des retours d’expérience.</dd></div>
+              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Selon le cycle, établir un devis courant, retracer un montant, vérifier une source ou mettre à jour une règle validée.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Un autre collaborateur sait établir un devis courant, expliquer l’origine d’un montant et vérifier les sources d’une réponse. Le prix de vente et la validation relèvent du collaborateur. Les écarts entre coûts prévisionnels et réels servent à faire évoluer les règles après validation humaine.</dd></div>
+            </dl>
+            <div class="fiche-benefices">
+              <h3>Bénéfices recherchés</h3>
+              <dl>
+              <div><dt>Performance</dt><dd>Réduire le temps de préparation des devis et augmenter si besoin la capacité de traitement.</dd></div>
+              <div><dt>Sécurisation</dt><dd>Repérer les erreurs ou les oublis de chiffrage et limiter les pertes financières potentielles.</dd></div>
+              <div><dt>Transmission</dt><dd>Capitaliser les connaissances et faciliter la montée en compétences des nouveaux collaborateurs.</dd></div>
+              <div><dt>Autonomie</dt><dd>Permettre à l’équipe de comprendre, de contrôler et de faire évoluer les outils et les règles métier.</dd></div>
+              </dl>
+            </div>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.odoo.com/documentation/18.0/fr/applications/inventory_and_mrp/manufacturing/basic_setup/mo_costs.html" target="_blank" rel="noopener noreferrer">Documentation Odoo · Comparer le coût estimé au coût réel de fabrication</a></li>
+                <li><a href="https://learn.microsoft.com/fr-fr/azure/search/retrieval-augmented-generation-overview" target="_blank" rel="noopener noreferrer">Guide Microsoft · Retrouver les connaissances documentées avec le RAG</a></li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-21" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../methode/cas-chiffrage/">Lire le récit complet</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=outils%2Cprocessus%2Ctransmettre%2CO%2CH">Évaluer une situation proche</a>
+            </div>
+          </div>
+        </details>
+        <!-- Fin : catalogue généré -->
+      </div>
+      <p id="notice-catalogue" role="status" hidden></p>
+      <button id="voir-exemples" type="button" class="button secondary show-more" hidden></button>
     </section>
     <section class="end-band">
       <div class="wrap"><div><h2>Précisez votre propre situation.</h2><p>Le questionnaire vous aide à formuler votre besoin.</p></div><a class="button" href="../evaluer-vos-besoins/">Évaluer vos besoins <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#fleche-oblique"/></svg></a></div>

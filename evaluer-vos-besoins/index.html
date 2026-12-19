@@ -46,27 +46,42 @@
     <header class="wrap page-intro">
       <p class="eyebrow"><span class="rule"></span> Votre situation</p>
       <h1>Évaluer vos besoins</h1>
-      <p class="lede">Prévoyez environ 5 minutes pour le parcours guidé. Si vous décrivez votre projet, la durée dépend du niveau de détail choisi.</p>
-      <p class="privacy-note">À la fin, vous obtenez une synthèse modifiable avec des pistes et, selon vos choix, des exemples de missions. Vous pouvez la copier ou l’imprimer gratuitement, sans inscription.</p>
-      <p class="privacy-note">Les saisies restent dans cet onglet et ne sont transmises à aucun serveur. Elles sont effacées si vous rechargez ou fermez la page. <a href="../confidentialite/">Politique de confidentialité</a></p>
+      <p class="lede">Obtenez une synthèse personnalisée et modifiable, avec des pistes d’amélioration, des points à approfondir et, selon vos réponses, des exemples de missions.</p>
+      <p class="privacy-note">Le questionnaire est facultatif, sans inscription ni obligation de prise de contact. Les questions s’adaptent aux sujets choisis.</p>
+      <p class="privacy-note"><span id="information-brouillon">Vos réponses sont conservées temporairement dans cet onglet pour vous permettre de reprendre votre réflexion. Vous pouvez les effacer à tout moment.</span> Aucune réponse ne nous est transmise automatiquement. Évitez les données sensibles ou confidentielles. <a href="../confidentialite/">Politique de confidentialité</a></p>
     </header>
-    <nav id="modes-evaluation" class="wrap modes-evaluation" aria-label="Choisir un mode d’évaluation">
+    <section class="wrap evaluation-guide" id="preparer-besoin" aria-labelledby="titre-preparation">
+      <div>
+        <h2 id="titre-preparation">Préparer une première description de votre besoin</h2>
+        <ul>
+          <li>Quelle activité souhaitez-vous améliorer&nbsp;?</li>
+          <li>Quelle difficulté rencontrez-vous&nbsp;?</li>
+          <li>Quels outils utilisez-vous actuellement&nbsp;?</li>
+          <li>Quel résultat aimeriez-vous obtenir&nbsp;?</li>
+        </ul>
+        <!-- Début : contact généré -->
+        <!-- Fin : contact généré -->
+        <p><a class="text-link" href="../missions/">Consulter les exemples de missions</a></p>
+      </div>
+    </section>
+    <nav id="modes-evaluation" class="wrap modes-evaluation" aria-label="Choisir un mode d’évaluation" hidden>
       <a href="?mode=exploration" data-mode="exploration" aria-current="page">Explorer mes besoins</a>
       <a href="?mode=projet" data-mode="projet">Décrire mon projet</a>
       <a class="text-link" href="../missions/">Découvrir nos missions <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#fleche-droite"/></svg></a>
     </nav>
-    <div class="wrap questionnaire">
+    <div class="wrap questionnaire" id="parcours-evaluation" hidden>
       <aside class="question-aside">
         <ol id="etapes" class="steps" aria-label="Étapes du questionnaire">
           <li aria-current="step"><span>1</span> Situation</li>
           <li><span>2</span> Précision</li>
           <li><span>3</span> Votre synthèse</li>
         </ol>
+        <button id="effacer-brouillon" class="button secondary" type="button">Effacer mes réponses</button>
+        <p id="etat-brouillon" role="status"></p>
       </aside>
       <section id="questionnaire" class="question-panel" aria-label="Parcours guidé" tabindex="-1">
         <p id="chargement" role="status">Chargement du questionnaire…</p>
         <button id="reessayer" type="button" class="button secondary" hidden>Réessayer</button>
-        <noscript><p>Activez JavaScript pour utiliser le questionnaire ou la description de projet dans cet onglet.</p></noscript>
       </section>
       <section id="projet" class="question-panel" aria-label="Description de projet" tabindex="-1" hidden>
         <p id="chargement-projet" role="status">Chargement de la description de projet…</p>

@@ -49,6 +49,12 @@ export function schemaMission(fiche) {
     : fiche.schema;
 }
 
+function dateConsultation(valeur) {
+  if (!texte(valeur) || !/^\d{4}-\d{2}-\d{2}$/.test(valeur)) return false;
+  const date = new Date(valeur + "T00:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === valeur;
+}
+
 function validerSchema(fiche) {
   if (!Object.hasOwn(fiche, "schema")) return !Object.hasOwn(fiche, "comparaison");
   const schema = schemaMission(fiche);
@@ -70,7 +76,8 @@ export function validerMissions(fiches) {
     (!Object.hasOwn(fiche, "benefice") || typeof fiche.benefice === "string") &&
     (fiche.lienDemonstration == null || lienRessource(fiche.lienDemonstration)) &&
     (!Object.hasOwn(fiche, "sources") || Array.isArray(fiche.sources) &&
-      fiche.sources.every(source => source && texte(source.titre) && lienRessource(source.url))) &&
+      fiche.sources.every(source => source && texte(source.titre) && lienRessource(source.url) &&
+        (!Object.hasOwn(source, "consulte") || dateConsultation(source.consulte)))) &&
     ["resume", "mention", "sousTitre", "reprise"].every(cle => !Object.hasOwn(fiche, cle) || texte(fiche[cle])) &&
     ["picto", "lienMethode"].every(cle => !Object.hasOwn(fiche, cle) || /^[a-z][a-z-]*$/.test(fiche[cle])) &&
     ["preoccupations", "questions"].every(cle => !Object.hasOwn(fiche, cle) ||

@@ -1,3 +1,4 @@
+import { conserverBrouillon, lireBrouillon } from "./brouillon.js";
 import { chargerProjet, element } from "./donnees.js";
 import { champ } from "./formulaires.js";
 import { contientUnProjet, evaluerProjet } from "./regles.js";
@@ -8,61 +9,72 @@ const chargement = document.querySelector("#chargement-projet");
 const reessayer = document.querySelector("#reessayer-projet");
 let configuration;
 let fiches;
-let description = "";
-let reponses = {};
-let sujets = [];
-let brouillon = { id: "projet" };
-let precisionsOuvertes = false;
-let sujetsOuverts = false;
+const sauvegarde = lireBrouillon("projet") ?? {};
+let description = sauvegarde.description ?? "";
+let reponses = sauvegarde.reponses ?? {};
+let sujets = sauvegarde.sujets ?? [];
+let brouillon = sauvegarde.brouillon ?? { id: "projet" };
+let precisionsOuvertes = sauvegarde.precisionsOuvertes ?? false;
+let sujetsOuverts = sauvegarde.sujetsOuverts ?? false;
+let etape = sauvegarde.etape ?? "description";
+
+function sauvegarder() {
+  conserverBrouillon("projet", { description, reponses, sujets, brouillon, precisionsOuvertes, sujetsOuverts, etape });
+}
 
 function afficher(vue, cibler) {
   const titre = vue.querySelector("h2");
   titre.tabIndex = -1;
   panneau.replaceChildren(vue);
+  panneau.dataset.pret = "";
+  if (!panneau.hidden) document.querySelector("#preparer-besoin").hidden = true;
   mettreAJourImpression();
   if (cibler && !panneau.hidden) titre.focus();
 }
 
 function afficherResultat(cibler) {
+  etape = "synthese";
   const resultat = evaluerProjet(configuration, description, reponses, sujets);
   afficher(dessinerSynthese({
     resultat, fiches, brouillon,
-    modifier: () => afficherFormulaire(true),
+    modifier: () => { afficherFormulaire(true); sauvegarder(); },
     preciser: () => {
       sujetsOuverts = true;
       afficherFormulaire(false);
+      sauvegarder();
       panneau.querySelector("#sujets-projet summary").focus();
     },
     recommencer: () => {
       if (!window.confirm("Effacer votre description et recommencer ?")) return;
-      description = "";
-      reponses = {};
-      sujets = [];
-      brouillon = { id: "projet" };
-      precisionsOuvertes = false;
-      sujetsOuverts = false;
-      afficherFormulaire(true);
+      reinitialiserProjet(true);
+      sauvegarder();
     },
-    actualiser: () => afficherResultat(true)
+    enregistrer: sauvegarder,
+    actualiser: () => { afficherResultat(true); sauvegarder(); }
   }), cibler);
 }
 
 function afficherFormulaire(cibler) {
+  etape = "description";
   const form = element("form", undefined, "project-form");
   form.append(
     element("h2", "Parlez-nous de votre projet"),
     element("p", "Vous connaissez votre métier, vos contraintes et vos ambitions. Décrivez-nous simplement votre situation, même si vous n’avez pas encore identifié la solution.", "intro-question"),
-    champ("description-projet", "Votre description", description, valeur => { description = valeur; },
+    champ("description-projet", "Votre description", description, valeur => { description = valeur; sauvegarder(); },
       { exemple: configuration.exemple })
   );
 
   const precisions = element("details", undefined, "project-details");
   precisions.open = precisionsOuvertes;
-  precisions.addEventListener("toggle", () => { precisionsOuvertes = precisions.open; });
+  precisions.addEventListener("toggle", () => {
+    if (!precisions.isConnected) return;
+    precisionsOuvertes = precisions.open;
+    sauvegarder();
+  });
   precisions.append(element("summary", "Ajouter des précisions facultatives"));
   const champs = element("div", undefined, "project-fields");
   for (const { id, titre } of configuration.champs) {
-    champs.append(champ("projet-" + id, titre, reponses[id], valeur => { reponses[id] = valeur; },
+    champs.append(champ("projet-" + id, titre, reponses[id], valeur => { reponses[id] = valeur; sauvegarder(); },
       { multilignes: false }));
   }
   precisions.append(champs);
@@ -70,7 +82,11 @@ function afficherFormulaire(cibler) {
   const sujetsPanel = element("details", undefined, "project-details");
   sujetsPanel.id = "sujets-projet";
   sujetsPanel.open = sujetsOuverts;
-  sujetsPanel.addEventListener("toggle", () => { sujetsOuverts = sujetsPanel.open; });
+  sujetsPanel.addEventListener("toggle", () => {
+    if (!sujetsPanel.isConnected) return;
+    sujetsOuverts = sujetsPanel.open;
+    sauvegarder();
+  });
   sujetsPanel.append(element("summary", "Choisir les sujets à examiner (facultatif)"));
   sujetsPanel.append(element("p", "Vos choix permettent d’associer des pistes et des exemples à votre description."));
   const choix = element("fieldset", undefined, "choices");
@@ -86,6 +102,7 @@ function afficherFormulaire(cibler) {
   }
   choix.addEventListener("change", () => {
     sujets = Array.from(choix.querySelectorAll("input:checked"), entree => entree.value);
+    sauvegarder();
   });
   sujetsPanel.append(choix);
 
@@ -105,6 +122,7 @@ function afficherFormulaire(cibler) {
       return;
     }
     afficherResultat(true);
+    sauvegarder();
   });
   afficher(form, cibler);
 }
@@ -122,7 +140,19 @@ async function charger() {
     reessayer.hidden = false;
     return;
   }
-  afficherFormulaire(depuisBouton);
+  if (etape === "synthese" && contientUnProjet(description, reponses)) afficherResultat(depuisBouton);
+  else afficherFormulaire(depuisBouton);
+}
+
+export function reinitialiserProjet(cibler = false) {
+  description = "";
+  reponses = {};
+  sujets = [];
+  brouillon = { id: "projet" };
+  precisionsOuvertes = false;
+  sujetsOuverts = false;
+  etape = "description";
+  if (configuration) afficherFormulaire(cibler);
 }
 
 export function initialiserProjet() {

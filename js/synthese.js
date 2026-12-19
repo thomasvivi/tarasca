@@ -3,12 +3,13 @@ import { bouton, champ } from "./formulaires.js";
 import { contactDisponible } from "./contact.js";
 
 const titre = "Votre situation et vos pistes d’amélioration";
-const mention = "Cette synthèse est indicative. Elle constitue une première réflexion à approfondir avec vos équipes ou avec notre cabinet.";
+const mention = "Cette synthèse constitue une aide à la réflexion. Elle ne constitue ni un diagnostic professionnel ni un devis.";
 const rubriques = {
   contexte: "Votre situation",
   preoccupations: "Vos objectifs",
   pistes: "Les pistes à explorer",
   actions: "Les premières actions possibles",
+  verifications: "Pour vérifier",
   aApprofondir: "Les points à approfondir",
   exemples: "Les missions susceptibles de vous intéresser"
 };
@@ -57,9 +58,9 @@ function construireTexte(resultat, exemples) {
     exemples: exemples.map(exemple => exemple.titre)
   };
   const sections = Object.entries(rubriques).flatMap(([id, titreRubrique]) =>
-    valeurs[id].length ? [titreRubrique + "\n" + valeurs[id].map(valeur => "• " + valeur).join("\n")] : []
+    valeurs[id]?.length ? [titreRubrique + "\n" + valeurs[id].map(valeur => "• " + valeur).join("\n")] : []
   );
-  return [resultat.bilan, ...sections, mention].filter(Boolean).join("\n\n");
+  return [mention, resultat.bilan, ...sections].filter(Boolean).join("\n\n");
 }
 
 export function mettreAJourImpression() {
@@ -81,7 +82,20 @@ async function copier(zone, editeur, info) {
   }
 }
 
-export function dessinerSynthese({ resultat, fiches, brouillon, modifier, preciser, recommencer, actualiser }) {
+function telecharger(texte) {
+  const fichier = new Blob(["\uFEFF", texte], { type: "text/plain;charset=utf-8" });
+  const adresse = URL.createObjectURL(fichier);
+  const lien = document.createElement("a");
+  lien.href = adresse;
+  lien.download = "synthese-tarasca.txt";
+  document.body.append(lien);
+  lien.click();
+  lien.remove();
+  // Laisser au navigateur le temps de récupérer le fichier.
+  setTimeout(() => URL.revokeObjectURL(adresse), 1000);
+}
+
+export function dessinerSynthese({ resultat, fiches, brouillon, modifier, preciser, recommencer, actualiser, enregistrer }) {
   const exemples = exemplesLies(resultat.exemples, fiches);
   const proposition = construireTexte(resultat, exemples);
   const modifie = brouillon.texte !== undefined && brouillon.texte !== brouillon.proposition;
@@ -92,7 +106,7 @@ export function dessinerSynthese({ resultat, fiches, brouillon, modifier, precis
   }
 
   const vue = element("div");
-  vue.append(element("h2", titre));
+  vue.append(element("h2", titre), element("p", mention, "synthese-mention"));
   if (resultat.bilan) {
     const bilan = element("div", undefined, "bilan-synthese");
     bilan.append(element("p", resultat.bilan));
@@ -103,15 +117,21 @@ export function dessinerSynthese({ resultat, fiches, brouillon, modifier, precis
   }
   const contenu = { ...resultat, pistes: resultat.pistes.map(vuePiste), exemples: exemples.map(exemple => exemple.lien) };
   for (const id of Object.keys(rubriques)) {
-    if (contenu[id].length) vue.append(sectionResultat(id, contenu[id]));
+    if (contenu[id]?.length) vue.append(sectionResultat(id, contenu[id]));
   }
-  vue.append(element("p", mention, "synthese-mention"));
 
   const editeur = element("details", undefined, "result-editor");
   editeur.append(element("summary", "Modifier ma synthèse"));
   const saisie = champ("resume-" + brouillon.id, "Texte à copier ou à enregistrer", brouillon.texte, valeur => {
     brouillon.texte = valeur;
+    enregistrer();
     mettreAJourImpression();
+  });
+  editeur.open = Boolean(brouillon.editeurOuvert);
+  editeur.addEventListener("toggle", () => {
+    if (!editeur.isConnected) return;
+    brouillon.editeurOuvert = editeur.open;
+    enregistrer();
   });
   const zone = saisie.querySelector("textarea");
   zone.dataset.synthese = "";
@@ -132,6 +152,7 @@ export function dessinerSynthese({ resultat, fiches, brouillon, modifier, precis
   actions.append(
     bouton("Modifier mes réponses", modifier),
     bouton("Copier ma synthèse", () => copier(zone, editeur, info), "button"),
+    bouton("Télécharger ma synthèse (.txt)", () => telecharger(zone.value)),
     bouton("Enregistrer ma synthèse en PDF", () => {
       mettreAJourImpression();
       window.print();

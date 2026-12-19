@@ -42,7 +42,8 @@
     "sources": [
       {
         "titre": "Cas publié par Esker · FUCHS et le traitement des commandes reçues par courriel (PDF)",
-        "url": "https://cloud.esker.fr/fm/others/fr-esker-cas-client-fuchs-lubrifiants-demandes-commandes-clients-web.pdf#page=2"
+        "url": "https://cloud.esker.fr/fm/others/fr-esker-cas-client-fuchs-lubrifiants-demandes-commandes-clients-web.pdf#page=2",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -77,7 +78,8 @@
     "sources": [
       {
         "titre": "Avis officiel · BOAMP, visite obligatoire et échéances rectifiées à Achenheim (p. 5–6, PDF)",
-        "url": "https://www.boamp.fr/telechargements/FILES/PDF/2026/12/26-122085.pdf#page=5"
+        "url": "https://www.boamp.fr/telechargements/FILES/PDF/2026/12/26-122085.pdf#page=5",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -124,7 +126,8 @@
     "sources": [
       {
         "titre": "Guide Microsoft · Compter les dossiers distincts dans Power BI",
-        "url": "https://learn.microsoft.com/fr-fr/dax/distinctcount-function-dax"
+        "url": "https://learn.microsoft.com/fr-fr/dax/distinctcount-function-dax",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -162,7 +165,8 @@
     "sources": [
       {
         "titre": "Documentation Ollama · Confier un calcul à une fonction appelée par le modèle (anglais)",
-        "url": "https://docs.ollama.com/capabilities/tool-calling"
+        "url": "https://docs.ollama.com/capabilities/tool-calling",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -211,11 +215,13 @@
     "sources": [
       {
         "titre": "Cas publié par Pipedrive · Comment AGILiCOM qualifie ses prospects",
-        "url": "https://www.pipedrive.com/fr/case-studies/etude-de-cas-agilicom"
+        "url": "https://www.pipedrive.com/fr/case-studies/etude-de-cas-agilicom",
+        "consulte": "2026-12-19"
       },
       {
         "titre": "Service public · Rechercher et identifier une entreprise par son SIREN",
-        "url": "https://recherche-entreprises.api.gouv.fr/docs/"
+        "url": "https://recherche-entreprises.api.gouv.fr/docs/",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -253,11 +259,13 @@
     "sources": [
       {
         "titre": "Témoignages Anact · Comment quatre établissements ont accompagné un changement numérique",
-        "url": "https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages"
+        "url": "https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages",
+        "consulte": "2026-12-19"
       },
       {
         "titre": "Guide Aract Occitanie · Les étapes d’un projet numérique",
-        "url": "https://www.anact.fr/quelques-cles-pour-reussir-votre-projet-numerique"
+        "url": "https://www.anact.fr/quelques-cles-pour-reussir-votre-projet-numerique",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -300,11 +308,13 @@
     "sources": [
       {
         "titre": "Repère comptable · Taux de marge et taux de marque, quelle différence ?",
-        "url": "https://www.compta-facile.com/taux-de-marge-taux-de-marque-definition-calcul/"
+        "url": "https://www.compta-facile.com/taux-de-marge-taux-de-marque-definition-calcul/",
+        "consulte": "2026-12-19"
       },
       {
         "titre": "Étude FinanceBench · Évaluer les réponses de l’IA à des questions financières (anglais)",
-        "url": "https://arxiv.org/abs/2311.11944"
+        "url": "https://arxiv.org/abs/2311.11944",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -342,11 +352,13 @@
     "sources": [
       {
         "titre": "Documentation Microsoft · Lire et modifier un classeur via Microsoft Graph",
-        "url": "https://learn.microsoft.com/fr-fr/graph/api/resources/excel?view=graph-rest-1.0"
+        "url": "https://learn.microsoft.com/fr-fr/graph/api/resources/excel?view=graph-rest-1.0",
+        "consulte": "2026-12-19"
       },
       {
         "titre": "Documentation Microsoft · Limites des modifications simultanées dans Excel Online",
-        "url": "https://learn.microsoft.com/fr-fr/connectors/excelonlinebusiness/"
+        "url": "https://learn.microsoft.com/fr-fr/connectors/excelonlinebusiness/",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -389,7 +401,8 @@
     "sources": [
       {
         "titre": "Cas industriel publié par IBM · Les inspections de Sund & Bælt et la maintenance prédictive",
-        "url": "https://www.ibm.com/fr-fr/case-studies/sund-and-baelt"
+        "url": "https://www.ibm.com/fr-fr/case-studies/sund-and-baelt",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -437,7 +450,8 @@
     "sources": [
       {
         "titre": "Guide Microsoft · Combiner les fichiers d’un dossier avec Power Query",
-        "url": "https://learn.microsoft.com/fr-fr/power-query/combine-files-overview"
+        "url": "https://learn.microsoft.com/fr-fr/power-query/combine-files-overview",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -478,11 +492,13 @@
     "sources": [
       {
         "titre": "Cas publié par ABBYY · Gaches Chimie extrait les données des documents de réception",
-        "url": "https://www.abbyy.com/fr/customer-stories/gaches-chimie-numerise-les-documents-reception-fournisseur-pour-en-extraire-les-donnees-pertinentes-avec-abbyy-flexicapture/"
+        "url": "https://www.abbyy.com/fr/customer-stories/gaches-chimie-numerise-les-documents-reception-fournisseur-pour-en-extraire-les-donnees-pertinentes-avec-abbyy-flexicapture/",
+        "consulte": "2026-12-19"
       },
       {
         "titre": "Cas publié par ABBYY · Indexer un million de dossiers d’archives par reconnaissance de caractères (anglais)",
-        "url": "https://www.abbyy.com/customer-stories/automated-ocr-helps-pioneering-medical-archive-create-searchable-index-of-1000000-files/"
+        "url": "https://www.abbyy.com/customer-stories/automated-ocr-helps-pioneering-medical-archive-create-searchable-index-of-1000000-files/",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -521,7 +537,8 @@
     "sources": [
       {
         "titre": "Article de presse · The Guardian, un chatbot d’Air Canada donne une information erronée (anglais)",
-        "url": "https://www.theguardian.com/world/2024/feb/16/air-canada-chatbot-lawsuit"
+        "url": "https://www.theguardian.com/world/2024/feb/16/air-canada-chatbot-lawsuit",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -560,7 +577,8 @@
     "sources": [
       {
         "titre": "Étude du gouvernement britannique · Usages de Copilot et gains de temps déclarés (anglais)",
-        "url": "https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html"
+        "url": "https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -599,7 +617,8 @@
     "sources": [
       {
         "titre": "Guide ICAEW · Documenter un tableur pour faciliter sa reprise (anglais)",
-        "url": "https://www.icaew.com/technical/technology/excel-community/20-principles-for-good-spreadsheet-practice-2024-edition"
+        "url": "https://www.icaew.com/technical/technology/excel-community/20-principles-for-good-spreadsheet-practice-2024-edition",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -637,7 +656,8 @@
     "sources": [
       {
         "titre": "Guide Microsoft · Distinguer dates de commande, d’expédition et de livraison",
-        "url": "https://learn.microsoft.com/fr-fr/power-bi/guidance/star-schema"
+        "url": "https://learn.microsoft.com/fr-fr/power-bi/guidance/star-schema",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -687,11 +707,13 @@
     "sources": [
       {
         "titre": "Étude NBER · L’assistance par IA auprès de 5 179 agents de support (anglais)",
-        "url": "https://www.nber.org/papers/w31161"
+        "url": "https://www.nber.org/papers/w31161",
+        "consulte": "2026-12-19"
       },
       {
         "titre": "Guide Microsoft · Comment un assistant retrouve les documents utiles à sa réponse",
-        "url": "https://learn.microsoft.com/fr-fr/azure/search/retrieval-augmented-generation-overview"
+        "url": "https://learn.microsoft.com/fr-fr/azure/search/retrieval-augmented-generation-overview",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -740,7 +762,8 @@
     "sources": [
       {
         "titre": "Documentation Microsoft · De l’intervention à la facturation dans Dynamics 365",
-        "url": "https://learn.microsoft.com/fr-fr/dynamics365/field-service/work-order-status-booking-status"
+        "url": "https://learn.microsoft.com/fr-fr/dynamics365/field-service/work-order-status-booking-status",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -780,7 +803,8 @@
     "sources": [
       {
         "titre": "Exemple du marché · Yoodli et la simulation d’entretiens commerciaux (anglais)",
-        "url": "https://yoodli.ai/"
+        "url": "https://yoodli.ai/",
+        "consulte": "2026-12-19"
       }
     ]
   },
@@ -853,11 +877,13 @@
     "sources": [
       {
         "titre": "Documentation Odoo · Comparer le coût estimé au coût réel de fabrication",
-        "url": "https://www.odoo.com/documentation/18.0/fr/applications/inventory_and_mrp/manufacturing/basic_setup/mo_costs.html"
+        "url": "https://www.odoo.com/documentation/18.0/fr/applications/inventory_and_mrp/manufacturing/basic_setup/mo_costs.html",
+        "consulte": "2026-12-19"
       },
       {
         "titre": "Guide Microsoft · Retrouver les connaissances documentées avec le RAG",
-        "url": "https://learn.microsoft.com/fr-fr/azure/search/retrieval-augmented-generation-overview"
+        "url": "https://learn.microsoft.com/fr-fr/azure/search/retrieval-augmented-generation-overview",
+        "consulte": "2026-12-19"
       }
     ]
   }

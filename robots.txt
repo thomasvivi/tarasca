@@ -1,4 +1,3 @@
-# Domaine propre : [À COMPLÉTER : nom de domaine]
 # Sur le domaine propre, publier ce fichier à la racine et mettre à jour le sitemap.
 User-agent: *
 Allow: /
