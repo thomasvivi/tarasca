@@ -71,7 +71,7 @@ export function validerMissions(fiches) {
     (fiche.lienDemonstration == null || lienRessource(fiche.lienDemonstration)) &&
     (!Object.hasOwn(fiche, "sources") || Array.isArray(fiche.sources) &&
       fiche.sources.every(source => source && texte(source.titre) && lienRessource(source.url))) &&
-    ["resume", "mention", "sousTitre"].every(cle => !Object.hasOwn(fiche, cle) || texte(fiche[cle])) &&
+    ["resume", "mention", "sousTitre", "reprise"].every(cle => !Object.hasOwn(fiche, cle) || texte(fiche[cle])) &&
     ["picto", "lienMethode"].every(cle => !Object.hasOwn(fiche, cle) || /^[a-z][a-z-]*$/.test(fiche[cle])) &&
     ["preoccupations", "questions"].every(cle => !Object.hasOwn(fiche, cle) ||
       Array.isArray(fiche[cle]) && uniques(fiche[cle]) && fiche[cle].every(texte)) &&

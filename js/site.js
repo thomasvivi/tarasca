@@ -1,4 +1,4 @@
-import { courriel, premierEchangeGratuit, telephone, zoneIntervention } from "./configuration.js";
+import { courriel, premierEchange, telephone, zoneIntervention } from "./configuration.js";
 import { canauxContact, contactDisponible } from "./contact.js";
 
 for (const lien of document.querySelectorAll("[data-contact-link]")) lien.hidden = !contactDisponible;
@@ -11,16 +11,14 @@ for (const lien of document.querySelectorAll("[data-canal-contact]")) {
   if (valeur) valeur.textContent = canal === "courriel" ? courriel.trim() : telephone.trim();
   lien.hidden = false;
 }
+for (const noeud of document.querySelectorAll("[data-canal-manquant]")) {
+  noeud.hidden = Boolean(canauxContact[noeud.dataset.canalManquant]);
+}
 for (const noeud of document.querySelectorAll("[data-zone-intervention]")) {
-  const zone = zoneIntervention.trim();
-  noeud.textContent = zone ? " " + zone : "";
+  if (zoneIntervention.trim()) noeud.textContent = " " + zoneIntervention.trim();
 }
-const blocContact = document.querySelector("[data-contact-disponible]");
-if (blocContact) {
-  blocContact.hidden = !contactDisponible;
-  document.querySelector("[data-contact-indisponible]").hidden = contactDisponible;
-  document.querySelector("[data-premier-echange]").hidden = !contactDisponible || !premierEchangeGratuit;
-}
+const premierContact = document.querySelector("[data-premier-echange]");
+if (premierContact && premierEchange.trim()) premierContact.textContent = premierEchange.trim();
 
 const menu = document.querySelector("#menu-principal");
 const declencheur = document.querySelector(".menu-toggle");

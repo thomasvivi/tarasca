@@ -5,6 +5,7 @@ const filtres = document.querySelector("#filtres");
 const titre = document.querySelector("#domaine-titre");
 const compteur = document.querySelector("#compte-exemples");
 const introduction = document.querySelector("#domaine-introduction");
+const livrables = document.querySelector("#catalogue-livrables");
 const zone = document.querySelector("#exemples");
 const message = document.querySelector("#chargement");
 const reessayer = document.querySelector("#reessayer");
@@ -68,6 +69,20 @@ function dessinerBenefices(benefices) {
   return section;
 }
 
+const rubriquesLivrables = [
+  ["livrable", "Ce que vous recevez"],
+  ["reprise", "Ce que vous pouvez reprendre sans nous"]
+];
+
+function ajouterRubriques(liste, contenu, rubriques) {
+  for (const [cle, libelle] of rubriques) {
+    if (!contenu?.[cle]?.trim()) continue;
+    const bloc = element("div");
+    bloc.append(element("dt", libelle), element("dd", contenu[cle]));
+    liste.append(bloc);
+  }
+}
+
 function dessinerFiche(fiche, filtre, ouverte) {
   const panneau = element("details");
   panneau.id = "exemple-" + fiche.id;
@@ -90,15 +105,10 @@ function dessinerFiche(fiche, filtre, ouverte) {
   if (etiquettes.length) contenu.append(element("p", etiquettes.join(" · "), "fiche-thematiques"));
   if (fiche.schema) contenu.append(dessinerSchema(schemaMission(fiche)));
   const texte = element("dl", undefined, "fiche-contenu");
-  for (const [cle, libelle] of Object.entries({
-    situation: "Situation", intervention: "Notre intervention", livrable: "Ce que l’équipe garde",
-    benefice: "Bénéfice attendu", verification: "Comment le vérifier"
-  })) {
-    if (!fiche[cle]?.trim()) continue;
-    const bloc = element("div");
-    bloc.append(element("dt", libelle), element("dd", fiche[cle]));
-    texte.append(bloc);
-  }
+  ajouterRubriques(texte, fiche, [
+    ["situation", "Situation"], ["intervention", "Notre intervention"],
+    ...rubriquesLivrables, ["benefice", "Bénéfice attendu"], ["verification", "Comment le vérifier"]
+  ]);
   contenu.append(texte);
   if (fiche.benefices?.length) contenu.append(dessinerBenefices(fiche.benefices));
   const liens = element("div", undefined, "example-links");
@@ -158,6 +168,9 @@ function afficher({ defiler = false, cibler = false } = {}) {
   titre.textContent = presentation?.titre ?? (illustratifs ? "Exemples de missions" : "Catalogue des missions");
   introduction.textContent = presentation?.introduction ?? "";
   introduction.hidden = !presentation;
+  livrables.replaceChildren();
+  ajouterRubriques(livrables, presentation, rubriquesLivrables);
+  livrables.hidden = !livrables.childElementCount;
   const libelle = illustratifs ? " exemple" : " fiche";
   compteur.textContent = exemples.length + libelle + (exemples.length === 1 ? "" : "s");
   for (const lien of filtres.querySelectorAll("a")) {

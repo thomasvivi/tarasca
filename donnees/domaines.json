@@ -1,19 +1,27 @@
 {
   "M01": {
     "titre": "Préparer votre organisation à l’IA",
-    "introduction": "Vous envisagez d’utiliser l’IA ou souhaitez mieux cadrer des usages existants. Nous examinons les tâches, les données et les règles avec vos équipes pour choisir des usages utiles et maîtriser leurs risques."
+    "introduction": "Vous envisagez d’utiliser l’IA ou souhaitez mieux cadrer des usages existants. Nous examinons les tâches, les données et les règles avec vos équipes pour choisir des usages utiles et maîtriser leurs risques.",
+    "livrable": "Une analyse des usages et des risques, avec des critères pour décider où utiliser l’IA.",
+    "reprise": "Reprendre ces critères pour évaluer un nouvel usage ou revoir un choix."
   },
   "M02": {
     "titre": "Former et accompagner vos équipes",
-    "introduction": "Vos équipes doivent s’adapter à de nouveaux outils ou transmettre un savoir-faire. Nous partons de situations de travail pour développer les compétences, aider à traiter les exceptions et renforcer l’autonomie."
+    "introduction": "Vos équipes doivent s’adapter à de nouveaux outils ou transmettre un savoir-faire. Nous partons de situations de travail pour développer les compétences, aider à traiter les exceptions et renforcer l’autonomie.",
+    "livrable": "Une formation sur des situations de travail, avec des supports adaptés aux pratiques abordées.",
+    "reprise": "Réutiliser les supports pour refaire la tâche, expliquer les règles ou former un collègue."
   },
   "M03": {
     "titre": "Optimiser et automatiser vos processus",
-    "introduction": "Recopies, écarts de chiffres ou oublis de facturation font perdre du temps et fragilisent le suivi. Nous vérifions d’abord vos outils actuels, puis ciblons les étapes à fiabiliser ou à automatiser."
+    "introduction": "Recopies, écarts de chiffres ou oublis de facturation font perdre du temps et fragilisent le suivi. Nous vérifions d’abord vos outils actuels, puis ciblons les étapes à fiabiliser ou à automatiser.",
+    "livrable": "Selon le besoin, un processus documenté, des réglages ou un outil d’automatisation.",
+    "reprise": "Relancer le traitement, comprendre le résultat et décider comment traiter une exception."
   },
   "M04": {
     "titre": "Concevoir et intégrer des solutions",
-    "introduction": "Un outil existant ne couvre pas un besoin métier ou vous souhaitez proposer un nouveau service. Nous étudions sa faisabilité, comparons les options et développons la solution lorsqu’elle apporte une valeur utile."
+    "introduction": "Un outil existant ne couvre pas un besoin métier ou vous souhaitez proposer un nouveau service. Nous étudions sa faisabilité, comparons les options et développons la solution lorsqu’elle apporte une valeur utile.",
+    "livrable": "Selon le projet, une étude de faisabilité, un prototype ou l’application développée avec sa documentation.",
+    "reprise": "Tester l’outil, vérifier ses résultats et retrouver les règles documentées."
   },
   "combines": {
     "titre": "Projets combinés",
