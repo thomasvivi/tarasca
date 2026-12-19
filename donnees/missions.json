@@ -1,0 +1,242 @@
+[
+  {
+    "id": "01",
+    "domaines": [
+      "M03"
+    ],
+    "titre": "Une commande corrigée par mail finit en double",
+    "situation": "Un distributeur reçoit une commande de 48 filtres. Un deuxième courriel ramène la quantité à 36, avec le premier bon en pièce jointe.",
+    "intervention": "Nous rapprochons les deux messages et présentons les versions au gestionnaire. Après confirmation, un seul import est préparé.",
+    "livrable": "Un rapport journalier automatique sépare les commandes traitées des anomalies à vérifier.",
+    "verification": "En rejouant les deux messages, le gestionnaire retrouve une seule commande de trois cartons de douze.",
+    "schema": [
+      "Bon PDF · 48 filtres",
+      "Courriel · 36 filtres",
+      "Le gestionnaire confirme 36",
+      "Un seul import · 3 cartons"
+    ]
+  },
+  {
+    "id": "02",
+    "domaines": [
+      "M01"
+    ],
+    "titre": "Peut-on confier la lecture d’un appel d’offres à l’IA ?",
+    "situation": "Un avis rectificatif déplace la visite obligatoire d’un chantier. La synthèse confond l’heure limite de dépôt avec l’ouverture des offres.",
+    "intervention": "Sur des dossiers clos, le chargé d’affaires compare sa lecture avec celle de l’IA et mesure le temps de vérification.",
+    "livrable": "Un relevé des modifications indique la pièce, la page et la date remplacée.",
+    "verification": "Le chargé d’affaires retrouve chaque échéance critique dans l’avis et décide si l’assistance est assez fiable."
+  },
+  {
+    "id": "03",
+    "domaines": [
+      "M02"
+    ],
+    "titre": "Construire et expliquer son premier tableau de bord Power BI",
+    "situation": "Une agence compte trois interventions sur un même dossier. Son tableau de bord surestime le nombre de dossiers clôturés.",
+    "intervention": "En atelier, les responsables relient les tables dans Power BI, définissent le taux de clôture et construisent une vue par agence.",
+    "livrable": "Chaque participant repart avec un rapport actualisable et les définitions de ses indicateurs.",
+    "verification": "Sur les données du mois suivant, il retrouve le taux à partir des lignes sources et ne compte le dossier qu’une fois. Chaque responsable valide les chiffres de son agence avant de les partager."
+  },
+  {
+    "id": "04",
+    "domaines": [
+      "M04"
+    ],
+    "titre": "Interroger plusieurs fichiers Excel en français",
+    "situation": "Pour connaître la marge d’une commande, la direction doit ouvrir trois classeurs de ventes, d’achats et de transport.",
+    "intervention": "Nous installons un assistant local qui consulte les fichiers en lecture seule. Une fonction vérifiée regroupe les frais par commande et calcule la marge.",
+    "livrable": "La réponse présente les postes retenus, les montants manquants et les lignes sources.",
+    "verification": "Le responsable peut refaire le calcul et vérifier que les frais de transport communs aux deux articles ne sont comptés qu’une fois. Il décide s’il peut utiliser la marge dans son bilan."
+  },
+  {
+    "id": "07",
+    "domaines": [
+      "M01",
+      "M03",
+      "M04"
+    ],
+    "titre": "Préparer la qualification d’un prospect",
+    "situation": "Un prospect écrit deux fois sous des noms commerciaux différents. Plusieurs sociétés portent un nom proche.",
+    "intervention": "Nous rapprochons les demandes. Un agent consulte les sources autorisées pour retrouver le SIREN et le dernier bilan public disponible.",
+    "livrable": "Une fiche indique les sources, leur date, les homonymies et les informations introuvables.",
+    "verification": "Le commercial vérifie l’identité avant de décider s’il souhaite prendre contact. Aucun message ne part automatiquement."
+  },
+  {
+    "id": "08",
+    "domaines": [
+      "M02"
+    ],
+    "titre": "Mon poste change avec l’IA",
+    "situation": "Depuis que l’IA prépare les réponses courantes, les salariés traitent surtout les dossiers difficiles. Le manager manque de repères pour répartir la charge.",
+    "intervention": "Avec les salariés, nous observons une journée de travail et identifions les tâches déplacées. L’équipe s’entraîne sur un cas délicat.",
+    "livrable": "Une fiche précise ce que chacun vérifie et quand solliciter un collègue.",
+    "verification": "Après quelques semaines, les salariés et leur manager réexaminent les exceptions et ajustent la répartition du travail."
+  },
+  {
+    "id": "09",
+    "domaines": [
+      "M01"
+    ],
+    "titre": "Un devis plausible peut coûter 400 €",
+    "situation": "Un brouillon de devis produit par une IA propose 9 600 € HT pour un coût de 8 000 €. La direction souhaite conserver 20 % du prix de vente.",
+    "intervention": "Nous clarifions la différence entre taux de marge et taux de marque. L’IA prépare le texte et une formule contrôlée calcule le prix.",
+    "livrable": "Un classeur de contrôle accompagne la fiche des règles de calcul.",
+    "verification": "Le responsable retrouve 10 000 € HT et peut expliquer les 400 € d’écart avant de signer.",
+    "schema": [
+      "Coût · 8 000 € HT",
+      "Marge de 20 % du coût · 9 600 €",
+      "Marque de 20 % du prix · 10 000 €"
+    ],
+    "comparaison": true
+  },
+  {
+    "id": "10",
+    "domaines": [
+      "M04"
+    ],
+    "titre": "Mettre à jour un planning Excel depuis le terrain",
+    "situation": "Sur le terrain, les chefs de site n’ont besoin de modifier que la date et le statut d’une intervention. Une mauvaise saisie peut écraser une formule.",
+    "intervention": "Nous créons une vue web mobile limitée aux dossiers et champs autorisés, avec des alertes sur les dates incohérentes.",
+    "livrable": "Un formulaire relié au planning conserve l’historique des modifications.",
+    "verification": "Si deux personnes modifient une même intervention, la seconde voit les versions et choisit la suite avant tout écrasement."
+  },
+  {
+    "id": "11",
+    "domaines": [
+      "M01",
+      "M02",
+      "M03",
+      "M04"
+    ],
+    "titre": "ProdConnect, faut-il arrêter la machine ?",
+    "situation": "Dans le cas pédagogique ProdConnect, le chef d’atelier reçoit une alerte de maintenance. Faut-il inspecter la machine ou demander une mesure supplémentaire ?",
+    "intervention": "Nous rapprochons les capteurs des incidents, regroupons les signaux et formons les équipes à examiner les incertitudes.",
+    "livrable": "Un écran relie l’alerte aux mesures et aux consignes de sécurité qui priment sur le calcul économique.",
+    "verification": "Sur les données d’exercice, 11 des 23 alertes ont précédé une panne, 12 sont restées sans panne dans le délai étudié et 7 pannes ont échappé au dispositif. Le chef d’atelier décide de la suite selon les consignes de sécurité."
+  },
+  {
+    "id": "12",
+    "domaines": [
+      "M03"
+    ],
+    "titre": "Le rapport Excel à refaire tous les lundis",
+    "situation": "Chaque lundi, une assistante consolide les ventes de trois agences dans Excel. Un fichier manquant peut faire croire qu’une agence n’a rien vendu.",
+    "intervention": "Nous automatisons l’import, le contrôle des colonnes et la préparation d’une alerte quand une source manque.",
+    "livrable": "Le rapport indique les fichiers reçus et précise si le total est provisoire. Le responsable décide de la diffusion.",
+    "verification": "Un collègue peut intégrer le fichier retardataire et relancer le rapport sans doubler les ventes.",
+    "schema": [
+      "Fichiers des agences",
+      "Contrôle des sources",
+      "Total complet ou provisoire",
+      "Le responsable décide de diffuser"
+    ]
+  },
+  {
+    "id": "13",
+    "domaines": [
+      "M03",
+      "M04"
+    ],
+    "titre": "Passer d’archives papier à des données exploitables",
+    "situation": "Des dossiers papier s’accumulent. Retrouver un montant oblige à feuilleter les archives avant de ressaisir la valeur dans Excel.",
+    "intervention": "Sur un lot témoin, nous numérisons les pièces, reconnaissons les caractères et isolons les champs incertains pour relecture.",
+    "livrable": "Un export vers Excel ou une base de données relie chaque valeur au document numérisé.",
+    "verification": "Le gestionnaire retrouve la pièce originale, valide la correction d’un montant illisible et vérifie qu’un second import ne crée aucun doublon."
+  },
+  {
+    "id": "14",
+    "domaines": [
+      "M02"
+    ],
+    "titre": "Utiliser l’IA générative dans les écrits professionnels",
+    "situation": "Une IA transforme une date souhaitée par le client en engagement ferme de l’entreprise.",
+    "intervention": "À partir de notes de rendez-vous anonymisées, les participants préparent un compte rendu et un courriel de suivi. Ils comparent chaque engagement aux propos consignés.",
+    "livrable": "Une trame de rédaction et une grille de relecture restent à disposition de l’équipe.",
+    "verification": "Sur un nouveau dossier, le participant repère une remise inventée et reformule la date avant de décider de l’envoi."
+  },
+  {
+    "id": "15",
+    "domaines": [
+      "M01",
+      "M03"
+    ],
+    "titre": "Combien l’IA me coûte-t-elle et que me rapporte-t-elle ?",
+    "situation": "Une direction envisage des licences IA pour toute l’équipe. Elle veut connaître le coût réel par tâche réussie.",
+    "intervention": "Nous comparons les outils existants, les abonnements, la facturation à l’usage et une option locale si elle est pertinente. Nous incluons les corrections et le temps de relecture.",
+    "livrable": "Un tableau de suivi sépare dépenses, économies constatées, heures libérées et pertes potentiellement évitées. Il prévoit des alertes budgétaires.",
+    "verification": "La direction peut expliquer quels usages justifient un abonnement et décider de conserver, réduire ou arrêter la dépense."
+  },
+  {
+    "id": "16",
+    "domaines": [
+      "M02",
+      "M03"
+    ],
+    "titre": "Qui saura reprendre ce classeur après un départ ?",
+    "situation": "Le salarié qui maîtrise le classeur de calcul des marges part à la retraite. Une macro cesse de fonctionner dès qu’une colonne change de place.",
+    "intervention": "Nous reconstituons les règles avec lui, simplifions les étapes fragiles et formons un collègue aux exceptions.",
+    "livrable": "L’équipe conserve le classeur documenté et une procédure de reprise.",
+    "verification": "Le collègue exécute seul le traitement, explique le résultat et retrouve l’origine d’une anomalie sans solliciter l’auteur. Il décide quand interrompre le traitement pour vérifier une exception."
+  },
+  {
+    "id": "17",
+    "domaines": [
+      "M01",
+      "M03"
+    ],
+    "titre": "Pourquoi deux services annoncent-ils des chiffres différents ?",
+    "situation": "Une commande signée en mars et réglée en avril apparaît dans deux rapports à des dates différentes. La direction demande quel chiffre retenir.",
+    "intervention": "Nous examinons la décision de chaque service, puis distinguons les commandes, les factures et les encaissements.",
+    "livrable": "Un référentiel indique pour chaque mesure la date, la source et la personne qui peut modifier la règle.",
+    "verification": "Sur un paiement partiel, les responsables expliquent les écarts et retrouvent le solde restant dû. Chaque service choisit l’indicateur adapté à sa décision."
+  },
+  {
+    "id": "18",
+    "domaines": [
+      "M02",
+      "M04"
+    ],
+    "titre": "Aider un nouveau conseiller à répondre à une demande de SAV",
+    "situation": "Un nouveau conseiller du service après-vente sollicite ses collègues pour des cas déjà résolus. Il hésite entre plusieurs versions de la procédure.",
+    "intervention": "Nous créons un assistant qui recherche les dossiers et procédures autorisés. Les conseillers apprennent à contrôler la source proposée.",
+    "livrable": "Le brouillon de réponse renvoie aux pièces consultées et signale les informations manquantes.",
+    "verification": "Si la procédure applicable manque, le conseiller sait suspendre sa réponse et transmettre le cas à un expert."
+  },
+  {
+    "id": "19",
+    "domaines": [
+      "M03"
+    ],
+    "titre": "Quelles interventions restent à facturer ?",
+    "situation": "Une entreprise de maintenance retrouve des interventions terminées sans facture associée. Certaines relèvent d’un contrat ou d’une garantie.",
+    "intervention": "Nous rapprochons le planning, les bons d’intervention et les factures en tenant compte des prestations déjà couvertes.",
+    "livrable": "Un rapport hebdomadaire indique les écarts et les montants à examiner.",
+    "verification": "Le responsable écarte une intervention sous garantie et décide de la régularisation des oublis confirmés. Un montant signalé reste à vérifier avant de le compter comme revenu."
+  },
+  {
+    "id": "20",
+    "domaines": [
+      "M04"
+    ],
+    "titre": "Créer un service numérique commercialisable",
+    "situation": "Un organisme de formation veut commercialiser un service qui permette aux commerciaux de s’entraîner entre deux séances avec un formateur.",
+    "intervention": "Nous définissons le modèle économique, écrivons les scénarios avec les experts, développons le simulateur de clients virtuels et accompagnons son déploiement.",
+    "livrable": "L’organisme dispose de l’application, de ses grilles d’évaluation et d’un suivi du coût par séance.",
+    "verification": "Les formateurs testent les retours sur plusieurs dialogues et décident quels scénarios ouvrir aux apprenants."
+  },
+  {
+    "id": "21",
+    "domaines": [
+      "M01",
+      "M02",
+      "M03",
+      "M04"
+    ],
+    "titre": "Repenser le chiffrage d’une PME industrielle",
+    "situation": "Dans une PME industrielle, deux personnes savent chiffrer les fabrications sur mesure. Les devis tardent et certaines commandes absorbent la marge prévue.",
+    "intervention": "Nous sécurisons le classeur et formons un relais. Si les écarts persistent, nous développons une application puis testons une assistance IA sur les demandes incomplètes.",
+    "livrable": "Chaque cycle fournit un outil utilisable et une méthode de contrôle.",
+    "verification": "L’atelier compare coûts prévus et réels. La direction décide avec les équipes de poursuivre, d’ajuster ou de s’arrêter à chaque cycle."
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "choixIncertain": "Je ne sais pas encore",
+  "reponses": {
+    "oui": "Oui",
+    "partiel": "En partie",
+    "non": "Non",
+    "incertain": "Je ne sais pas",
+    "horsSujet": "Non concerné"
+  },
+  "situations": [
+    {
+      "id": "A",
+      "situation": "Choisir un usage de l’IA",
+      "question": "Savez-vous quand l’IA apporte assez de valeur pour justifier son coût et ses risques ?",
+      "domaine": "M01",
+      "verification": "Comparer une tâche avec et sans assistance, relecture incluse.",
+      "exemple": "15"
+    },
+    {
+      "id": "B",
+      "situation": "Faire évoluer les pratiques",
+      "question": "L’équipe sait-elle traiter les cas difficiles avec ses outils actuels ?",
+      "domaine": "M02",
+      "verification": "Observer une exception et vérifier le paramétrage avant de choisir une formation.",
+      "exemple": "08"
+    },
+    {
+      "id": "C",
+      "situation": "Produire un rapport",
+      "question": "Pouvez-vous actualiser le rapport sans recopier les données à la main ?",
+      "domaine": "M03",
+      "verification": "Essayer un import dans le classeur existant et tester un fichier manquant.",
+      "exemple": "12"
+    },
+    {
+      "id": "D",
+      "situation": "Éviter les doubles saisies",
+      "question": "Une correction est-elle reprise une seule fois dans les outils concernés ?",
+      "domaine": "M03",
+      "verification": "Rejouer une commande corrigée et vérifier son identifiant.",
+      "exemple": "01"
+    },
+    {
+      "id": "E",
+      "situation": "Trouver la bonne procédure",
+      "question": "Vos équipes retrouvent-elles facilement la version applicable et autorisée ?",
+      "domaine": "M03",
+      "verification": "Vérifier le classement, les versions et les droits avant d’envisager un assistant.",
+      "exemple": "16"
+    },
+    {
+      "id": "F",
+      "situation": "Adapter un planning",
+      "question": "Les règles actuelles vous permettent-elles de repérer les conflits de planning ?",
+      "domaine": "M03",
+      "verification": "Examiner un conflit et distinguer les contraintes impératives des préférences.",
+      "exemple": "19"
+    },
+    {
+      "id": "G",
+      "situation": "Créer une application ou un service",
+      "question": "Une solution à votre disposition couvre-t-elle le besoin envisagé ?",
+      "domaine": "M04",
+      "verification": "Comparer un paramétrage, un outil disponible et le développement sur mesure.",
+      "exemple": "20"
+    },
+    {
+      "id": "H",
+      "situation": "Transmettre le savoir-faire",
+      "question": "Une autre personne sait-elle reprendre la tâche et expliquer le résultat ?",
+      "domaine": "M02",
+      "verification": "Faire rejouer un dossier par un collègue et relever les points à documenter.",
+      "exemple": "16"
+    }
+  ],
+  "relance": {
+    "apres": [
+      "D",
+      "E",
+      "F"
+    ],
+    "reutiliser": "G",
+    "exemples": {
+      "D": "10",
+      "E": "18",
+      "F": "10"
+    },
+    "question": "Les fonctions disponibles dans vos outils couvrent-elles les opérations nécessaires ?"
+  },
+  "accord": {
+    "question": "Les personnes concernées s’accordent-elles sur le résultat attendu ?",
+    "precision": "Quelles sont les deux versions à clarifier ?"
+  }
+}
