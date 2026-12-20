@@ -55,7 +55,7 @@
       <p class="lede">Ouvrez une situation proche de la vôtre. Ces exemples illustrent des prestations possibles dans nos quatre domaines.</p>
     </header>
     <section class="wrap catalogue" aria-label="Catalogue des missions">
-      <nav class="filters" aria-label="Filtrer les exemples" hidden id="filtres">
+      <nav class="filters" aria-label="Filtrer par domaine" hidden id="filtres">
         <a href="../missions/" data-filtre="tout">Toutes les missions</a>
         <a href="?domaine=M01" data-filtre="M01"><span class="mission-code m01">M01</span> Préparer l’IA</a>
         <a href="?domaine=M02" data-filtre="M02"><span class="mission-code m02">M02</span> Former les équipes</a>
@@ -63,6 +63,7 @@
         <a href="?domaine=M04" data-filtre="M04"><span class="mission-code m04">M04</span> Applications et systèmes intelligents</a>
         <a href="?domaine=combines" data-filtre="combines">Projets combinés</a>
       </nav>
+      <nav class="filters filtres-metier" aria-label="Filtrer les projets combinés par métier" hidden id="filtres-metier"></nav>
       <div id="catalogue-entete">
         <div class="catalogue-heading"><h2 id="domaine-titre">Catalogue des missions</h2><p class="eyebrow" id="compte-exemples" role="status"></p></div>
         <p id="domaine-introduction" class="domaine-introduction" hidden></p>
@@ -72,25 +73,26 @@
       <button id="reessayer" type="button" class="button secondary" hidden>Réessayer</button>
       <div id="exemples" class="example-list">
         <!-- Début : catalogue généré -->
-        <details id="exemple-usages-ia" data-domaines="M01" data-type="exemple">
+        <details id="exemple-usages-ia" data-domaines="M01" data-type="exemple" data-categorie="M01" data-metiers="pilotage gestion" data-phares="">
           <summary>
             <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#conseil"/></svg>
             <span class="fiche-presentation">
               <strong class="fiche-titre">Nous utilisons déjà ChatGPT et Copilot. Avons-nous besoin d’aller plus loin ?</strong>
-              <span class="fiche-resume">Nos équipes utilisent déjà des assistants pour rédiger, rechercher ou résumer. Avant d’acheter un outil supplémentaire, nous voulons savoir où les usages actuels atteignent leurs limites.</span>
+              <span class="fiche-resume">Nos équipes utilisent déjà l’IA. Où apporte-t-elle vraiment quelque chose de plus ?</span>
             </span>
-            <span class="example-codes"><span class="mission-code m01">M01</span></span>
+            <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span></span>
           </summary>
           <div class="example-detail">
             <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-decision"><figcaption>Quel chemin suivre après l’évaluation ?</figcaption><dl><div><dt>Le résultat convient</dt><dd>Conserver l’outil existant.</dd></div><div><dt>Le résultat dépend du geste</dt><dd>Former l’équipe sur la tâche.</dd></div><div><dt>La règle est stable</dt><dd>Tester une automatisation classique.</dd></div><div><dt>Le besoin reste ouvert</dt><dd>Comparer assistant spécialisé et développement.</dd></div></dl></figure>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Atelier de travail</p>
+            <figure class="mission-visuel visuel-decision"><figcaption>Quel chemin suivre après l’évaluation ?</figcaption><dl><div><dt>Le résultat convient</dt><dd>Conserver l’outil existant.</dd></div><div><dt>Le résultat dépend de la maîtrise de l’outil</dt><dd>Former l’équipe sur la tâche.</dd></div><div><dt>La règle est stable</dt><dd>Tester une automatisation classique.</dd></div><div><dt>Le besoin reste ouvert</dt><dd>Comparer assistant spécialisé et développement.</dd></div></dl></figure>
             <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Nos équipes utilisent déjà des assistants pour rédiger, rechercher ou résumer. Avant d’acheter un outil supplémentaire, nous voulons savoir où les usages actuels atteignent leurs limites.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Observer quelques tâches, comparer les résultats et le temps de relecture, puis examiner les fonctions incluses dans les outils déjà disponibles.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Une cartographie des usages, un bilan des limites et des choix classés par utilité, coût et risque.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Refaire la comparaison sur un nouvel usage avec les mêmes critères.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Cibler les dépenses utiles et identifier les usages pour lesquels l’existant suffit.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Rejouer une tâche avec les outils actuels et comparer le résultat à un essai ciblé.</dd></div>
+              <div><dt>Situation</dt><dd>Dans une entreprise de services, l’accueil résume les demandes avec Copilot et la direction prépare des notes avec ChatGPT. L’équipe hésite à souscrire un abonnement supplémentaire, alors que le temps de relecture varie fortement d’un document à l’autre.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Observer les tâches et comparer la qualité du résultat, le temps de contrôle et les fonctions déjà disponibles avant de tester un nouvel outil.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Une carte des usages et une liste de décisions par tâche, avec les coûts et les limites observés.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Refaire la comparaison lors d’un changement d’outil ou de pratique.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Concentrer les dépenses sur les usages utiles.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Faire traiter le même dossier avec et sans l’outil et mesurer le temps jusqu’au résultat vérifié.</dd></div>
             </dl>
             <section class="example-sources">
               <h3>Sources externes</h3>
@@ -101,367 +103,31 @@
             </section>
             <div class="example-links">
               <a href="#exemple-usages-ia" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=preparer-ia%2Ccouts-ia%2CA%2CI%2CFEUILLE-ROUTE">Évaluer vos besoins</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=usages-ia&amp;themes=preparer-ia%2Ccouts-ia%2CA%2CI%2CFEUILLE-ROUTE">Évaluer vos besoins</a>
             </div>
           </div>
         </details>
-        <details id="exemple-15" data-domaines="M01 M03" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#calcul"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Combien nous coûte réellement l’intelligence artificielle et que nous rapporte-t-elle ?</strong>
-              <span class="fiche-resume">Entre licences, consommations et temps de contrôle, le coût de nos usages IA reste difficile à suivre.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m03">M03</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-indicateurs"><figcaption>Trois mesures distinctes</figcaption><dl><div><dt>Coût</dt><dd>Licences, traitements et temps de contrôle.</dd></div><div><dt>Temps libéré</dt><dd>Écart mesuré après contrôle.</dd></div><div><dt>Effet financier</dt><dd>Dépenses réellement supprimées et pertes potentiellement évitées, suivies séparément.</dd></div></dl></figure>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Entre licences, consommations et temps de contrôle, le coût de nos usages IA reste difficile à suivre.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Mesurer les coûts directs et indirects. Comparer les abonnements, les services facturés à l’usage et les solutions locales en incluant maintenance et contrôle.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Un tableau de suivi mensuel avec coût par opération, temps libéré et hypothèses.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Actualiser les hypothèses, les volumes et les coûts avec vos données.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Décider quels usages maintenir et quelles dépenses réexaminer.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Confronter un mois de dépenses aux factures et vérifier séparément les économies réalisées.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html" target="_blank" rel="noopener noreferrer">Microsoft 365 Copilot Experiment: Cross-Government Findings Report</a> · Government Digital Service · 2025</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-15" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=couts-ia%2Cpreparer-ia%2CRENTABILITE">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-organisation-equipe" data-domaines="M01 M02 M03" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#equipe"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Notre équipe passe de dix à neuf salariés. Pouvons-nous maintenir l’activité dans de bonnes conditions ?</strong>
-              <span class="fiche-resume">Un départ oblige à revoir la charge du service et les tâches qui ne peuvent pas être reportées.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m02">M02</span><span class="mission-code m03">M03</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-indicateurs"><figcaption>Charge et capacité après un départ</figcaption><dl><div><dt>Inventaire</dt><dd>Production, relation client, administration, reporting et contrôles.</dd></div><div><dt>Scénario</dt><dd>Réduire une tâche et comparer la charge à la capacité.</dd></div><div><dt>Points de vigilance</dt><dd>Vérifier le travail incompressible et la couverture des compétences.</dd></div></dl></figure>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Un départ oblige à revoir la charge du service et les tâches qui ne peuvent pas être reportées.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Cartographier la charge avec les salariés. Repérer les tâches à supprimer, simplifier ou automatiser, puis tester une organisation et former les collègues concernés.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Une carte des activités, des scénarios de charge et un plan de transition.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Recalculer la charge en intégrant les absences, les périodes de pointe et les compétences disponibles.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Préserver la qualité du service et les conditions de travail. Un recrutement peut rester nécessaire.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Comparer les temps, les délais de service et les retours des salariés pendant un essai.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages" target="_blank" rel="noopener noreferrer">Prendre en compte la QVCT dans un projet numérique : témoignages</a> · Anact · 2024</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-organisation-equipe" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=reorganisation%2Ccompetences%2CCHARGE">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-08" data-domaines="M02" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#equipe"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Mon métier évolue avec l’IA. Comment adapter mes pratiques et mes compétences ?</strong>
-              <span class="fiche-resume">Certaines tâches du poste sont assistées. D’autres demandent davantage de contrôle et de décisions.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m02">M02</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-comparatif"><figcaption>Le poste avant et après l’introduction d’une assistance</figcaption><dl><div><dt>Avant</dt><dd>Préparer le dossier, rédiger et vérifier le contenu.</dd></div><div><dt>Après</dt><dd>Relire le brouillon, contrôler les sources, traiter les exceptions et décider de l’envoi.</dd></div></dl></figure>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Certaines tâches du poste sont assistées. D’autres demandent davantage de contrôle et de décisions.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Observer les activités actuelles, repérer les savoir-faire à préserver, organiser des exercices puis accompagner la prise en main.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Une comparaison des responsabilités, un parcours de formation et des exercices métier.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Utiliser les situations d’exercice pour former un collègue et examiner une exception.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Maintenir la capacité d’agir quand le poste évolue.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Rejouer une tâche transformée et vérifier que le salarié sait contrôler le résultat et décider de la suite.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-et-l-ia-2026.html" target="_blank" rel="noopener noreferrer">Les cadres et l’IA : usages et compétences</a> · Apec · 2026</li>
-                <li><a href="https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages" target="_blank" rel="noopener noreferrer">Prendre en compte la QVCT dans un projet numérique : témoignages</a> · Anact · 2024</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-08" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=evolution-metier%2Ccompetences%2CJ%2CK">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-18" data-domaines="M02 M04" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#transmission"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Comment conserver et transmettre notre savoir-faire à l’heure de l’intelligence artificielle ?</strong>
-              <span class="fiche-resume">Nos procédures sont dispersées et certaines connaissances restent détenues par quelques collaborateurs.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m02">M02</span><span class="mission-code m04">M04</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-architecture"><figcaption>Architecture RAG hébergée dans l’entreprise</figcaption><dl><div><dt>Documents de l’entreprise</dt><dd>Les équipes valident les procédures, les exceptions et les retours d’expérience à partager.</dd></div><div><dt>Index documentaire local</dt><dd>Les documents sont découpés en passages. Un modèle local les convertit en repères numériques pour les retrouver par leur sens. L’index conserve leur source et leur version.</dd></div><div><dt>Question d’un collaborateur</dt><dd>« Comment traiter un retour standard ? »</dd></div><div><dt>Recherche documentaire</dt><dd>La recherche interroge l’index et sélectionne les passages pertinents auxquels le collaborateur a accès.</dd></div><div><dt>Modèle de langage local (LLM)</dt><dd>Sur un serveur de l’entreprise, le modèle reçoit la question et les passages retenus, puis formule une réponse à partir de ces passages.</dd></div><div><dt>Réponse avec sources</dt><dd>Le collaborateur ouvre les sources citées pour vérifier la réponse. Si les sources manquent ou se contredisent, l’assistant le signale.</dd></div></dl></figure>
-            <div class="mission-demo" data-demonstration="connaissances" hidden></div>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Nos procédures sont dispersées et certaines connaissances restent détenues par quelques collaborateurs.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Recueillir les connaissances auprès des équipes, puis les documenter et les tenir à jour. Étudier un assistant RAG qui recherche les passages utiles dans ces documents avant de formuler une réponse.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Un référentiel de connaissances, un guide de mise à jour et, si pertinent, un assistant qui indique les sources ou les contradictions.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Corriger une procédure, retirer la version périmée et savoir quand faire vérifier une réponse.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Faciliter l’arrivée des nouveaux salariés et retrouver la règle qui s’applique à un dossier.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Tester une question connue, une procédure contradictoire et une question sans documentation.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a> · Lewis et al., NeurIPS · 2020</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-18" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=transmettre%2CCONNAISSANCES%2CH%2CE">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-04" data-domaines="M03 M04" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#tableaux"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Puis-je interroger mes fichiers et mes données en langage naturel ?</strong>
-              <span class="fiche-resume">Les ventes, les factures et les tarifs se trouvent dans des fichiers et logiciels différents.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-matrice"><figcaption>Quelles sources pour comparer commandes et marge ?</figcaption><dl><div><dt>Clients.xlsx</dt><dd>Relier la demande au bon client.</dd></div><div><dt>Commandes.xlsx et Factures.xlsx</dt><dd>Comparer le volume et les prix facturés.</dd></div><div><dt>Tarifs.xlsx</dt><dd>Retrouver les coûts correspondant à la période.</dd></div><div><dt>Résultat illustratif</dt><dd>Le client A commande moins, avec une marge unitaire plus élevée. Le résultat provient de calculs contrôlés.</dd></div></dl></figure>
-            <div class="mission-demo" data-demonstration="donnees" hidden></div>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Les ventes, les factures et les tarifs se trouvent dans des fichiers et logiciels différents.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Harmoniser les sources, appliquer les droits d’accès et confier les calculs à des traitements vérifiés. Étudier un assistant local pour formuler les demandes.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Un jeu de données rapproché, des règles de calcul documentées et des réponses reliées aux données sources.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Relancer un calcul, retrouver ses lignes et vérifier le périmètre des données consultées.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Trouver une information sans reconstruire le même tableau à chaque demande.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Comparer une réponse sur l’évolution de la marge à un calcul manuel sur quelques lignes.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/ameliorer-la" target="_blank" rel="noopener noreferrer">Améliorer la gestion de sa TPE PME avec ses données : comment faire ?</a> · France Num · 2022</li>
-                <li><a href="https://arxiv.org/abs/2311.11944" target="_blank" rel="noopener noreferrer">FinanceBench: A New Benchmark for Financial Question Answering</a> · Islam et al., arXiv · 2023</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-04" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=interroger-donnees%2Cdonnees%2CINTERROGER%2CN">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-07" data-domaines="M01 M03 M04" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#recherche"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Comment mieux qualifier mes prospects avant de les contacter ?</strong>
-              <span class="fiche-resume">Nous cherchons à vérifier l’identité d’une entreprise et la pertinence d’un contact avant de proposer un échange.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-dossier"><figcaption>Informations vérifiables dans une fiche prospect</figcaption><dl><div><dt>Identité</dt><dd>Activité et identifiant à rapprocher du registre.</dd></div><div><dt>Adéquation</dt><dd>Confronter les besoins visibles à l’offre de l’entreprise.</dd></div><div><dt>Décision</dt><dd>Vérifier les informations manquantes avant le premier contact.</dd></div></dl></figure>
-            <div class="mission-demo" data-demonstration="prospects" hidden></div>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Nous cherchons à vérifier l’identité d’une entreprise et la pertinence d’un contact avant de proposer un échange.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Rapprocher registre public, données internes et informations autorisées. Signaler les doublons, les homonymies et les informations manquantes.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Une fiche de qualification qui précise les sources, dates et incertitudes.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Vérifier un rapprochement et choisir librement de contacter, approfondir, reporter ou écarter.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Mieux cibler les recherches et éviter des contacts fondés sur des fiches erronées.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Tester deux entreprises aux noms proches et vérifier qu’aucun contact ne part automatiquement.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.cnil.fr/fr/gestion-commerciale-et-gestion-des-impayes-la-cnil-publie-deux-nouveaux-referentiels" target="_blank" rel="noopener noreferrer">Gestion commerciale et gestion des impayés : la CNIL publie deux nouveaux référentiels</a> · CNIL · 2022</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-07" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=qualifier-prospects%2CU">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-encaissements" data-domaines="M03 M04" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#facture"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Quand mes clients vont-ils réellement me payer ?</strong>
-              <span class="fiche-resume">Les échéances des factures ne correspondent pas toujours aux dates d’encaissement.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-comparatif"><figcaption>Deux visions de la trésorerie</figcaption><dl><div><dt>Contractuelle</dt><dd>Le montant est attendu à l’échéance de la facture.</dd></div><div><dt>Illustrative</dt><dd>Le montant est décalé selon le retard observé dans le scénario.</dd></div></dl></figure>
-            <div class="mission-demo" data-demonstration="paiements" hidden></div>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Les échéances des factures ne correspondent pas toujours aux dates d’encaissement.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Étudier les règlements passés, comparer une projection fondée sur le délai habituel à des méthodes plus élaborées et distinguer retard et impayé définitif.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Une projection de trésorerie comparée aux échéances et une liste de factures à vérifier avant toute relance.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Réviser les hypothèses lorsqu’un client ou une facture s’écarte de l’historique.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Mieux anticiper les décalages de trésorerie.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Comparer sur plusieurs périodes les dates estimées aux dates réelles, sans inférer un risque d’impayé à partir d’un retard seul.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.banque-france.fr/fr/publications-et-statistiques/publications/rapport-de-lobservatoire-des-delais-de-paiement-2024" target="_blank" rel="noopener noreferrer">Rapport de l’Observatoire des délais de paiement 2024</a> · Banque de France · 2025</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-encaissements" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=prevoir-paiements%2CPAIEMENTS">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-tri-mails" data-domaines="M03 M04" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#dialogue"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Comment traiter nos centaines de mails quotidiens sans manquer une urgence ?</strong>
-              <span class="fiche-resume">Une boîte partagée reçoit demandes commerciales, factures et incidents. Certains messages ne relèvent clairement d’aucune catégorie.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-dossier"><figcaption>Une boîte de réception, plusieurs destinations</figcaption><dl><div><dt>Demande de devis</dt><dd>Commerce.</dd></div><div><dt>Facture fournisseur</dt><dd>Comptabilité.</dd></div><div><dt>Installation à l’arrêt</dt><dd>Équipe d’intervention, avec alerte.</dd></div><div><dt>Message ambigu</dt><dd>À qualifier par une personne.</dd></div></dl></figure>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Une boîte partagée reçoit demandes commerciales, factures et incidents. Certains messages ne relèvent clairement d’aucune catégorie.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Définir les règles de tri et d’urgence, extraire les éléments utiles et prévoir un traitement humain pour les cas ambigus.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Une boîte de réception organisée avec files de traitement, alertes et règles documentées.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Modifier une règle de tri et reprendre les cas incertains.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Orienter plus vite les demandes sans invisibiliser les urgences.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Essayer le tri sur un dossier de messages anonymisés contenant une urgence et une ambiguïté.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.tf1info.fr/vie-pro/courriels-notifications-reunions-l-hyperconnexion-au-travail-en-cinq-chiffres-fondation-jean-jaures-2340245.html" target="_blank" rel="noopener noreferrer">Courriels, notifications, réunions : l’hyperconnexion au travail en cinq chiffres</a> · TF1 Info · 2024</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-tri-mails" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=traiter-mails%2Cprocessus%2CTRI-MAILS%2CD">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-20" data-domaines="M01 M02 M04" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#application"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Pouvons-nous transformer notre expertise en un nouveau service numérique ?</strong>
-              <span class="fiche-resume">Un cabinet souhaite proposer un diagnostic en ligne fondé sur la méthode de travail de ses consultants.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m02">M02</span><span class="mission-code m04">M04</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-parcours"><figcaption>Transformer une expertise en service</figcaption><dl><div><dt>Expertise</dt><dd>Expliciter les diagnostics réalisés par les consultants.</dd></div><div><dt>Formalisation</dt><dd>Définir les questions et les règles de décision.</dd></div><div><dt>Service web</dt><dd>Fournir une première synthèse et proposer un échange selon le besoin.</dd></div><div><dt>Reprise</dt><dd>Former les consultants à actualiser le service.</dd></div></dl></figure>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Un cabinet souhaite proposer un diagnostic en ligne fondé sur la méthode de travail de ses consultants.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Formaliser la méthode, concevoir un questionnaire et ses règles, développer un service web et former les consultants à enrichir les parcours.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Un service numérique avec questionnaire, synthèse et documentation de reprise.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Amender une question, relire les règles et choisir quand reprendre la main.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Étendre l’accès à une expertise et tester une offre de service à plus grande échelle.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Faire rejouer le diagnostic par un consultant sur différentes situations et vérifier la cohérence des synthèses.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/logiciels-de-gestion-de-lentreprise/gestion-de-projet" target="_blank" rel="noopener noreferrer">Gestion de projet pour les TPE PME : les bases pour bien se lancer</a> · France Num · 2026</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-20" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=developper-activite%2Cfaisabilite%2CQ">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-17" data-domaines="M03 M04" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#graphique"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Pourquoi nos différents services ne nous donnent-ils jamais les mêmes chiffres ?</strong>
-              <span class="fiche-resume">La direction commerciale, la comptabilité et les opérations s’appuient sur des outils et des définitions différents.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-parcours"><figcaption>Construire un indicateur à partir de plusieurs sources</figcaption><dl><div><dt>Sources</dt><dd>CRM, feuilles de suivi et comptabilité.</dd></div><div><dt>Contrôles</dt><dd>Harmoniser les identifiants, les formats et les définitions.</dd></div><div><dt>Base commune</dt><dd>Conserver la provenance des valeurs.</dd></div><div><dt>Restitution</dt><dd>Adapter les indicateurs aux usages de la direction, du commerce et des opérations.</dd></div></dl></figure>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>La direction commerciale, la comptabilité et les opérations s’appuient sur des outils et des définitions différents.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Comparer les définitions et les sources, centraliser les données utiles, automatiser leur alimentation et documenter les contrôles.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Une base alimentée depuis les outils existants, un dictionnaire des indicateurs et des tableaux de bord.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Reconstituer un indicateur depuis sa source, sa date et sa règle de calcul.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Retrouver la raison d’un écart et choisir le chiffre adapté à la décision.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Comparer le même dossier par date de commande, de facturation et d’encaissement.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/ameliorer-la" target="_blank" rel="noopener noreferrer">Améliorer la gestion de sa TPE PME avec ses données : comment faire ?</a> · France Num · 2022</li>
-                <li><a href="https://www.insee.fr/fr/metadonnees/definition/c1703" target="_blank" rel="noopener noreferrer">Chiffre d’affaires : définition</a> · Insee · 2021</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-17" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=donnees%2CN%2CINTEROPERABILITE">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-12" data-domaines="M03" data-type="exemple">
+        <details id="exemple-12" data-domaines="M03" data-type="exemple" data-categorie="M03" data-metiers="commerce operations pilotage" data-phares="">
           <summary>
             <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#tableaux"/></svg>
             <span class="fiche-presentation">
               <strong class="fiche-titre">Comment recevoir chaque matin un rapport automatique sur notre activité ?</strong>
-              <span class="fiche-resume">La préparation quotidienne du rapport repose sur des extractions et des recopies de plusieurs fichiers Excel.</span>
+              <span class="fiche-resume">Le point d’équipe démarre avant que les fichiers des agences soient consolidés.</span>
             </span>
-            <span class="example-codes"><span class="mission-code m03">M03</span></span>
+            <span class="example-codes"><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span></span>
           </summary>
           <div class="example-detail">
             <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-indicateurs"><figcaption>Le rapport signale l’état des sources</figcaption><dl><div><dt>Tous les fichiers sont reçus</dt><dd>Le rapport peut être complet.</dd></div><div><dt>Un fichier manque</dt><dd>L’indicateur concerné reste indisponible.</dd></div><div><dt>Aucune activité</dt><dd>Les données sont présentes et la valeur est nulle.</dd></div></dl></figure>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Atelier de travail · Intégration</p>
+            <figure class="mission-visuel visuel-indicateurs"><figcaption>Un rapport qui distingue l’activité du jour et les dossiers à suivre</figcaption><dl><div><dt>Activité du jour</dt><dd>Nouveaux prospects, clients, devis et chiffre d’affaires signé.</dd></div><div><dt>Dossiers à suivre</dt><dd>Relances en retard, opportunités sans activité et dossiers en attente.</dd></div><div><dt>État du rapport</dt><dd>Indiquer si les fichiers ont été reçus et signaler les chiffres provisoires ou indisponibles.</dd></div></dl></figure>
             <div class="mission-demo" data-demonstration="rapport" hidden></div>
             <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>La préparation quotidienne du rapport repose sur des extractions et des recopies de plusieurs fichiers Excel.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Récupérer et contrôler les fichiers, conserver un historique si nécessaire, calculer les indicateurs et signaler les anomalies.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Un rapport quotidien, un historique et des règles d’alerte réglables.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Modifier les seuils et distinguer une valeur nulle d’un fichier manquant.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Réduire les manipulations et repérer les situations qui demandent un contrôle.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Rejouer une journée complète, une journée sans activité et un envoi incomplet.</dd></div>
+              <div><dt>Situation</dt><dd>Trois agences tiennent chacune un fichier. Le lundi, une personne rapproche les prospects, devis et relances. Un fichier absent rend une partie du rapport provisoire et les dossiers en attente doivent rester visibles.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Récupérer les exports, consolider les données, distinguer les nouveaux dossiers du stock en attente et signaler les éléments manquants avant diffusion.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un rapport automatique avec liste des sources, contrôles et mode de reprise.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Lire l’état du rapport, relancer le chargement d’un fichier et adapter les seuils d’alerte.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Commencer le point quotidien avec des indicateurs dont on connaît l’état.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Vérifier une journée sans nouvelles ventes, une relance qui vieillit et un fichier de devis manquant.</dd></div>
             </dl>
             <section class="example-sources">
               <h3>Sources externes</h3>
@@ -472,199 +138,31 @@
             </section>
             <div class="example-links">
               <a href="#exemple-12" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=rapports%2Cdonnees%2CC">Évaluer vos besoins</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=12&amp;themes=rapports%2Cdonnees%2CC">Évaluer vos besoins</a>
             </div>
           </div>
         </details>
-        <details id="exemple-16" data-domaines="M02 M03 M04" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#tableaux"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Notre fichier Excel est devenu un véritable logiciel métier. Comment le fiabiliser ?</strong>
-              <span class="fiche-resume">Un classeur partagé calcule des résultats importants, mais ses formules et ses procédures sont difficiles à reprendre.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m02">M02</span><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-comparatif"><figcaption>Des contrôles adaptés avant de remplacer Excel</figcaption><dl><div><dt>Classeur actuel</dt><dd>Colonnes nombreuses, saisies libres, formules faciles à modifier.</dd></div><div><dt>Interface enrichie</dt><dd>Les champs utiles apparaissent, des validations signalent les erreurs et les règles restent documentées.</dd></div></dl></figure>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Un classeur partagé calcule des résultats importants, mais ses formules et ses procédures sont difficiles à reprendre.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Documenter le classeur, protéger les formules et concevoir une saisie mieux contrôlée. Comparer réglages Excel, VBA, interface web et base de données selon les accès et volumes.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Un classeur fiabilisé ou une interface adaptée, des contrôles et une procédure de reprise.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Modifier une règle documentée et reprendre le traitement après une absence.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Réduire les erreurs de saisie et limiter les dépendances à une seule personne.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Faire traiter le même dossier à deux personnes et vérifier les valeurs refusées et les conflits de saisie.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.icaew.com/insights/viewpoints-on-the-news/2024/may-2024/updated-20-principles-for-good-spreadsheet-practice" target="_blank" rel="noopener noreferrer">Updated: 20 Principles for Good Spreadsheet Practice</a> · ICAEW · 2024</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-16" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=outils%2Cprocessus%2CO%2CF%2CEVOLUTION-OUTILS">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-14" data-domaines="M01 M02" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#formation"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Comment faire monter nos équipes en compétences sur la Data et l’IA ?</strong>
-              <span class="fiche-resume">Les salariés ont des niveaux et des objectifs différents. Une formation uniforme ne répondrait pas à leurs usages.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m02">M02</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-matrice"><figcaption>Des parcours adaptés aux métiers</figcaption><dl><div><dt>Direction</dt><dd>Usages, risques, coûts et rentabilité.</dd></div><div><dt>Fonctions support</dt><dd>IA générative, bureautique et automatisation.</dd></div><div><dt>Commerciaux</dt><dd>Lire les données du CRM, préparer un rendez-vous avec l’IA et vérifier les informations avant de les utiliser.</dd></div></dl></figure>
-            <div class="mission-demo" data-demonstration="formation" hidden></div>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Les salariés ont des niveaux et des objectifs différents. Une formation uniforme ne répondrait pas à leurs usages.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Évaluer les besoins par profil, concevoir des exercices métier et accompagner un projet test pour mesurer la reprise autonome.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Un parcours par profil, des supports et un exercice de transfert en situation de travail.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Réutiliser les exercices et observer l’autonomie acquise.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Faire acquérir des compétences utilisables sur le poste.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Demander à un participant de refaire une tâche réelle et d’expliquer ses contrôles.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-et-l-ia-2026.html" target="_blank" rel="noopener noreferrer">Les cadres et l’IA : usages et compétences</a> · Apec · 2026</li>
-                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/strategie-numerique/comprendre-le-numerique/barometre-france-num-2025-resultats" target="_blank" rel="noopener noreferrer">Baromètre France Num 2025 : résultats de l’enquête qualitative</a> · France Num · 2025</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-14" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=competences%2Cpreparer-ia%2CFORMATION-DATA%2CT%2CIA-RESPONSABLE">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-13" data-domaines="M03 M04" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#archives"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Nous avons vingt ans d’archives papier. Comment pouvons-nous les exploiter ?</strong>
-              <span class="fiche-resume">Des années de rapports d’intervention dorment dans des dossiers papier, alors qu’ils pourraient aider à repérer les pannes répétitives.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-parcours"><figcaption>Des documents papier aux données réutilisables</figcaption><dl><div><dt>Document</dt><dd>Scanner et identifier le rapport d’origine.</dd></div><div><dt>Extraction</dt><dd>Reconnaître le texte et repérer les champs attendus.</dd></div><div><dt>Vérification</dt><dd>Confirmer une date ou une valeur dont la lecture est incertaine.</dd></div><div><dt>Réutilisation</dt><dd>Exporter les valeurs avec un lien vers le scan.</dd></div></dl></figure>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Des années de rapports d’intervention dorment dans des dossiers papier, alors qu’ils pourraient aider à repérer les pannes répétitives.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Organiser la numérisation, reconnaître les caractères par OCR, extraire les champs et demander une vérification pour les valeurs incertaines.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Un export structuré relié aux images originales et une file de vérification.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Retrouver l’original, corriger une lecture et relancer un lot sans doublons.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Rendre les archives consultables et exploitables pour des analyses métier.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Comparer un lot extrait à ses scans et contrôler les dates, montants et identifiants ambigus.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/dematerialisation-des-documents/comment-ameliorer-la" target="_blank" rel="noopener noreferrer">Comment améliorer la gestion électronique des documents de sa TPE PME avec l’intelligence artificielle ?</a> · France Num · 2026</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-13" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=archives-papier%2Cdonnees%2CARCHIVES">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-segmentation-clients" data-domaines="M01 M04" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#graphique"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Connaissons-nous réellement les différents profils de nos clients ?</strong>
-              <span class="fiche-resume">L’équipe commerciale reconnaît des profils comme les clients réguliers, les acheteurs ponctuels et les clients à réactiver. Elle souhaite retrouver ces profils dans l’ensemble du portefeuille à partir de l’historique d’achat.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m04">M04</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-parcours"><figcaption>Attribuer un profil par apprentissage automatique</figcaption><dl><div><dt>Préparer les données</dt><dd>Rapprocher le nombre d’achats et la date du dernier achat.</dd></div><div><dt>Apprendre sur des exemples</dt><dd>Utiliser les profils attribués par l’équipe pour entraîner le modèle.</dd></div><div><dt>Proposer un profil</dt><dd>Appliquer le modèle aux clients dont le profil n’est pas encore défini.</dd></div><div><dt>Vérifier la prédiction</dt><dd>Comparer les prédictions aux évaluations de l’équipe et relire les cas ambigus.</dd></div></dl></figure>
-            <div class="mission-demo" data-demonstration="segments" hidden></div>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>L’équipe commerciale reconnaît des profils comme les clients réguliers, les acheteurs ponctuels et les clients à réactiver. Elle souhaite retrouver ces profils dans l’ensemble du portefeuille à partir de l’historique d’achat.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Définir les profils avec l’équipe et annoter un échantillon de clients. Entraîner un modèle de classification supervisée à partir de variables comme la fréquence des achats et la date du dernier achat, puis le tester sur des clients qu’il n’a pas vus.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Un modèle de classification, les définitions des profils et un tableau des profils attribués, avec les cas qui demandent une vérification.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Relire les profils proposés, corriger les exemples annotés et vérifier les résultats lorsque les habitudes d’achat évoluent.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Adapter les prises de contact aux comportements d’achat observés et examiner en priorité les profils incertains.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Comparer les profils prédits à ceux attribués par l’équipe sur un échantillon mis de côté et examiner les profils que le modèle confond.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/gestion-des-donnees-clients/segmenter-sa-base-client" target="_blank" rel="noopener noreferrer">Segmenter sa base client pour mieux convertir : guide du débutant</a> · France Num · 2025</li>
-                <li><a href="https://www.cnil.fr/fr/gestion-commerciale-et-gestion-des-impayes-la-cnil-publie-deux-nouveaux-referentiels" target="_blank" rel="noopener noreferrer">Gestion commerciale et gestion des impayés : la CNIL publie deux nouveaux référentiels</a> · CNIL · 2022</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-segmentation-clients" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=segmenter-clients%2Cdonnees%2CSEGMENTS">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-application-metier" data-domaines="M01 M02 M04" data-type="exemple">
-          <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#application"/></svg>
-            <span class="fiche-presentation">
-              <strong class="fiche-titre">Aucun logiciel ne correspond à notre métier. Pouvons-nous développer notre propre application ?</strong>
-              <span class="fiche-resume">Une société de location répartit réservations, contrats et maintenance entre plusieurs outils.</span>
-            </span>
-            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m02">M02</span><span class="mission-code m04">M04</span></span>
-          </summary>
-          <div class="example-detail">
-            <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-matrice"><figcaption>Une application de location accessible en mobilité</figcaption><dl><div><dt>Réservations</dt><dd>Saisir les dates et vérifier la disponibilité.</dd></div><div><dt>Contrats</dt><dd>Générer le document et suivre l’état des lieux.</dd></div><div><dt>Maintenance</dt><dd>Rendre le matériel indisponible sur la période prévue.</dd></div><div><dt>Décision</dt><dd>Examiner un conflit entre une réservation et une immobilisation.</dd></div></dl></figure>
-            <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Une société de location répartit réservations, contrats et maintenance entre plusieurs outils.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Comparer les solutions du marché, formaliser le besoin, développer progressivement une application web et intégrer les outils qui restent utiles. Tester avec les personnes qui traitent les dossiers.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Une application, un modèle de données et une documentation de prise en main.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Gérer les règles métier, les droits et la reprise d’une évolution avec la documentation.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Centraliser les opérations et réduire les erreurs de planning.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Tester un matériel à la fois réservé et en maintenance, depuis un poste et un téléphone.</dd></div>
-            </dl>
-            <section class="example-sources">
-              <h3>Sources externes</h3>
-              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
-              <ul>
-                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/logiciels-de-gestion-de-lentreprise/comment-choisir-le" target="_blank" rel="noopener noreferrer">Comment choisir le bon logiciel de gestion pour une TPE PME du bâtiment ?</a> · France Num · 2026</li>
-              </ul>
-            </section>
-            <div class="example-links">
-              <a href="#exemple-application-metier" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=application%2Cfaisabilite%2CG">Évaluer vos besoins</a>
-            </div>
-          </div>
-        </details>
-        <details id="exemple-fiabilite-outils-ia" data-domaines="M01 M02 M04" data-type="exemple">
+        <details id="exemple-fiabilite-outils-ia" data-domaines="M01 M02 M04" data-type="exemple" data-categorie="M04" data-metiers="donnees gestion pilotage" data-phares="">
           <summary>
             <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#conseil"/></svg>
             <span class="fiche-presentation">
               <strong class="fiche-titre">Nous avons développé nos outils avec l’IA. Sont-ils fiables et sécurisés ?</strong>
-              <span class="fiche-resume">Une application interne fonctionne depuis plusieurs mois, mais son équipe ignore comment reprendre les calculs, les accès ou les données en cas d’incident.</span>
+              <span class="fiche-resume">L’outil fonctionne au quotidien. L’équipe doit pouvoir le vérifier, le sauvegarder et le reprendre si son auteur s’absente.</span>
             </span>
-            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m02">M02</span><span class="mission-code m04">M04</span></span>
+            <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span><span class="mission-code m02" title="Faire évoluer les pratiques et les compétences de vos équipes">M02<span class="sr-only"> · Faire évoluer les pratiques et les compétences de vos équipes</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
           </summary>
           <div class="example-detail">
             <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Atelier de travail · Accompagnement dans la durée</p>
             <figure class="mission-visuel visuel-decision"><figcaption>Que se passe-t-il lors d’un incident de fonctionnement ?</figcaption><dl><div><dt>Donnée supprimée</dt><dd>Vérifier la sauvegarde et tester la restauration.</dd></div><div><dt>Règle métier modifiée</dt><dd>Rejouer les tests avant mise en service.</dd></div><div><dt>Personne indisponible</dt><dd>Vérifier que les procédures et les versions permettent une reprise.</dd></div></dl></figure>
             <div class="mission-demo" data-demonstration="fiabilite" hidden></div>
             <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Une application interne fonctionne depuis plusieurs mois, mais son équipe ignore comment reprendre les calculs, les accès ou les données en cas d’incident.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Vérifier les règles métier, les tests, les sauvegardes, les droits, la documentation et les versions utilisées. Préparer avec l’équipe des exercices de continuité.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Un bilan de fiabilité, un plan de corrections et des procédures de sauvegarde et de reprise testables.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Mettre à jour un test, gérer un accès et vérifier une restauration sur des données de test.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Limiter les arrêts évitables et rendre l’outil plus facile à reprendre.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Rejouer un dossier, tester la restauration d’une copie et faire reprendre un changement par un collègue.</dd></div>
+              <div><dt>Situation</dt><dd>Un salarié a créé un outil de suivi des commandes avec l’IA. Les calculs n’ont pas été testés sur les annulations et personne n’a essayé de restaurer une sauvegarde.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Examiner les règles métier, les droits d’accès, les sauvegardes et la documentation. Tester des cas métier, une restauration et une reprise par une autre personne.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un état de fiabilité, des tests sur les cas critiques et un plan de remise à niveau et de maintenance.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Rejouer les tests avant un changement, restaurer une sauvegarde vérifiée et transmettre les règles à un collègue.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Réduire le risque de rupture quand les outils ou les personnes changent.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Contrôler un calcul, vérifier les droits d’un compte et tester une restauration sur un environnement adapté.</dd></div>
             </dl>
             <section class="example-sources">
               <h3>Sources externes</h3>
@@ -676,42 +174,672 @@
             </section>
             <div class="example-links">
               <a href="#exemple-fiabilite-outils-ia" data-lien-fiche>Lien direct vers la fiche</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=fiabiliser-ia%2Coutils%2CAUDIT-OUTIL">Évaluer vos besoins</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=fiabilite-outils-ia&amp;themes=fiabiliser-ia%2Coutils%2CAUDIT-OUTIL">Évaluer vos besoins</a>
             </div>
           </div>
         </details>
-        <details id="exemple-21" data-domaines="M01 M02 M03 M04" data-type="exemple">
+        <details id="exemple-18" data-domaines="M02 M04" data-type="exemple" data-categorie="M02" data-metiers="formation commerce donnees" data-phares="">
           <summary>
-            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#calcul"/></svg>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#transmission"/></svg>
             <span class="fiche-presentation">
-              <strong class="fiche-titre">Seules deux personnes savent établir nos devis complexes. Comment automatiser sans perdre leur savoir-faire ?</strong>
-              <span class="fiche-resume">Deux experts chiffrent les prestations et connaissent des règles et exceptions que l’équipe ne peut pas toujours retrouver.</span>
+              <strong class="fiche-titre">Comment conserver et transmettre notre savoir-faire grâce à l’IA ?</strong>
+              <span class="fiche-resume">Une procédure existe, mais les bonnes exceptions restent dans la tête des collègues les plus expérimentés.</span>
             </span>
-            <span class="example-codes"><span class="mission-code m01">M01</span><span class="mission-code m02">M02</span><span class="mission-code m03">M03</span><span class="mission-code m04">M04</span></span>
+            <span class="example-codes"><span class="mission-code m02" title="Faire évoluer les pratiques et les compétences de vos équipes">M02<span class="sr-only"> · Faire évoluer les pratiques et les compétences de vos équipes</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
           </summary>
           <div class="example-detail">
             <p class="fiche-type eyebrow">Exemple de mission</p>
-            <figure class="mission-visuel visuel-branches"><figcaption>Expertise métier et validation humaine</figcaption><dl><div><dt>Demande de devis</dt><dd>Rassembler les données et le besoin du client.</dd></div><div><dt>Calculs et tarifs</dt><dd>Appliquer les règles financières documentées.</dd></div><div><dt>Recherche documentaire</dt><dd>Retrouver les cas similaires et leurs sources.</dd></div><div><dt>Validation métier</dt><dd>Vérifier la proposition, transmettre les règles et traiter les exceptions.</dd></div></dl></figure>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Atelier de travail · Prototype · Accompagnement collectif</p>
+            <figure class="mission-visuel visuel-architecture"><figcaption>Architecture RAG hébergée dans l’entreprise</figcaption><dl><div><dt>Documents de l’entreprise</dt><dd>Les équipes valident les procédures, les exceptions et les retours d’expérience à partager.</dd></div><div><dt>Index documentaire local</dt><dd>Les documents sont découpés en passages. Un modèle local les convertit en repères numériques pour les retrouver par leur sens. L’index conserve leur source et leur version.</dd></div><div><dt>Question d’un collaborateur</dt><dd>« Comment traiter un retour standard ? »</dd></div><div><dt>Recherche documentaire</dt><dd>La recherche interroge l’index et sélectionne les passages pertinents auxquels le collaborateur a accès.</dd></div><div><dt>Modèle de langage local (LLM)</dt><dd>Sur un serveur de l’entreprise, le modèle reçoit la question et les passages retenus, puis formule une réponse à partir de ces passages.</dd></div><div><dt>Réponse avec sources</dt><dd>Le collaborateur ouvre les sources citées pour vérifier la réponse. Si les sources manquent ou se contredisent, l’assistant le signale.</dd></div></dl></figure>
+            <div class="mission-demo" data-demonstration="connaissances" hidden></div>
             <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Deux experts chiffrent les prestations et connaissent des règles et exceptions que l’équipe ne peut pas toujours retrouver.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Recueillir les règles, structurer les historiques, automatiser les calculs déterministes et rechercher les justifications documentaires avant la validation métier.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Un référentiel transmissible et, selon les cycles, des fichiers fiabilisés, une application et un assistant documentaire.</dd></div>
-              <div><dt>Ce que vous pouvez reprendre sans nous</dt><dd>Retracer les montants, vérifier les sources et mettre à jour les règles après validation.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Accélérer le chiffrage et permettre à un collègue de reprendre un devis courant.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Faire expliquer un montant issu du calcul et rejouer un dossier avec une exception documentée.</dd></div>
+              <div><dt>Situation</dt><dd>Un nouveau conseiller SAV reçoit une demande de prise en charge. Deux versions de la procédure circulent. Il appelle un collègue pour savoir si la règle récente s’applique à ce dossier.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Recueillir les connaissances, documenter les exceptions et dater les procédures. Étudier un assistant documentaire RAG local qui retrouve les bons passages, leur version et leurs sources.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un référentiel, une procédure de mise à jour et, si pertinent, un assistant qui cite ses sources et signale les contradictions.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Corriger un document, retirer une version périmée et faire vérifier une réponse lorsque les sources divergent.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Faciliter la prise de poste et réduire le temps passé à chercher une règle connue.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Vérifier qu’un nouveau conseiller retrouve la procédure applicable, cite sa version et demande un avis lorsque les sources divergent.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/comprendre-et-adopter-lia/integrer-lia-retours" target="_blank" rel="noopener noreferrer">Intégrer l’IA : retours d’expériences et cas d’usages accessibles aux PME</a> · France Num · 2026</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-18" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=18&amp;themes=transmettre%2CCONNAISSANCES%2CH%2CE">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-encaissements" data-domaines="M03 M04" data-type="exemple" data-categorie="combines" data-metiers="finance commerce pilotage" data-phares="">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#facture"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Quand mes clients vont-ils réellement me payer ?</strong>
+              <span class="fiche-resume">Les échéances de nos factures correspondent rarement aux dates auxquelles nous sommes payés.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Prototype · Intégration</p>
+            <figure class="mission-visuel visuel-comparatif"><figcaption>Deux visions de la trésorerie</figcaption><dl><div><dt>Contractuelle</dt><dd>Le montant est attendu à l’échéance de la facture.</dd></div><div><dt>Illustrative</dt><dd>Le montant est décalé selon le retard observé dans le scénario.</dd></div></dl></figure>
+            <div class="mission-demo" data-demonstration="paiements" hidden></div>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Une PME fictive prévoit d’encaisser 85 000 € ce mois-ci. Plusieurs clients règlent avec deux ou trois semaines de retard. Le dirigeant souhaite anticiper les tensions de trésorerie avant d’engager de nouvelles dépenses.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Comparer une prévision par échéance, une estimation statistique simple et, si les historiques le permettent, un modèle prédictif sur des factures passées. Suivre séparément le retard probable et l’impayé confirmé.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Une projection d’encaissements avec ses hypothèses, ses écarts et son mode de mise à jour.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Comparer les dates prévues aux dates réelles, adapter les règles et examiner les factures à risque.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Mieux anticiper les périodes où des paiements pourraient être décalés.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Mesurer l’erreur des méthodes sur les mêmes factures à partir de dates de paiement connues.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.banque-france.fr/fr/publications-et-statistiques/publications/rapport-de-lobservatoire-des-delais-de-paiement-2024" target="_blank" rel="noopener noreferrer">Rapport de l’Observatoire des délais de paiement 2024</a> · Banque de France · 2025</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-encaissements" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=encaissements&amp;themes=prevoir-paiements%2CPAIEMENTS">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-14" data-domaines="M01 M02" data-type="exemple" data-categorie="M02" data-metiers="formation commerce gestion pilotage donnees" data-phares="">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#formation"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Comment nos collaborateurs peuvent-ils utiliser l’IA et les données dans leur métier ?</strong>
+              <span class="fiche-resume">Une même formation répond rarement aux besoins de l’accueil, des commerciaux et de la direction.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span><span class="mission-code m02" title="Faire évoluer les pratiques et les compétences de vos équipes">M02<span class="sr-only"> · Faire évoluer les pratiques et les compétences de vos équipes</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Formation · Accompagnement individuel ou collectif</p>
+            <figure class="mission-visuel visuel-comparatif"><figcaption>À l’accueil téléphonique, du carnet au compte rendu</figcaption><dl><div><dt>Avant</dt><dd>Notes manuscrites, recherche dans plusieurs procédures et transmission par courriel.</dd></div><div><dt>Après</dt><dd>Compte rendu structuré, procédure retrouvée et informations manquantes signalées. L’opérateur relit et choisit le service destinataire.</dd></div></dl></figure>
+            <div class="mission-demo" data-demonstration="formation" hidden></div>
+            <figure class="mission-visuel visuel-tableau"><figcaption>Commercial · vérifier la marge d’un devis fictif</figcaption><div class="demo-table" role="region" tabindex="0" aria-label="Commercial · vérifier la marge d’un devis fictif"><table aria-label="Commercial · vérifier la marge d’un devis fictif"><thead><tr><th scope="col">Calcul</th><th scope="col">Résultat</th><th scope="col">Vérification</th></tr></thead><tbody><tr><th scope="row">Coût de revient</th><td>8 000 € HT</td><td>Base commune aux deux calculs</td></tr><tr><th scope="row">Proposition IA : 20 % du coût</th><td>9 600 € HT</td><td>1 600 € de marge, soit 16,7 % du prix de vente</td></tr><tr><th scope="row">Règle métier : 20 % du prix de vente</th><td>10 000 € HT</td><td>8 000 € ÷ 0,80. Écart de 400 € sur le prix proposé</td></tr></tbody></table></div><p class="visuel-note">Le taux de marge se calcule sur le coût. Le taux de marque se calcule sur le prix de vente.</p></figure>
+            <figure class="mission-visuel visuel-tableau"><figcaption>Commercial · relire un engagement</figcaption><div class="demo-table" role="region" tabindex="0" aria-label="Commercial · relire un engagement"><table aria-label="Commercial · relire un engagement"><thead><tr><th scope="col">Message du client</th><th scope="col">Brouillon de l’assistant</th><th scope="col">Contrôle avant envoi</th></tr></thead><tbody><tr><th scope="row">« Nous souhaiterions idéalement une livraison le 15 avril. »</th><td>« Nous vous confirmons une livraison le 15 avril. »</td><td>Le 15 avril est souhaité. Vérifier la disponibilité avant de confirmer.</td></tr></tbody></table></div></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Dans une PME, l’accueil veut mieux transmettre ses demandes, les commerciaux souhaitent préparer leurs rendez-vous et une agence doit corriger un tableau Power BI qui compte plusieurs interventions pour le même dossier.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Concevoir un parcours à partir de tâches réelles et des outils du poste. Alterner exercices, mise en pratique accompagnée et prise en main autonome.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Des supports, des exercices propres à chaque métier, un test en situation et un accompagnement après la formation.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Refaire un exercice en situation réelle, expliquer ses contrôles et transmettre la méthode à un collègue.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Acquérir des pratiques réutilisables dans le travail quotidien.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Faire réaliser une tâche réelle sans assistance, vérifier le résultat et construire la suite avec le salarié.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-et-l-ia-2026.html" target="_blank" rel="noopener noreferrer">Les cadres et l’IA : usages et compétences</a> · Apec · 2026</li>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/strategie-numerique/comprendre-le-numerique/barometre-france-num-2025-resultats" target="_blank" rel="noopener noreferrer">Baromètre France Num 2025 : résultats de l’enquête qualitative</a> · France Num · 2025</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-14" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=14&amp;themes=competences%2Cpreparer-ia%2CFORMATION-DATA%2CT%2CIA-RESPONSABLE">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-15" data-domaines="M01 M03" data-type="exemple" data-categorie="M01" data-metiers="pilotage finance">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#calcul"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Combien nous coûte réellement l’intelligence artificielle et que nous rapporte-t-elle ?</strong>
+              <span class="fiche-resume">Les factures sont faciles à retrouver. Le coût des contrôles et les économies réelles le sont moins.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Atelier de travail</p>
+            <figure class="mission-visuel visuel-tableau"><figcaption>Trois scénarios à comparer</figcaption><div class="demo-table" role="region" tabindex="0" aria-label="Trois scénarios à comparer"><table aria-label="Trois scénarios à comparer"><thead><tr><th scope="col">Scénario</th><th scope="col">Coûts à suivre</th><th scope="col">Ce qu’il faut vérifier</th></tr></thead><tbody><tr><th scope="row">Outils déjà en place</th><td>Temps de travail et coûts existants</td><td>Qualité et temps complet sur une tâche</td></tr><tr><th scope="row">Abonnement</th><td>Licences, maintenance et contrôle</td><td>Fréquence d’usage, temps libéré et dépenses supprimées</td></tr><tr><th scope="row">Facturation à l’usage</th><td>Consommation, maintenance et contrôle</td><td>Variation des volumes et pertes évitées documentées</td></tr></tbody></table></div></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Une PME paie des licences à plusieurs services. Une équipe gagne du temps sur la rédaction, une autre consacre ce temps à corriger les résultats. La direction doit décider quelles licences renouveler.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Comparer licences, consommation, maintenance et temps de contrôle. Mesurer le temps libéré à part, puis relever les dépenses effectivement évitées et les pertes évitées que l’entreprise peut documenter.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un tableau de suivi et des scénarios comparables, avec leurs hypothèses.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Mettre à jour les volumes, tarifs et temps de contrôle avant un renouvellement.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Choisir les usages à maintenir et les dépenses à réexaminer.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Rapprocher le suivi des factures et vérifier séparément les économies et les pertes évitées.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html" target="_blank" rel="noopener noreferrer">Microsoft 365 Copilot Experiment: Cross-Government Findings Report</a> · Government Digital Service · 2025</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-15" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=15&amp;themes=couts-ia%2Cpreparer-ia%2CRENTABILITE">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-organisation-equipe" data-domaines="M01 M02 M03" data-type="exemple" data-categorie="combines" data-metiers="operations formation pilotage">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#equipe"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Notre équipe passe de dix à neuf salariés. Pouvons-nous maintenir l’activité dans de bonnes conditions ?</strong>
+              <span class="fiche-resume">Un départ nous oblige à revoir la charge, les priorités et les relais dans l’équipe.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span><span class="mission-code m02" title="Faire évoluer les pratiques et les compétences de vos équipes">M02<span class="sr-only"> · Faire évoluer les pratiques et les compétences de vos équipes</span></span><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Accompagnement collectif</p>
+            <figure class="mission-visuel visuel-comparatif"><figcaption>Avant et après un départ</figcaption><dl><div><dt>Avant le départ</dt><dd>Une personne assure le planning, les ajustements urgents et la mise à jour des tableaux.</dd></div><div><dt>Organisation à tester</dt><dd>Documenter les arbitrages, répartir les tâches, former un relais et mesurer la charge restante. Examiner un recrutement si la capacité manque.</dd></div></dl></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Dans un service technique, la personne qui prépare le planning part. Certains ajustements nécessitent sa connaissance du terrain et personne ne sait encore qui peut les reprendre lors des absences.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Cartographier la charge avec l’équipe, distinguer les tâches vitales des ressaisies, tester un relais et revoir l’organisation. Le diagnostic peut conduire à recruter.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Une carte des activités, une comparaison de charge et un plan de transition.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Mettre à jour les périodes de pointe et vérifier la couverture des compétences.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Préserver les délais, la qualité du service et les conditions de travail.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Comparer les délais, la charge réellement reprise et les retours des salariés pendant l’essai.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages" target="_blank" rel="noopener noreferrer">Prendre en compte la QVCT dans un projet numérique : témoignages</a> · Anact · 2024</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-organisation-equipe" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=organisation-equipe&amp;themes=reorganisation%2Ccompetences%2CCHARGE">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-08" data-domaines="M02" data-type="exemple" data-categorie="M02" data-metiers="formation gestion">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#equipe"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Mon métier évolue avec l’IA. Comment adapter mes pratiques et mes compétences ?</strong>
+              <span class="fiche-resume">Je sais utiliser un assistant. Je veux savoir quelles décisions et quels contrôles relèvent encore de mon poste.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m02" title="Faire évoluer les pratiques et les compétences de vos équipes">M02<span class="sr-only"> · Faire évoluer les pratiques et les compétences de vos équipes</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Formation · Accompagnement individuel</p>
+            <figure class="mission-visuel visuel-comparatif"><figcaption>Le poste avant et après l’introduction d’une assistance</figcaption><dl><div><dt>Avant</dt><dd>Préparer le dossier, rédiger et vérifier le contenu.</dd></div><div><dt>Après</dt><dd>Relire le brouillon, contrôler les sources, traiter les exceptions et décider de l’envoi.</dd></div></dl></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Dans un service administratif, un assistant prépare la première lecture des dossiers. La personne qui les traite doit désormais repérer les pièces manquantes et expliquer les exceptions à ses collègues.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Observer le travail, identifier les savoir-faire à préserver et bâtir des exercices qui reprennent les situations du poste.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un plan de progression, des exercices métier et une grille de contrôle.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Former un collègue à partir d’un cas réel et ajuster la grille lorsqu’une nouvelle exception apparaît.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Rester autonome lorsque la répartition des tâches change.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Vérifier l’autonomie du salarié en situation réelle, y compris face à une exception.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-et-l-ia-2026.html" target="_blank" rel="noopener noreferrer">Les cadres et l’IA : usages et compétences</a> · Apec · 2026</li>
+                <li><a href="https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages" target="_blank" rel="noopener noreferrer">Prendre en compte la QVCT dans un projet numérique : témoignages</a> · Anact · 2024</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-08" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=08&amp;themes=evolution-metier%2Ccompetences%2CJ%2CK">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-04" data-domaines="M03 M04" data-type="exemple" data-categorie="M04" data-metiers="donnees finance pilotage">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#tableaux"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Puis-je interroger plusieurs fichiers Excel en français ?</strong>
+              <span class="fiche-resume">Pour connaître la marge d’une commande, nous ouvrons trois classeurs et rapprochons les lignes à la main.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Étude de faisabilité · Prototype · Développement</p>
+            <figure class="mission-visuel visuel-tableau"><figcaption>« Quelle est la marge de la commande 4587 ? »</figcaption><div class="demo-table" role="region" tabindex="0" aria-label="« Quelle est la marge de la commande 4587 ? »"><table aria-label="« Quelle est la marge de la commande 4587 ? »"><thead><tr><th scope="col">Donnée</th><th scope="col">Source fictive</th><th scope="col">Montant</th></tr></thead><tbody><tr><th scope="row">Ventes</th><td>Ventes.xlsx · lignes 12 à 14</td><td>12 000 €</td></tr><tr><th scope="row">Achats</th><td>Achats.xlsx · lignes 20 à 22</td><td>8 000 €</td></tr><tr><th scope="row">Transport</th><td>Transport.xlsx · ligne 9, une fois par commande</td><td>600 €</td></tr><tr><th scope="row">Marge après transport</th><td>12 000 € − 8 000 € − 600 €</td><td>3 400 €</td></tr></tbody></table></div></figure>
+            <div class="mission-demo" data-demonstration="donnees" hidden></div>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>La direction veut connaître la marge de la commande 4587. Les ventes, les achats et le transport sont tenus dans des classeurs distincts. Le transport est commun à plusieurs articles.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Un assistant local retrouve les lignes pertinentes selon les droits d’accès et appelle une fonction de calcul vérifiée. Le transport est compté une seule fois pour la commande.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Une interface de questions, les fonctions de calcul, les références aux lignes sources et des tests de rapprochement.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Retrouver les lignes d’origine, expliquer le calcul et corriger une règle si elle change.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Accéder à une réponse chiffrée que l’équipe peut vérifier.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Recalculer la marge sur une commande comportant plusieurs lignes et un seul transport.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/piloter-sa-tpe" target="_blank" rel="noopener noreferrer">Piloter sa TPE / PME avec les données : quel type de solution choisir ?</a> · France Num · 2022</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-04" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=04&amp;themes=interroger-donnees%2Cdonnees%2CINTERROGER%2CN">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-07" data-domaines="M01 M03 M04" data-type="exemple" data-categorie="M03" data-metiers="commerce donnees">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#recherche"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Comment mieux qualifier mes prospects avant de les contacter ?</strong>
+              <span class="fiche-resume">Les fiches CRM sont incomplètes et le commercial passe d’un registre à l’autre pour préparer un rendez-vous.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Atelier de travail · Prototype · Intégration</p>
+            <figure class="mission-visuel visuel-comparatif"><figcaption>Fiche prospect avant et après enrichissement</figcaption><dl><div><dt>Avant</dt><dd>Atelier Horizon · Demande reçue sur le site. Raison sociale et implantation à confirmer.</dd></div><div><dt>Après</dt><dd>Activité et implantation rapprochées du registre, historique CRM joint. Effectif à confirmer, comptes publics indisponibles. Sources et dates affichées.</dd></div></dl></figure>
+            <div class="mission-demo" data-demonstration="prospects" hidden></div>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Une société de services reçoit des demandes dont le nom commercial ne correspond pas à la raison sociale. L’équipe doit confirmer l’entreprise, comprendre son activité et vérifier si l’offre répond à son besoin.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Étudier un agent IA qui rapproche les fiches, consulte les sources autorisées et signale les écarts. Il peut retrouver le SIREN, l’activité, l’implantation, l’effectif et les comptes publics lorsqu’ils sont disponibles, puis les rapprocher des échanges du CRM.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Une fiche enrichie avec les sources, dates, incertitudes et points à vérifier avant toute prise de contact.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Corriger un rapprochement et décider s’il faut contacter le prospect ou demander une précision.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Préparer les échanges en s’appuyant sur des informations mieux vérifiées.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Vérifier le lien entre la fiche, l’entreprise et ses sources. Le commercial décide de la suite.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.cnil.fr/fr/gestion-commerciale-et-gestion-des-impayes-la-cnil-publie-deux-nouveaux-referentiels" target="_blank" rel="noopener noreferrer">Gestion commerciale et gestion des impayés : la CNIL publie deux nouveaux référentiels</a> · CNIL · 2022</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-07" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=07&amp;themes=qualifier-prospects%2CU">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-tri-mails" data-domaines="M03 M04" data-type="exemple" data-categorie="M03" data-metiers="commerce gestion operations">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#dialogue"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Comment traiter nos courriels sans laisser passer les demandes urgentes ?</strong>
+              <span class="fiche-resume">Deux messages sur la même commande peuvent aboutir à deux enregistrements ou à une demande oubliée.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Atelier de travail · Prototype · Intégration</p>
+            <figure class="mission-visuel visuel-tableau"><figcaption>Une commande corrigée par mail</figcaption><div class="demo-table" role="region" tabindex="0" aria-label="Une commande corrigée par mail"><table aria-label="Une commande corrigée par mail"><thead><tr><th scope="col">Message</th><th scope="col">Texte ou pièce jointe</th><th scope="col">Traitement proposé</th></tr></thead><tbody><tr><th scope="row">Premier courriel</th><td>Bon de commande : 48 articles</td><td>Créer un dossier de commande en attente</td></tr><tr><th scope="row">Second courriel</th><td>« Merci de ramener la quantité à 36. » Même pièce jointe : 48</td><td>Rapprocher du premier message et signaler l’écart</td></tr><tr><th scope="row">Décision du gestionnaire</th><td>Correction confirmée : 36 articles</td><td>Enregistrer une seule commande</td></tr></tbody></table></div></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Un distributeur reçoit une commande de 48 articles. Un second courriel ramène la quantité à 36 en joignant encore le premier bon de commande. Les deux messages arrivent dans une boîte partagée.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Lire les pièces jointes, relever les références et les corrections, rapprocher les messages, puis proposer un service destinataire et un brouillon de réponse. Soumettre les contradictions au gestionnaire.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un flux de traitement avec boîte de suivi, règles de rapprochement et procédure de traitement des exceptions.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Ajuster les règles d’orientation et vérifier les demandes ambiguës.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Limiter les doubles saisies et retrouver plus vite les demandes importantes.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Sur les deux messages fictifs, confirmer qu’une seule commande de 36 articles est enregistrée après validation.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.infobesite.org/referentiel-annuel" target="_blank" rel="noopener noreferrer">Référentiel annuel 2026</a> · Observatoire de l’infobésité et de la collaboration numérique · 2026</li>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/numerisation-des-processus/lautomatisation-une-solution" target="_blank" rel="noopener noreferrer">L’automatisation : une solution indispensable pour gagner du temps et mieux gérer sa TPE PME</a> · France Num · 2025</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-tri-mails" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=tri-mails&amp;themes=traiter-mails%2Cprocessus%2CTRI-MAILS%2CD">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-20" data-domaines="M01 M02 M04" data-type="exemple" data-categorie="combines" data-metiers="pilotage commerce donnees">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#application"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Pouvons-nous transformer notre expertise en un service numérique ?</strong>
+              <span class="fiche-resume">Notre méthode de diagnostic est éprouvée. Nous voulons vérifier si une partie peut être proposée en ligne.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span><span class="mission-code m02" title="Faire évoluer les pratiques et les compétences de vos équipes">M02<span class="sr-only"> · Faire évoluer les pratiques et les compétences de vos équipes</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Étude de faisabilité · Prototype</p>
+            <figure class="mission-visuel visuel-parcours"><figcaption>Un diagnostic qui reste sous la maîtrise du consultant</figcaption><dl><div><dt>Questionnaire</dt><dd>Le visiteur décrit sa situation et indique ses priorités.</dd></div><div><dt>Agent IA</dt><dd>Il demande une précision si nécessaire et prépare une synthèse.</dd></div><div><dt>Consultant</dt><dd>Il valide la méthode, ajuste les recommandations et décide si un échange est nécessaire.</dd></div></dl></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Un cabinet souhaite commercialiser un diagnostic personnalisé. Il dispose d’un questionnaire et de recommandations types, mais les réponses incomplètes exigent souvent un entretien.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Formaliser la méthode, tester un questionnaire intelligent et étudier un agent IA qui approfondit des réponses, signale les informations manquantes et prépare une synthèse. Le consultant maîtrise les règles et les recommandations.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un prototype du parcours, une grille de synthèse et des critères de validation du service.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Modifier le questionnaire, changer les règles et vérifier ce qui nécessite un entretien.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Tester le service auprès de futurs utilisateurs avant d’investir dans son développement.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Vérifier qu’un dossier incomplet reste identifiable, et que le consultant peut justifier et modifier la recommandation.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/comprendre-et-adopter-lia/integrer-lia-retours" target="_blank" rel="noopener noreferrer">Intégrer l’IA : retours d’expériences et cas d’usages accessibles aux PME</a> · France Num · 2026</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-20" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=20&amp;themes=developper-activite%2Cfaisabilite%2CQ">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-17" data-domaines="M03 M04" data-type="exemple" data-categorie="M03" data-metiers="donnees finance pilotage">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#graphique"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Pourquoi nos services n’obtiennent-ils pas les mêmes chiffres ?</strong>
+              <span class="fiche-resume">Les ventes, la comptabilité et la direction parlent du même mois, avec des totaux différents.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Intégration</p>
+            <figure class="mission-visuel visuel-tableau"><figcaption>Une vente, trois dates qui répondent à trois questions</figcaption><div class="demo-table" role="region" tabindex="0" aria-label="Une vente, trois dates qui répondent à trois questions"><table aria-label="Une vente, trois dates qui répondent à trois questions"><thead><tr><th scope="col">Événement fictif</th><th scope="col">Date</th><th scope="col">Indicateur</th></tr></thead><tbody><tr><th scope="row">Commande enregistrée</th><td>28 février</td><td>Commandes de février</td></tr><tr><th scope="row">Facture émise</th><td>3 mars</td><td>Montant facturé en mars</td></tr><tr><th scope="row">Paiement reçu</th><td>5 avril</td><td>Encaissements d’avril</td></tr></tbody></table></div></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Les commerciaux suivent la date de commande, la comptabilité la date de facturation et la direction la date d’encaissement. Une même vente peut apparaître dans trois mois différents.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Définir les indicateurs métier, modéliser les relations entre commandes, factures et paiements, puis structurer une base avec les contrôles de qualité. Connecter les outils décisionnels à ces définitions.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Une architecture de données documentée, une base consolidée et un dictionnaire des indicateurs.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Expliquer un écart, remonter de l’indicateur à la donnée et corriger une règle de rapprochement.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Comparer les résultats sur des définitions et des dates partagées.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Suivre une vente de la commande à l’encaissement et relier chaque montant à la bonne période.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/ameliorer-la" target="_blank" rel="noopener noreferrer">Améliorer la gestion de sa TPE PME avec ses données : comment faire ?</a> · France Num · 2022</li>
+                <li><a href="https://www.insee.fr/fr/metadonnees/definition/c1703" target="_blank" rel="noopener noreferrer">Chiffre d’affaires : définition</a> · Insee · 2021</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-17" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=17&amp;themes=donnees%2CN%2CINTEROPERABILITE">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-16" data-domaines="M02 M03 M04" data-type="exemple" data-categorie="M04" data-metiers="operations donnees gestion">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#tableaux"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Notre fichier Excel est devenu un logiciel métier. Comment le faire évoluer ?</strong>
+              <span class="fiche-resume">Un classeur concentre les règles du service. Sur le terrain, les équipes ont besoin de modifier deux champs seulement.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m02" title="Faire évoluer les pratiques et les compétences de vos équipes">M02<span class="sr-only"> · Faire évoluer les pratiques et les compétences de vos équipes</span></span><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Étude de faisabilité · Prototype · Développement</p>
+            <figure class="mission-visuel visuel-tableau"><figcaption>Le classeur de planning et l’écran du chef de site</figcaption><div class="demo-table" role="region" tabindex="0" aria-label="Le classeur de planning et l’écran du chef de site"><table aria-label="Le classeur de planning et l’écran du chef de site"><thead><tr><th scope="col">Dans le classeur</th><th scope="col">Sur le téléphone</th></tr></thead><tbody><tr><th scope="row">Intervention INT-042, client, coût et taux de déplacement</th><td>Intervention INT-042 · Site Nord</td></tr><tr><th scope="row">Date prévue parmi les colonnes du classeur</th><td>Date d’intervention [ 16/04 ]</td></tr><tr><th scope="row">Codes d’état et formules de consolidation</th><td>Statut [ Planifiée ]</td></tr><tr><th scope="row">Recalcul du planning et des coûts</th><td>Action disponible : enregistrer la date et le statut</td></tr></tbody></table></div></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Les chefs de site doivent modifier la date et le statut d’une intervention. Le classeur contient aussi des coûts, des formules et des colonnes sensibles inutiles pour eux.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Cartographier les formules et les droits. Comparer un formulaire VBA lorsque le classeur suffit et une interface web mobile qui expose seulement les données et actions nécessaires.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un classeur fiabilisé ou un écran de saisie simple, avec les règles, les droits et la reprise documentés.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Modifier une intervention depuis le terrain, corriger une règle et identifier les informations réservées.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Réduire les erreurs de saisie tout en gardant les calculs compréhensibles.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Vérifier sur téléphone qu’un chef de site peut changer la date et le statut sans accéder aux coûts ni aux formules.</dd></div>
             </dl>
             <section class="example-sources">
               <h3>Sources externes</h3>
               <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
               <ul>
                 <li><a href="https://www.icaew.com/insights/viewpoints-on-the-news/2024/may-2024/updated-20-principles-for-good-spreadsheet-practice" target="_blank" rel="noopener noreferrer">Updated: 20 Principles for Good Spreadsheet Practice</a> · ICAEW · 2024</li>
-                <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a> · Lewis et al., NeurIPS · 2020</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-16" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=16&amp;themes=outils%2Cprocessus%2CO%2CF%2CEVOLUTION-OUTILS">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-13" data-domaines="M03 M04" data-type="exemple" data-categorie="M03" data-metiers="gestion operations donnees">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#archives"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Nous avons vingt ans d’archives papier. Comment pouvons-nous les exploiter ?</strong>
+              <span class="fiche-resume">Les anciens rapports sont rangés par année. Il faut ouvrir plusieurs classeurs pour retrouver une panne récurrente.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Prototype · Intégration</p>
+            <figure class="mission-visuel visuel-tableau"><figcaption>D’un rapport papier au dossier consultable</figcaption><div class="demo-table" role="region" tabindex="0" aria-label="D’un rapport papier au dossier consultable"><table aria-label="D’un rapport papier au dossier consultable"><thead><tr><th scope="col">Extrait fictif du document</th><th scope="col">Donnée extraite</th><th scope="col">Contrôle</th></tr></thead><tbody><tr><th scope="row">« Intervention n° 1084 · Pompe P-03 »</th><td>Rapport 1084 ; équipement P-03</td><td>Lien vers le scan</td></tr><tr><th scope="row">Date manuscrite « 18/0?/2012 »</th><td>Date incomplète</td><td>À confirmer sur l’original</td></tr><tr><th scope="row">« Joint remplacé »</th><td>Action : remplacement du joint</td><td>Recherche possible par action</td></tr></tbody></table></div></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Un responsable maintenance recherche les interventions sur une pompe. Les dossiers papier mélangent des formulaires d’époques différentes et des dates parfois difficiles à lire.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Numériser un lot, utiliser la reconnaissance de caractères (OCR), extraire les champs utiles et faire vérifier les valeurs douteuses. Conserver un lien entre données et scans.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un export structuré relié aux images originales et une file de vérification.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Retrouver le scan, corriger un champ et relancer un lot sans doublons.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Réutiliser les anciens rapports pour examiner les anomalies récurrentes.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Comparer les champs extraits aux scans, notamment les dates, références et annotations.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/dematerialisation-des-documents/comment-ameliorer-la" target="_blank" rel="noopener noreferrer">Comment améliorer la gestion électronique des documents de sa TPE PME avec l’intelligence artificielle ?</a> · France Num · 2026</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-13" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=13&amp;themes=archives-papier%2Cdonnees%2CARCHIVES">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-segmentation-clients" data-domaines="M01 M04" data-type="exemple" data-categorie="M04" data-metiers="commerce donnees pilotage">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#graphique"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Connaissons-nous réellement les différents profils de nos clients ?</strong>
+              <span class="fiche-resume">Certains clients achètent moins souvent, d’autres reviennent régulièrement. Nos campagnes leur envoient pourtant le même message.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Atelier de travail · Prototype</p>
+            <figure class="mission-visuel visuel-parcours"><figcaption>Des comportements d’achat aux profils clients</figcaption><dl><div><dt>Préparer les données</dt><dd>Rapprocher le nombre d’achats et la date du dernier achat.</dd></div><div><dt>Apprendre sur des exemples</dt><dd>Utiliser les profils attribués par l’équipe pour entraîner le modèle.</dd></div><div><dt>Proposer un profil</dt><dd>Appliquer le modèle aux clients dont le profil n’est pas encore défini.</dd></div><div><dt>Vérifier la prédiction</dt><dd>Comparer les prédictions aux évaluations de l’équipe et relire les cas ambigus.</dd></div></dl></figure>
+            <div class="mission-demo" data-demonstration="segments" hidden></div>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Une équipe commerciale veut repérer les clients à fidéliser, ceux dont l’activité diminue et les différents niveaux de rentabilité de son portefeuille.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Explorer les habitudes d’achat pour faire émerger des groupes. Tester d’abord des règles métier simples. Si les profils sont déjà définis et des exemples annotés disponibles, évaluer un modèle de classification supervisée.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Des profils documentés, un tableau de suivi et, si utile, un modèle testé pour attribuer les profils déjà définis.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Revoir les clients dont le comportement évolue et ajuster les règles ou les exemples.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Adapter les campagnes, identifier les clients à fidéliser et mieux lire la rentabilité du portefeuille.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Comparer les profils proposés à ceux attribués par l’équipe sur un lot séparé et vérifier les confusions avant d’agir.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/gestion-des-donnees-clients/segmenter-sa-base-client" target="_blank" rel="noopener noreferrer">Segmenter sa base client pour mieux convertir : guide du débutant</a> · France Num · 2025</li>
+                <li><a href="https://www.cnil.fr/fr/gestion-commerciale-et-gestion-des-impayes-la-cnil-publie-deux-nouveaux-referentiels" target="_blank" rel="noopener noreferrer">Gestion commerciale et gestion des impayés : la CNIL publie deux nouveaux référentiels</a> · CNIL · 2022</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-segmentation-clients" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=segmentation-clients&amp;themes=segmenter-clients%2Cdonnees%2CSEGMENTS">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-application-metier" data-domaines="M01 M02 M04" data-type="exemple" data-categorie="M04" data-metiers="operations commerce donnees">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#application"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Aucun logiciel ne correspond à notre métier. Pouvons-nous développer notre propre application ?</strong>
+              <span class="fiche-resume">Les réservations, les contrats et la maintenance de notre matériel se trouvent dans des outils différents.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span><span class="mission-code m02" title="Faire évoluer les pratiques et les compétences de vos équipes">M02<span class="sr-only"> · Faire évoluer les pratiques et les compétences de vos équipes</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Étude de faisabilité · Développement · Intégration</p>
+            <figure class="mission-visuel visuel-tableau"><figcaption>Aperçu fictif · Réservation R-138</figcaption><div class="demo-table" role="region" tabindex="0" aria-label="Aperçu fictif · Réservation R-138"><table aria-label="Aperçu fictif · Réservation R-138"><thead><tr><th scope="col">Écran</th><th scope="col">Information</th><th scope="col">Action ou droit</th></tr></thead><tbody><tr><th scope="row">Disponibilité</th><td>Nacelle N-08 · maintenance du 12 au 14 mai</td><td>Proposer N-12 à la réservation</td></tr><tr><th scope="row">Contrat</th><td>R-138 · départ le 13 mai à 9 h</td><td>Agence : préparer le contrat</td></tr><tr><th scope="row">État des lieux</th><td>Retour prévu le 16 mai</td><td>Technicien : saisir un état des lieux sur smartphone</td></tr><tr><th scope="row">Facturation</th><td>Contrat validé</td><td>Transmettre au logiciel de facturation</td></tr></tbody></table></div></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Dans une société de location, l’agence réserve une nacelle pendant que l’atelier la bloque pour entretien. Le technicien doit retrouver le contrat et saisir un état des lieux depuis son téléphone.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Examiner les logiciels existants, puis concevoir si nécessaire une application de réservation, de disponibilité, de contrats et de maintenance. Définir les droits par rôle et les échanges avec la facturation existante.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Une application utilisable sur téléphone, un modèle de données, les intégrations nécessaires et une documentation de prise en main.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Gérer les rôles, documenter les règles de réservation et reprendre une évolution avec le dossier technique.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Éviter des réservations incompatibles et retrouver les informations au bon endroit.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Tester une réservation pendant une maintenance et un retour de matériel depuis un téléphone.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/gestion-des-ressources-humaines/qualite-de-vie-au-travail/en-haute-loire-une-pme" target="_blank" rel="noopener noreferrer">En Haute-Loire, une PME du BTP facilite la participation des salariés avec le numérique et gagne en performance</a> · France Num · 2026</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-application-metier" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=application-metier&amp;themes=application%2Cfaisabilite%2CG">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-21" data-domaines="M01 M02 M03 M04" data-type="exemple" data-categorie="combines" data-metiers="operations commerce formation donnees">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#calcul"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Comment automatiser nos devis sans perdre le savoir-faire de l’équipe ?</strong>
+              <span class="fiche-resume">Deux personnes savent établir les devis complexes. Leurs règles et exceptions doivent rester compréhensibles.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span><span class="mission-code m02" title="Faire évoluer les pratiques et les compétences de vos équipes">M02<span class="sr-only"> · Faire évoluer les pratiques et les compétences de vos équipes</span></span><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Formation · Développement · Accompagnement dans la durée</p>
+            <figure class="mission-visuel visuel-branches"><figcaption>Automatiser sans perdre le savoir-faire</figcaption><dl><div><dt>Savoir-faire de départ</dt><dd>Tarifs, temps de fabrication, contraintes de chantier et exceptions recueillies auprès des experts.</dd></div><div><dt>Calculer</dt><dd>Le moteur applique des règles métier explicites et vérifiées.</dd></div><div><dt>Rechercher et expliquer</dt><dd>L’assistant retrouve les passages utiles et cite les sources. L’équipe documente les exceptions.</dd></div><div><dt>Valider et transmettre</dt><dd>L’expert tranche les cas particuliers et valide le devis. Le relais peut justifier la décision.</dd></div></dl></figure>
+            <figure class="mission-visuel visuel-tableau"><figcaption>ProdConnect · Alerte d’atelier, exemple fictif</figcaption><div class="demo-table" role="region" tabindex="0" aria-label="ProdConnect · Alerte d’atelier, exemple fictif"><table aria-label="ProdConnect · Alerte d’atelier, exemple fictif"><thead><tr><th scope="col">Étape</th><th scope="col">Information ou décision</th></tr></thead><tbody><tr><th scope="row">Collecter et centraliser</th><td>Rassembler les relevés de la machine, les observations opérateur et le journal d’intervention.</td></tr><tr><th scope="row">Signaler et visualiser</th><td>Appliquer une règle d’alerte documentée. Afficher la mesure, son heure, son évolution et sa disponibilité.</td></tr><tr><th scope="row">Décider</th><td>Le responsable d’atelier examine l’alerte et choisit selon la procédure applicable de contrôler la machine, de demander une mesure ou de planifier une intervention.</td></tr><tr><th scope="row">Former les opérateurs</th><td>Lire l’indicateur, consigner une observation et identifier le responsable à prévenir.</td></tr></tbody></table></div><p class="visuel-note">L’illustration aide à examiner une alerte. Les décisions suivent les procédures établies par l’entreprise.</p></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Dans une PME industrielle, les prix et temps de montage dépendent de classeurs, de devis passés et de conditions de chantier que seuls deux collaborateurs savent repérer.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Recueillir les règles et exceptions, automatiser les calculs selon les règles de l’entreprise et retrouver la documentation avec un assistant. Confier les cas particuliers et la validation finale à l’expert. Former un relais.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un référentiel métier, des calculs testés, une application et un parcours de transmission.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Vérifier l’origine d’un prix, réviser une règle, documenter une exception et former un nouveau collègue.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Accélérer le chiffrage tout en conservant la capacité de comprendre et transmettre le métier.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Confier un devis complexe à un collègue et lui demander de justifier les calculs, les sources et les exceptions.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.icaew.com/insights/viewpoints-on-the-news/2024/may-2024/updated-20-principles-for-good-spreadsheet-practice" target="_blank" rel="noopener noreferrer">Updated: 20 Principles for Good Spreadsheet Practice</a> · ICAEW · 2024</li>
               </ul>
             </section>
             <div class="example-links">
               <a href="#exemple-21" data-lien-fiche>Lien direct vers la fiche</a>
               <a href="../methode/cas-chiffrage/">Lire le récit complet</a>
-              <a href="../evaluer-vos-besoins/?mode=exploration&amp;themes=devis-complexes%2Ctransmettre%2Cprocessus%2CDEVIS%2CH">Évaluer vos besoins</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=21&amp;themes=devis-complexes%2Ctransmettre%2Cprocessus%2CDEVIS%2CH">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-qualite-donnees" data-domaines="M01 M03" data-type="exemple" data-categorie="M01" data-metiers="donnees pilotage finance">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#tableaux"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Nos données sont-elles suffisamment fiables pour prendre des décisions ou développer une IA ?</strong>
+              <span class="fiche-resume">Nos fichiers contiennent des doublons et des valeurs manquantes. Nous voulons savoir quels usages restent possibles.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Atelier de travail</p>
+            <figure class="mission-visuel visuel-tableau"><figcaption>Échantillon fictif · un identifiant client par entité</figcaption><div class="demo-table" role="region" tabindex="0" aria-label="Échantillon fictif · un identifiant client par entité"><table aria-label="Échantillon fictif · un identifiant client par entité"><thead><tr><th scope="col">Source et ligne</th><th scope="col">Date</th><th scope="col">Montant</th><th scope="col">Point de vigilance</th></tr></thead><tbody><tr><th scope="row">Gestion · C-214 Atelier Nord</th><td>2026-04-03</td><td>1 200 €</td><td>Ligne de référence</td></tr><tr><th scope="row">Excel · C-214 Atelier N.</th><td>03/04/26</td><td>1 200</td><td>Doublon probable et formats différents</td></tr><tr><th scope="row">Base interne · C-311</th><td>2026-04-07</td><td>Non renseigné</td><td>Montant individuel impossible à vérifier</td></tr></tbody></table></div><p class="visuel-note">Après contrôle des doublons, les dates peuvent suffire à suivre une tendance. Un calcul financier par client exige aussi des montants complets et vérifiés.</p></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Le logiciel de gestion, Excel et une base interne décrivent les mêmes clients, parfois sous des noms différents. La direction veut exploiter ces historiques sans fausser un calcul par client.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Cartographier les sources et leurs usages, relever doublons, manques et incohérences, évaluer les risques par usage, puis classer les corrections. Une tendance globale et un calcul financier individuel n’exigent pas la même précision.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Une cartographie, un diagnostic par usage, les risques et une feuille de route avec des recommandations opérationnelles.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Suivre la qualité et prioriser les corrections en fonction de l’usage.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Savoir quelles données utiliser et lesquelles fiabiliser d’abord.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Comparer un suivi de tendance à un calcul par client et lister les défauts qui changent chaque résultat.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/la-qualite-des" target="_blank" rel="noopener noreferrer">La qualité des données : un levier stratégique pour l’entreprise</a> · France Num · 2026</li>
+                <li><a href="https://www.insee.fr/fr/statistiques/8308942" target="_blank" rel="noopener noreferrer">Les technologies de l’information et de la communication dans les entreprises en 2023</a> · Insee · 2024</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-qualite-donnees" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=qualite-donnees&amp;themes=qualifier-donnees%2Cdonnees%2CQUALITE-DONNEES">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-preparation-donnees" data-domaines="M03 M04" data-type="exemple" data-categorie="M03" data-metiers="donnees gestion operations">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#tableaux"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Comment automatiser la préparation de nos données ?</strong>
+              <span class="fiche-resume">Un export modifié suffit à bloquer la consolidation que nous refaisons chaque semaine.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Développement · Intégration</p>
+            <figure class="mission-visuel visuel-comparatif"><figcaption>Préparation hebdomadaire des données</figcaption><dl><div><dt>Avant</dt><dd>Téléchargements → corrections manuelles → copier-coller → consolidation → vérification.</dd></div><div><dt>Après</dt><dd>Sources → collecte automatique → transformation → contrôles → base de données. En cas d’anomalie, le référent vérifie le lot avant une relance sans doublons.</dd></div></dl></figure>
+            <figure class="mission-visuel visuel-branches"><figcaption>Le traitement contrôle le lot avant son chargement</figcaption><dl><div><dt>Contrôles</dt><dd>Colonnes attendues, formats et clés des lignes.</dd></div><div><dt>Lot conforme</dt><dd>Les lignes sont chargées dans la base avec une clé stable.</dd></div><div><dt>Anomalie détectée</dt><dd>Le référent reçoit le rapport, examine l’erreur et corrige le fichier ou la règle.</dd></div><div><dt>Relance contrôlée</dt><dd>Une ligne déjà chargée est reconnue. Le traitement ne crée pas de doublon.</dd></div></dl></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>Chaque vendredi, trois personnes téléchargent les ventes et les interventions. Elles corrigent les formats, rapprochent les fichiers et importent le résultat. Un changement de nom de colonne a déjà interrompu le reporting.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Définir les formats et règles de transformation, automatiser l’extraction, la transformation et le chargement (ETL), contrôler les données et orienter les anomalies vers un référent. Utiliser des clés stables pour éviter les doublons lors d’une relance.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un traitement automatisé, des contrôles, un journal des anomalies et une procédure de reprise.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Vérifier un export, corriger une anomalie et rejouer le lot sans le charger deux fois.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Actualiser les données de façon régulière avec une procédure en cas d’incident.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Renommer une colonne, vérifier le signalement, puis relancer deux fois le lot et comparer le nombre de lignes.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/numerisation-des-processus/lautomatisation-une-solution" target="_blank" rel="noopener noreferrer">L’automatisation : une solution indispensable pour gagner du temps et mieux gérer sa TPE PME</a> · France Num · 2025</li>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/piloter-sa-tpe" target="_blank" rel="noopener noreferrer">Piloter sa TPE / PME avec les données : quel type de solution choisir ?</a> · France Num · 2022</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-preparation-donnees" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=preparation-donnees&amp;themes=preparer-donnees%2Cdonnees%2CPREPARATION-DONNEES%2CCONTROLES">Évaluer vos besoins</a>
+            </div>
+          </div>
+        </details>
+        <details id="exemple-outil-pilotage" data-domaines="M03 M04" data-type="exemple" data-categorie="M04" data-metiers="pilotage finance donnees operations">
+          <summary>
+            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#graphique"/></svg>
+            <span class="fiche-presentation">
+              <strong class="fiche-titre">Comment construire un outil de pilotage adapté à notre activité ?</strong>
+              <span class="fiche-resume">Le logiciel enregistre nos opérations. Il ne donne pas les indicateurs dont nous avons besoin pour décider.</span>
+            </span>
+            <span class="example-codes"><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span><span class="mission-code m04" title="Concevoir des applications et des systèmes intelligents">M04<span class="sr-only"> · Concevoir des applications et des systèmes intelligents</span></span></span>
+          </summary>
+          <div class="example-detail">
+            <p class="fiche-type eyebrow">Exemple de mission</p>
+            <p class="fiche-formats"><strong>Formats possibles</strong> · Atelier de travail · Prototype · Développement · Formation</p>
+            <figure class="mission-visuel visuel-indicateurs"><figcaption>Tableau de bord fictif · avril</figcaption><dl><div><dt>Chiffre d’affaires</dt><dd><strong class="visuel-chiffre">124 000 €</strong> Objectif mensuel : 130 000 €</dd></div><div><dt>Marge brute</dt><dd><strong class="visuel-chiffre">31 000 €</strong> 25 % du chiffre d’affaires</dd></div><div><dt>Commandes</dt><dd><strong class="visuel-chiffre">92</strong> 76 en février · 80 en mars · 92 en avril</dd></div><div><dt>Activité</dt><dd><strong class="visuel-chiffre">2 activités</strong> Maintenance : 74 000 € · Installation : 50 000 €</dd></div><div><dt>Alerte</dt><dd><strong class="visuel-chiffre">Objectif à suivre</strong> Écart de 6 000 € par rapport à l’objectif d’avril</dd></div></dl></figure>
+            <dl class="fiche-contenu">
+              <div><dt>Situation</dt><dd>La direction d’une entreprise de maintenance suit les ventes et interventions dans le logiciel de gestion. En réunion, elle doit rapprocher des tableaux séparés pour évaluer la marge et savoir où intervenir.</dd></div>
+              <div><dt>Notre intervention</dt><dd>Partir des décisions, définir les indicateurs et modéliser les données. Construire le tableau dans Power BI, un outil décisionnel déjà disponible ou une application web selon les besoins. Gérer les droits et former les utilisateurs.</dd></div>
+              <div><dt>Ce que vous recevez</dt><dd>Un tableau de bord ou une application Data, avec des indicateurs documentés, des droits et des contrôles.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Vérifier un chiffre jusqu’à sa source et adapter un indicateur quand le métier change.</dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Suivre les objectifs et repérer les écarts à examiner.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd>Rapprocher le tableau des données sources, puis faire interpréter un écart par un responsable.</dd></div>
+            </dl>
+            <section class="example-sources">
+              <h3>Sources externes</h3>
+              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>
+              <ul>
+                <li><a href="https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/piloter-sa-tpe" target="_blank" rel="noopener noreferrer">Piloter sa TPE / PME avec les données : quel type de solution choisir ?</a> · France Num · 2022</li>
+                <li><a href="https://www.insee.fr/fr/statistiques/8308942" target="_blank" rel="noopener noreferrer">Les technologies de l’information et de la communication dans les entreprises en 2023</a> · Insee · 2024</li>
+              </ul>
+            </section>
+            <div class="example-links">
+              <a href="#exemple-outil-pilotage" data-lien-fiche>Lien direct vers la fiche</a>
+              <a href="../evaluer-vos-besoins/?mode=exploration&amp;mission=outil-pilotage&amp;themes=outil-pilotage%2Cdonnees%2CTABLEAU-PILOTAGE%2CN">Évaluer vos besoins</a>
             </div>
           </div>
         </details>
@@ -719,6 +847,24 @@
       </div>
       <p id="notice-catalogue" role="status" hidden></p>
       <button id="voir-exemples" type="button" class="button secondary show-more" hidden></button>
+    </section>
+    <section class="wrap donnees-catalogue" aria-labelledby="donnees-catalogue-titre">
+      <h2 id="donnees-catalogue-titre">De vos données à vos décisions</h2>
+      <p>Vos données sont présentes dans vos logiciels, vos fichiers et vos documents. Nous vous accompagnons pour les organiser, les fiabiliser et les exploiter afin de mieux piloter votre activité, automatiser vos processus et développer de nouveaux services.</p>
+      <ol class="flux-donnees" aria-label="Du fichier source à la décision">
+        <li><strong>Vos sources</strong><span>Excel, logiciel de gestion, CRM et documents</span></li>
+        <li><strong>Collecter et fiabiliser</strong><span>Repérer les doublons, les manques et les écarts</span></li>
+        <li><strong>Structurer et centraliser</strong><span>Relier les données et définir les règles communes</span></li>
+        <li class="usages-donnees">
+          <ul aria-label="Trois façons d’exploiter les données">
+            <li><strong>Analyser</strong><span>Tableaux de bord</span></li>
+            <li><strong>Automatiser</strong><span>Processus et contrôles</span></li>
+            <li><strong>Prédire</strong><span>Modèles et systèmes d’IA</span></li>
+          </ul>
+        </li>
+        <li><strong>Comprendre et décider</strong><span>Des résultats que vos équipes peuvent vérifier</span></li>
+      </ol>
+      <p class="donnees-transmission">À chaque étape, nous documentons les règles, formons vos équipes et les accompagnons vers l’autonomie.</p>
     </section>
     <section class="end-band">
       <div class="wrap"><div><h2>Précisez votre propre situation.</h2><p>Le questionnaire vous aide à formuler votre besoin.</p></div><a class="button" href="../evaluer-vos-besoins/">Évaluer vos besoins <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#fleche-oblique"/></svg></a></div>

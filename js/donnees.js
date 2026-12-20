@@ -5,6 +5,16 @@ export const domaines = {
   M04: "Concevoir des applications et des systèmes intelligents"
 };
 
+export const metiersCatalogue = {
+  commerce: "Commerce et relation client",
+  gestion: "Administration et gestion",
+  finance: "Finance et comptabilité",
+  formation: "Ressources humaines et formation",
+  operations: "Production et opérations",
+  pilotage: "Direction et pilotage",
+  donnees: "Informatique et données"
+};
+
 export const typesMissions = {
   exemple: "Exemple de mission",
   demonstrateur: "Démonstrateur fonctionnel",
@@ -55,14 +65,19 @@ function dateConsultation(valeur) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === valeur;
 }
 
-function validerSchema(fiche) {
-  if (!Object.hasOwn(fiche, "schema")) return !Object.hasOwn(fiche, "comparaison");
-  const schema = schemaMission(fiche);
+function validerSchema(schema) {
+  if (schema?.type === "tableau") {
+    return texte(schema.legende) && Array.isArray(schema.colonnes) && schema.colonnes.length >= 2 &&
+      schema.colonnes.every(texte) && Array.isArray(schema.lignes) && schema.lignes.length > 0 &&
+      schema.lignes.every(ligne => Array.isArray(ligne) && ligne.length === schema.colonnes.length && ligne.every(texte)) &&
+      (!Object.hasOwn(schema, "note") || texte(schema.note));
+  }
   if (schema && ["decision", "indicateurs", "comparatif", "dossier", "matrice", "parcours", "branches", "architecture"].includes(schema.type)) {
     if (!texte(schema.legende) || !Array.isArray(schema.blocs) || schema.blocs.length < 2) return false;
     if (schema.type === "branches" && schema.blocs.length !== 4) return false;
     if (schema.type === "architecture" && schema.blocs.length !== 6) return false;
-    return schema.blocs.every(bloc => bloc && texte(bloc.titre) && texte(bloc.texte));
+    return schema.blocs.every(bloc => bloc && texte(bloc.titre) && texte(bloc.texte) &&
+      (!Object.hasOwn(bloc, "valeur") || texte(bloc.valeur)));
   }
   return schema && ["processus", "comparaison"].includes(schema.type) &&
     Array.isArray(schema.etapes) && schema.etapes.length >= 3 && schema.etapes.length <= 4 &&
@@ -75,6 +90,11 @@ export function validerMissions(fiches) {
     fiche && typeof fiche.id === "string" && /^[a-z\d][a-z\d-]*$/.test(fiche.id) &&
     Array.isArray(fiche.domaines) && fiche.domaines.length && uniques(fiche.domaines) &&
     fiche.domaines.every(domaine => Object.hasOwn(domaines, domaine)) &&
+    (fiche.categoriePrincipale === "combines" ? fiche.domaines.length > 1 : fiche.domaines.includes(fiche.categoriePrincipale)) &&
+    Array.isArray(fiche.themesMetier) && fiche.themesMetier.length > 0 && uniques(fiche.themesMetier) &&
+    fiche.themesMetier.every(metier => Object.hasOwn(metiersCatalogue, metier)) &&
+    (!Object.hasOwn(fiche, "miseEnAvant") || typeof fiche.miseEnAvant === "boolean") &&
+    texte(fiche.resume) && fiche.resume.trim() !== fiche.situation?.trim() && texte(fiche.questionPrioritaire) &&
     champs.every(champ => texte(fiche[champ])) &&
     (!Object.hasOwn(fiche, "type") || Object.hasOwn(typesMissions, fiche.type)) &&
     ["secteurs", "thematiques"].every(cle => !Object.hasOwn(fiche, cle) ||
@@ -89,11 +109,12 @@ export function validerMissions(fiches) {
         (!Object.hasOwn(source, "consulte") || dateConsultation(source.consulte)))) &&
     ["resume", "mention", "sousTitre", "reprise"].every(cle => !Object.hasOwn(fiche, cle) || texte(fiche[cle])) &&
     ["picto", "lienMethode"].every(cle => !Object.hasOwn(fiche, cle) || /^[a-z][a-z-]*$/.test(fiche[cle])) &&
-    ["preoccupations", "questions"].every(cle => !Object.hasOwn(fiche, cle) ||
+    ["preoccupations", "questions", "formats"].every(cle => !Object.hasOwn(fiche, cle) ||
       Array.isArray(fiche[cle]) && uniques(fiche[cle]) && fiche[cle].every(texte)) &&
     (!Object.hasOwn(fiche, "benefices") || Array.isArray(fiche.benefices) &&
       fiche.benefices.every(benefice => benefice && texte(benefice.titre) && texte(benefice.texte))) &&
-    validerSchema(fiche)
+    (Object.hasOwn(fiche, "schema") ? validerSchema(schemaMission(fiche)) : !Object.hasOwn(fiche, "comparaison")) &&
+    (!Object.hasOwn(fiche, "illustrations") || Array.isArray(fiche.illustrations) && fiche.illustrations.every(validerSchema))
   ) || !uniques(fiches.map(fiche => fiche.id))) {
     throw new Error("Catalogue des missions invalide");
   }
@@ -149,7 +170,8 @@ export function validerQuestions(questions, fiches) {
     throw new Error("Compléments du questionnaire invalides");
   }
   if (!fiches.every(fiche => (fiche.preoccupations ?? []).every(id => idsPreoccupations.has(id)) &&
-      (fiche.questions ?? []).every(id => ids.has(id)))) {
+      (fiche.questions ?? []).every(id => ids.has(id)) && fiche.questions?.includes(fiche.questionPrioritaire) &&
+      questions.situations.some(situation => situation.id === fiche.questionPrioritaire && situation.exemple === fiche.id))) {
     throw new Error("Associations entre les missions et le questionnaire invalides");
   }
   if (!texte(relance?.question) || !ids.has(relance.reutiliser) || !Array.isArray(relance.apres) ||
@@ -203,15 +225,16 @@ export async function chargerQuestionnaire() {
   return { questions: validerQuestions(questions, fiches), fiches };
 }
 
-export function fichesDuFiltre(fiches, filtre) {
+export function fichesDuFiltre(fiches, filtre, metier = "tout") {
   if (filtre === "tout") return fiches;
-  if (filtre === "combines") return fiches.filter(fiche => fiche.domaines.length > 1);
-  return fiches.filter(fiche => fiche.domaines.includes(filtre));
+  return fiches.filter(fiche => fiche.categoriePrincipale === filtre &&
+    (filtre !== "combines" || metier === "tout" || fiche.themesMetier.includes(metier)));
 }
 
-export function lienFiche(id, filtre = "tout") {
+export function lienFiche(id, filtre = "tout", metier = "tout") {
   const url = new URL("../missions/", import.meta.url);
   if (filtre !== "tout") url.searchParams.set("domaine", filtre);
+  if (filtre === "combines" && metier !== "tout") url.searchParams.set("metier", metier);
   url.hash = "exemple-" + id;
   return url.href;
 }

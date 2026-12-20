@@ -7,12 +7,12 @@
     ],
     "picto": "conseil",
     "titre": "Nous utilisons déjà ChatGPT et Copilot. Avons-nous besoin d’aller plus loin ?",
-    "situation": "Nos équipes utilisent déjà des assistants pour rédiger, rechercher ou résumer. Avant d’acheter un outil supplémentaire, nous voulons savoir où les usages actuels atteignent leurs limites.",
-    "intervention": "Observer quelques tâches, comparer les résultats et le temps de relecture, puis examiner les fonctions incluses dans les outils déjà disponibles.",
-    "livrable": "Une cartographie des usages, un bilan des limites et des choix classés par utilité, coût et risque.",
-    "benefice": "Cibler les dépenses utiles et identifier les usages pour lesquels l’existant suffit.",
-    "reprise": "Refaire la comparaison sur un nouvel usage avec les mêmes critères.",
-    "verification": "Rejouer une tâche avec les outils actuels et comparer le résultat à un essai ciblé.",
+    "situation": "Dans une entreprise de services, l’accueil résume les demandes avec Copilot et la direction prépare des notes avec ChatGPT. L’équipe hésite à souscrire un abonnement supplémentaire, alors que le temps de relecture varie fortement d’un document à l’autre.",
+    "intervention": "Observer les tâches et comparer la qualité du résultat, le temps de contrôle et les fonctions déjà disponibles avant de tester un nouvel outil.",
+    "livrable": "Une carte des usages et une liste de décisions par tâche, avec les coûts et les limites observés.",
+    "benefice": "Concentrer les dépenses sur les usages utiles.",
+    "reprise": "Refaire la comparaison lors d’un changement d’outil ou de pratique.",
+    "verification": "Faire traiter le même dossier avec et sans l’outil et mesurer le temps jusqu’au résultat vérifié.",
     "preoccupations": [
       "preparer-ia",
       "couts-ia"
@@ -31,7 +31,7 @@
           "texte": "Conserver l’outil existant."
         },
         {
-          "titre": "Le résultat dépend du geste",
+          "titre": "Le résultat dépend de la maîtrise de l’outil",
           "texte": "Former l’équipe sur la tâche."
         },
         {
@@ -52,556 +52,19 @@
         "url": "https://www.francenum.gouv.fr/guides-et-conseils/strategie-numerique/comprendre-le-numerique/barometre-france-num-2025-le",
         "consulte": "2026-12-20"
       }
-    ]
-  },
-  {
-    "id": "15",
-    "type": "exemple",
-    "domaines": [
-      "M01",
-      "M03"
     ],
-    "picto": "calcul",
-    "titre": "Combien nous coûte réellement l’intelligence artificielle et que nous rapporte-t-elle ?",
-    "situation": "Entre licences, consommations et temps de contrôle, le coût de nos usages IA reste difficile à suivre.",
-    "intervention": "Mesurer les coûts directs et indirects. Comparer les abonnements, les services facturés à l’usage et les solutions locales en incluant maintenance et contrôle.",
-    "livrable": "Un tableau de suivi mensuel avec coût par opération, temps libéré et hypothèses.",
-    "benefice": "Décider quels usages maintenir et quelles dépenses réexaminer.",
-    "reprise": "Actualiser les hypothèses, les volumes et les coûts avec vos données.",
-    "verification": "Confronter un mois de dépenses aux factures et vérifier séparément les économies réalisées.",
-    "preoccupations": [
-      "couts-ia",
-      "preparer-ia"
+    "categoriePrincipale": "M01",
+    "themesMetier": [
+      "pilotage",
+      "gestion"
     ],
-    "questions": [
-      "RENTABILITE"
+    "questionPrioritaire": "A",
+    "resume": "Nos équipes utilisent déjà l’IA. Où apporte-t-elle vraiment quelque chose de plus ?",
+    "formats": [
+      "Diagnostic",
+      "Atelier de travail"
     ],
-    "schema": {
-      "type": "indicateurs",
-      "legende": "Trois mesures distinctes",
-      "blocs": [
-        {
-          "titre": "Coût",
-          "texte": "Licences, traitements et temps de contrôle."
-        },
-        {
-          "titre": "Temps libéré",
-          "texte": "Écart mesuré après contrôle."
-        },
-        {
-          "titre": "Effet financier",
-          "texte": "Dépenses réellement supprimées et pertes potentiellement évitées, suivies séparément."
-        }
-      ]
-    },
-    "sources": [
-      {
-        "titre": "Microsoft 365 Copilot Experiment: Cross-Government Findings Report",
-        "organisme": "Government Digital Service",
-        "annee": 2025,
-        "url": "https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "organisation-equipe",
-    "type": "exemple",
-    "domaines": [
-      "M01",
-      "M02",
-      "M03"
-    ],
-    "picto": "equipe",
-    "titre": "Notre équipe passe de dix à neuf salariés. Pouvons-nous maintenir l’activité dans de bonnes conditions ?",
-    "situation": "Un départ oblige à revoir la charge du service et les tâches qui ne peuvent pas être reportées.",
-    "intervention": "Cartographier la charge avec les salariés. Repérer les tâches à supprimer, simplifier ou automatiser, puis tester une organisation et former les collègues concernés.",
-    "livrable": "Une carte des activités, des scénarios de charge et un plan de transition.",
-    "benefice": "Préserver la qualité du service et les conditions de travail. Un recrutement peut rester nécessaire.",
-    "reprise": "Recalculer la charge en intégrant les absences, les périodes de pointe et les compétences disponibles.",
-    "verification": "Comparer les temps, les délais de service et les retours des salariés pendant un essai.",
-    "preoccupations": [
-      "reorganisation",
-      "competences"
-    ],
-    "questions": [
-      "CHARGE"
-    ],
-    "schema": {
-      "type": "indicateurs",
-      "legende": "Charge et capacité après un départ",
-      "blocs": [
-        {
-          "titre": "Inventaire",
-          "texte": "Production, relation client, administration, reporting et contrôles."
-        },
-        {
-          "titre": "Scénario",
-          "texte": "Réduire une tâche et comparer la charge à la capacité."
-        },
-        {
-          "titre": "Points de vigilance",
-          "texte": "Vérifier le travail incompressible et la couverture des compétences."
-        }
-      ]
-    },
-    "sources": [
-      {
-        "titre": "Prendre en compte la QVCT dans un projet numérique : témoignages",
-        "organisme": "Anact",
-        "annee": 2024,
-        "url": "https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "08",
-    "type": "exemple",
-    "domaines": [
-      "M02"
-    ],
-    "picto": "equipe",
-    "titre": "Mon métier évolue avec l’IA. Comment adapter mes pratiques et mes compétences ?",
-    "situation": "Certaines tâches du poste sont assistées. D’autres demandent davantage de contrôle et de décisions.",
-    "intervention": "Observer les activités actuelles, repérer les savoir-faire à préserver, organiser des exercices puis accompagner la prise en main.",
-    "livrable": "Une comparaison des responsabilités, un parcours de formation et des exercices métier.",
-    "benefice": "Maintenir la capacité d’agir quand le poste évolue.",
-    "reprise": "Utiliser les situations d’exercice pour former un collègue et examiner une exception.",
-    "verification": "Rejouer une tâche transformée et vérifier que le salarié sait contrôler le résultat et décider de la suite.",
-    "preoccupations": [
-      "evolution-metier",
-      "competences"
-    ],
-    "questions": [
-      "J",
-      "K"
-    ],
-    "schema": {
-      "type": "comparatif",
-      "legende": "Le poste avant et après l’introduction d’une assistance",
-      "blocs": [
-        {
-          "titre": "Avant",
-          "texte": "Préparer le dossier, rédiger et vérifier le contenu."
-        },
-        {
-          "titre": "Après",
-          "texte": "Relire le brouillon, contrôler les sources, traiter les exceptions et décider de l’envoi."
-        }
-      ]
-    },
-    "sources": [
-      {
-        "titre": "Les cadres et l’IA : usages et compétences",
-        "organisme": "Apec",
-        "annee": 2026,
-        "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-et-l-ia-2026.html",
-        "consulte": "2026-12-20"
-      },
-      {
-        "titre": "Prendre en compte la QVCT dans un projet numérique : témoignages",
-        "organisme": "Anact",
-        "annee": 2024,
-        "url": "https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "18",
-    "type": "exemple",
-    "domaines": [
-      "M02",
-      "M04"
-    ],
-    "picto": "transmission",
-    "titre": "Comment conserver et transmettre notre savoir-faire à l’heure de l’intelligence artificielle ?",
-    "situation": "Nos procédures sont dispersées et certaines connaissances restent détenues par quelques collaborateurs.",
-    "intervention": "Recueillir les connaissances auprès des équipes, puis les documenter et les tenir à jour. Étudier un assistant RAG qui recherche les passages utiles dans ces documents avant de formuler une réponse.",
-    "livrable": "Un référentiel de connaissances, un guide de mise à jour et, si pertinent, un assistant qui indique les sources ou les contradictions.",
-    "benefice": "Faciliter l’arrivée des nouveaux salariés et retrouver la règle qui s’applique à un dossier.",
-    "reprise": "Corriger une procédure, retirer la version périmée et savoir quand faire vérifier une réponse.",
-    "verification": "Tester une question connue, une procédure contradictoire et une question sans documentation.",
-    "preoccupations": [
-      "transmettre"
-    ],
-    "questions": [
-      "CONNAISSANCES",
-      "H",
-      "E"
-    ],
-    "schema": {
-      "type": "architecture",
-      "legende": "Architecture RAG hébergée dans l’entreprise",
-      "blocs": [
-        {
-          "titre": "Documents de l’entreprise",
-          "texte": "Les équipes valident les procédures, les exceptions et les retours d’expérience à partager."
-        },
-        {
-          "titre": "Index documentaire local",
-          "texte": "Les documents sont découpés en passages. Un modèle local les convertit en repères numériques pour les retrouver par leur sens. L’index conserve leur source et leur version."
-        },
-        {
-          "titre": "Question d’un collaborateur",
-          "texte": "« Comment traiter un retour standard ? »"
-        },
-        {
-          "titre": "Recherche documentaire",
-          "texte": "La recherche interroge l’index et sélectionne les passages pertinents auxquels le collaborateur a accès."
-        },
-        {
-          "titre": "Modèle de langage local (LLM)",
-          "texte": "Sur un serveur de l’entreprise, le modèle reçoit la question et les passages retenus, puis formule une réponse à partir de ces passages."
-        },
-        {
-          "titre": "Réponse avec sources",
-          "texte": "Le collaborateur ouvre les sources citées pour vérifier la réponse. Si les sources manquent ou se contredisent, l’assistant le signale."
-        }
-      ]
-    },
-    "demonstration": "connaissances",
-    "sources": [
-      {
-        "titre": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
-        "organisme": "Lewis et al., NeurIPS",
-        "annee": 2020,
-        "url": "https://arxiv.org/abs/2005.11401",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "04",
-    "type": "exemple",
-    "domaines": [
-      "M03",
-      "M04"
-    ],
-    "picto": "tableaux",
-    "titre": "Puis-je interroger mes fichiers et mes données en langage naturel ?",
-    "situation": "Les ventes, les factures et les tarifs se trouvent dans des fichiers et logiciels différents.",
-    "intervention": "Harmoniser les sources, appliquer les droits d’accès et confier les calculs à des traitements vérifiés. Étudier un assistant local pour formuler les demandes.",
-    "livrable": "Un jeu de données rapproché, des règles de calcul documentées et des réponses reliées aux données sources.",
-    "benefice": "Trouver une information sans reconstruire le même tableau à chaque demande.",
-    "reprise": "Relancer un calcul, retrouver ses lignes et vérifier le périmètre des données consultées.",
-    "verification": "Comparer une réponse sur l’évolution de la marge à un calcul manuel sur quelques lignes.",
-    "preoccupations": [
-      "interroger-donnees",
-      "donnees"
-    ],
-    "questions": [
-      "INTERROGER",
-      "N"
-    ],
-    "schema": {
-      "type": "matrice",
-      "legende": "Quelles sources pour comparer commandes et marge ?",
-      "blocs": [
-        {
-          "titre": "Clients.xlsx",
-          "texte": "Relier la demande au bon client."
-        },
-        {
-          "titre": "Commandes.xlsx et Factures.xlsx",
-          "texte": "Comparer le volume et les prix facturés."
-        },
-        {
-          "titre": "Tarifs.xlsx",
-          "texte": "Retrouver les coûts correspondant à la période."
-        },
-        {
-          "titre": "Résultat illustratif",
-          "texte": "Le client A commande moins, avec une marge unitaire plus élevée. Le résultat provient de calculs contrôlés."
-        }
-      ]
-    },
-    "demonstration": "donnees",
-    "sources": [
-      {
-        "titre": "Améliorer la gestion de sa TPE PME avec ses données : comment faire ?",
-        "organisme": "France Num",
-        "annee": 2022,
-        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/ameliorer-la",
-        "consulte": "2026-12-20"
-      },
-      {
-        "titre": "FinanceBench: A New Benchmark for Financial Question Answering",
-        "organisme": "Islam et al., arXiv",
-        "annee": 2023,
-        "url": "https://arxiv.org/abs/2311.11944",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "07",
-    "type": "exemple",
-    "domaines": [
-      "M01",
-      "M03",
-      "M04"
-    ],
-    "picto": "recherche",
-    "titre": "Comment mieux qualifier mes prospects avant de les contacter ?",
-    "situation": "Nous cherchons à vérifier l’identité d’une entreprise et la pertinence d’un contact avant de proposer un échange.",
-    "intervention": "Rapprocher registre public, données internes et informations autorisées. Signaler les doublons, les homonymies et les informations manquantes.",
-    "livrable": "Une fiche de qualification qui précise les sources, dates et incertitudes.",
-    "benefice": "Mieux cibler les recherches et éviter des contacts fondés sur des fiches erronées.",
-    "reprise": "Vérifier un rapprochement et choisir librement de contacter, approfondir, reporter ou écarter.",
-    "verification": "Tester deux entreprises aux noms proches et vérifier qu’aucun contact ne part automatiquement.",
-    "preoccupations": [
-      "qualifier-prospects"
-    ],
-    "questions": [
-      "U"
-    ],
-    "schema": {
-      "type": "dossier",
-      "legende": "Informations vérifiables dans une fiche prospect",
-      "blocs": [
-        {
-          "titre": "Identité",
-          "texte": "Activité et identifiant à rapprocher du registre."
-        },
-        {
-          "titre": "Adéquation",
-          "texte": "Confronter les besoins visibles à l’offre de l’entreprise."
-        },
-        {
-          "titre": "Décision",
-          "texte": "Vérifier les informations manquantes avant le premier contact."
-        }
-      ]
-    },
-    "demonstration": "prospects",
-    "sources": [
-      {
-        "titre": "Gestion commerciale et gestion des impayés : la CNIL publie deux nouveaux référentiels",
-        "organisme": "CNIL",
-        "annee": 2022,
-        "url": "https://www.cnil.fr/fr/gestion-commerciale-et-gestion-des-impayes-la-cnil-publie-deux-nouveaux-referentiels",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "encaissements",
-    "type": "exemple",
-    "domaines": [
-      "M03",
-      "M04"
-    ],
-    "picto": "facture",
-    "titre": "Quand mes clients vont-ils réellement me payer ?",
-    "situation": "Les échéances des factures ne correspondent pas toujours aux dates d’encaissement.",
-    "intervention": "Étudier les règlements passés, comparer une projection fondée sur le délai habituel à des méthodes plus élaborées et distinguer retard et impayé définitif.",
-    "livrable": "Une projection de trésorerie comparée aux échéances et une liste de factures à vérifier avant toute relance.",
-    "benefice": "Mieux anticiper les décalages de trésorerie.",
-    "reprise": "Réviser les hypothèses lorsqu’un client ou une facture s’écarte de l’historique.",
-    "verification": "Comparer sur plusieurs périodes les dates estimées aux dates réelles, sans inférer un risque d’impayé à partir d’un retard seul.",
-    "preoccupations": [
-      "prevoir-paiements"
-    ],
-    "questions": [
-      "PAIEMENTS"
-    ],
-    "schema": {
-      "type": "comparatif",
-      "legende": "Deux visions de la trésorerie",
-      "blocs": [
-        {
-          "titre": "Contractuelle",
-          "texte": "Le montant est attendu à l’échéance de la facture."
-        },
-        {
-          "titre": "Illustrative",
-          "texte": "Le montant est décalé selon le retard observé dans le scénario."
-        }
-      ]
-    },
-    "demonstration": "paiements",
-    "sources": [
-      {
-        "titre": "Rapport de l’Observatoire des délais de paiement 2024",
-        "organisme": "Banque de France",
-        "annee": 2025,
-        "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/rapport-de-lobservatoire-des-delais-de-paiement-2024",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "tri-mails",
-    "type": "exemple",
-    "domaines": [
-      "M03",
-      "M04"
-    ],
-    "picto": "dialogue",
-    "titre": "Comment traiter nos centaines de mails quotidiens sans manquer une urgence ?",
-    "situation": "Une boîte partagée reçoit demandes commerciales, factures et incidents. Certains messages ne relèvent clairement d’aucune catégorie.",
-    "intervention": "Définir les règles de tri et d’urgence, extraire les éléments utiles et prévoir un traitement humain pour les cas ambigus.",
-    "livrable": "Une boîte de réception organisée avec files de traitement, alertes et règles documentées.",
-    "benefice": "Orienter plus vite les demandes sans invisibiliser les urgences.",
-    "reprise": "Modifier une règle de tri et reprendre les cas incertains.",
-    "verification": "Essayer le tri sur un dossier de messages anonymisés contenant une urgence et une ambiguïté.",
-    "preoccupations": [
-      "traiter-mails",
-      "processus"
-    ],
-    "questions": [
-      "TRI-MAILS",
-      "D"
-    ],
-    "schema": {
-      "type": "dossier",
-      "legende": "Une boîte de réception, plusieurs destinations",
-      "blocs": [
-        {
-          "titre": "Demande de devis",
-          "texte": "Commerce."
-        },
-        {
-          "titre": "Facture fournisseur",
-          "texte": "Comptabilité."
-        },
-        {
-          "titre": "Installation à l’arrêt",
-          "texte": "Équipe d’intervention, avec alerte."
-        },
-        {
-          "titre": "Message ambigu",
-          "texte": "À qualifier par une personne."
-        }
-      ]
-    },
-    "sources": [
-      {
-        "titre": "Courriels, notifications, réunions : l’hyperconnexion au travail en cinq chiffres",
-        "organisme": "TF1 Info",
-        "annee": 2024,
-        "url": "https://www.tf1info.fr/vie-pro/courriels-notifications-reunions-l-hyperconnexion-au-travail-en-cinq-chiffres-fondation-jean-jaures-2340245.html",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "20",
-    "type": "exemple",
-    "domaines": [
-      "M01",
-      "M02",
-      "M04"
-    ],
-    "picto": "application",
-    "titre": "Pouvons-nous transformer notre expertise en un nouveau service numérique ?",
-    "situation": "Un cabinet souhaite proposer un diagnostic en ligne fondé sur la méthode de travail de ses consultants.",
-    "intervention": "Formaliser la méthode, concevoir un questionnaire et ses règles, développer un service web et former les consultants à enrichir les parcours.",
-    "livrable": "Un service numérique avec questionnaire, synthèse et documentation de reprise.",
-    "benefice": "Étendre l’accès à une expertise et tester une offre de service à plus grande échelle.",
-    "reprise": "Amender une question, relire les règles et choisir quand reprendre la main.",
-    "verification": "Faire rejouer le diagnostic par un consultant sur différentes situations et vérifier la cohérence des synthèses.",
-    "preoccupations": [
-      "developper-activite",
-      "faisabilite"
-    ],
-    "questions": [
-      "Q"
-    ],
-    "schema": {
-      "type": "parcours",
-      "legende": "Transformer une expertise en service",
-      "blocs": [
-        {
-          "titre": "Expertise",
-          "texte": "Expliciter les diagnostics réalisés par les consultants."
-        },
-        {
-          "titre": "Formalisation",
-          "texte": "Définir les questions et les règles de décision."
-        },
-        {
-          "titre": "Service web",
-          "texte": "Fournir une première synthèse et proposer un échange selon le besoin."
-        },
-        {
-          "titre": "Reprise",
-          "texte": "Former les consultants à actualiser le service."
-        }
-      ]
-    },
-    "sources": [
-      {
-        "titre": "Gestion de projet pour les TPE PME : les bases pour bien se lancer",
-        "organisme": "France Num",
-        "annee": 2026,
-        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/logiciels-de-gestion-de-lentreprise/gestion-de-projet",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "17",
-    "type": "exemple",
-    "domaines": [
-      "M03",
-      "M04"
-    ],
-    "picto": "graphique",
-    "titre": "Pourquoi nos différents services ne nous donnent-ils jamais les mêmes chiffres ?",
-    "situation": "La direction commerciale, la comptabilité et les opérations s’appuient sur des outils et des définitions différents.",
-    "intervention": "Comparer les définitions et les sources, centraliser les données utiles, automatiser leur alimentation et documenter les contrôles.",
-    "livrable": "Une base alimentée depuis les outils existants, un dictionnaire des indicateurs et des tableaux de bord.",
-    "benefice": "Retrouver la raison d’un écart et choisir le chiffre adapté à la décision.",
-    "reprise": "Reconstituer un indicateur depuis sa source, sa date et sa règle de calcul.",
-    "verification": "Comparer le même dossier par date de commande, de facturation et d’encaissement.",
-    "preoccupations": [
-      "donnees"
-    ],
-    "questions": [
-      "N",
-      "INTEROPERABILITE"
-    ],
-    "schema": {
-      "type": "parcours",
-      "legende": "Construire un indicateur à partir de plusieurs sources",
-      "blocs": [
-        {
-          "titre": "Sources",
-          "texte": "CRM, feuilles de suivi et comptabilité."
-        },
-        {
-          "titre": "Contrôles",
-          "texte": "Harmoniser les identifiants, les formats et les définitions."
-        },
-        {
-          "titre": "Base commune",
-          "texte": "Conserver la provenance des valeurs."
-        },
-        {
-          "titre": "Restitution",
-          "texte": "Adapter les indicateurs aux usages de la direction, du commerce et des opérations."
-        }
-      ]
-    },
-    "sources": [
-      {
-        "titre": "Améliorer la gestion de sa TPE PME avec ses données : comment faire ?",
-        "organisme": "France Num",
-        "annee": 2022,
-        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/ameliorer-la",
-        "consulte": "2026-12-20"
-      },
-      {
-        "titre": "Chiffre d’affaires : définition",
-        "organisme": "Insee",
-        "annee": 2021,
-        "url": "https://www.insee.fr/fr/metadonnees/definition/c1703",
-        "consulte": "2026-12-20"
-      }
-    ]
+    "miseEnAvant": true
   },
   {
     "id": "12",
@@ -611,12 +74,12 @@
     ],
     "picto": "tableaux",
     "titre": "Comment recevoir chaque matin un rapport automatique sur notre activité ?",
-    "situation": "La préparation quotidienne du rapport repose sur des extractions et des recopies de plusieurs fichiers Excel.",
-    "intervention": "Récupérer et contrôler les fichiers, conserver un historique si nécessaire, calculer les indicateurs et signaler les anomalies.",
-    "livrable": "Un rapport quotidien, un historique et des règles d’alerte réglables.",
-    "benefice": "Réduire les manipulations et repérer les situations qui demandent un contrôle.",
-    "reprise": "Modifier les seuils et distinguer une valeur nulle d’un fichier manquant.",
-    "verification": "Rejouer une journée complète, une journée sans activité et un envoi incomplet.",
+    "situation": "Trois agences tiennent chacune un fichier. Le lundi, une personne rapproche les prospects, devis et relances. Un fichier absent rend une partie du rapport provisoire et les dossiers en attente doivent rester visibles.",
+    "intervention": "Récupérer les exports, consolider les données, distinguer les nouveaux dossiers du stock en attente et signaler les éléments manquants avant diffusion.",
+    "livrable": "Un rapport automatique avec liste des sources, contrôles et mode de reprise.",
+    "benefice": "Commencer le point quotidien avec des indicateurs dont on connaît l’état.",
+    "reprise": "Lire l’état du rapport, relancer le chargement d’un fichier et adapter les seuils d’alerte.",
+    "verification": "Vérifier une journée sans nouvelles ventes, une relance qui vieillit et un fichier de devis manquant.",
     "preoccupations": [
       "rapports",
       "donnees"
@@ -626,19 +89,19 @@
     ],
     "schema": {
       "type": "indicateurs",
-      "legende": "Le rapport signale l’état des sources",
+      "legende": "Un rapport qui distingue l’activité du jour et les dossiers à suivre",
       "blocs": [
         {
-          "titre": "Tous les fichiers sont reçus",
-          "texte": "Le rapport peut être complet."
+          "titre": "Activité du jour",
+          "texte": "Nouveaux prospects, clients, devis et chiffre d’affaires signé."
         },
         {
-          "titre": "Un fichier manque",
-          "texte": "L’indicateur concerné reste indisponible."
+          "titre": "Dossiers à suivre",
+          "texte": "Relances en retard, opportunités sans activité et dossiers en attente."
         },
         {
-          "titre": "Aucune activité",
-          "texte": "Les données sont présentes et la valeur est nulle."
+          "titre": "État du rapport",
+          "texte": "Indiquer si les fichiers ont été reçus et signaler les chiffres provisoires ou indisponibles."
         }
       ]
     },
@@ -651,287 +114,20 @@
         "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/comment",
         "consulte": "2026-12-20"
       }
-    ]
-  },
-  {
-    "id": "16",
-    "type": "exemple",
-    "domaines": [
-      "M02",
-      "M03",
-      "M04"
     ],
-    "picto": "tableaux",
-    "titre": "Notre fichier Excel est devenu un véritable logiciel métier. Comment le fiabiliser ?",
-    "situation": "Un classeur partagé calcule des résultats importants, mais ses formules et ses procédures sont difficiles à reprendre.",
-    "intervention": "Documenter le classeur, protéger les formules et concevoir une saisie mieux contrôlée. Comparer réglages Excel, VBA, interface web et base de données selon les accès et volumes.",
-    "livrable": "Un classeur fiabilisé ou une interface adaptée, des contrôles et une procédure de reprise.",
-    "benefice": "Réduire les erreurs de saisie et limiter les dépendances à une seule personne.",
-    "reprise": "Modifier une règle documentée et reprendre le traitement après une absence.",
-    "verification": "Faire traiter le même dossier à deux personnes et vérifier les valeurs refusées et les conflits de saisie.",
-    "preoccupations": [
-      "outils",
-      "processus"
+    "categoriePrincipale": "M03",
+    "themesMetier": [
+      "commerce",
+      "operations",
+      "pilotage"
     ],
-    "questions": [
-      "O",
-      "F",
-      "EVOLUTION-OUTILS"
+    "questionPrioritaire": "C",
+    "resume": "Le point d’équipe démarre avant que les fichiers des agences soient consolidés.",
+    "formats": [
+      "Atelier de travail",
+      "Intégration"
     ],
-    "schema": {
-      "type": "comparatif",
-      "legende": "Des contrôles adaptés avant de remplacer Excel",
-      "blocs": [
-        {
-          "titre": "Classeur actuel",
-          "texte": "Colonnes nombreuses, saisies libres, formules faciles à modifier."
-        },
-        {
-          "titre": "Interface enrichie",
-          "texte": "Les champs utiles apparaissent, des validations signalent les erreurs et les règles restent documentées."
-        }
-      ]
-    },
-    "sources": [
-      {
-        "titre": "Updated: 20 Principles for Good Spreadsheet Practice",
-        "organisme": "ICAEW",
-        "annee": 2024,
-        "url": "https://www.icaew.com/insights/viewpoints-on-the-news/2024/may-2024/updated-20-principles-for-good-spreadsheet-practice",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "14",
-    "type": "exemple",
-    "domaines": [
-      "M01",
-      "M02"
-    ],
-    "picto": "formation",
-    "titre": "Comment faire monter nos équipes en compétences sur la Data et l’IA ?",
-    "situation": "Les salariés ont des niveaux et des objectifs différents. Une formation uniforme ne répondrait pas à leurs usages.",
-    "intervention": "Évaluer les besoins par profil, concevoir des exercices métier et accompagner un projet test pour mesurer la reprise autonome.",
-    "livrable": "Un parcours par profil, des supports et un exercice de transfert en situation de travail.",
-    "benefice": "Faire acquérir des compétences utilisables sur le poste.",
-    "reprise": "Réutiliser les exercices et observer l’autonomie acquise.",
-    "verification": "Demander à un participant de refaire une tâche réelle et d’expliquer ses contrôles.",
-    "preoccupations": [
-      "competences",
-      "preparer-ia"
-    ],
-    "questions": [
-      "FORMATION-DATA",
-      "T",
-      "IA-RESPONSABLE"
-    ],
-    "schema": {
-      "type": "matrice",
-      "legende": "Des parcours adaptés aux métiers",
-      "blocs": [
-        {
-          "titre": "Direction",
-          "texte": "Usages, risques, coûts et rentabilité."
-        },
-        {
-          "titre": "Fonctions support",
-          "texte": "IA générative, bureautique et automatisation."
-        },
-        {
-          "titre": "Commerciaux",
-          "texte": "Lire les données du CRM, préparer un rendez-vous avec l’IA et vérifier les informations avant de les utiliser."
-        }
-      ]
-    },
-    "demonstration": "formation",
-    "sources": [
-      {
-        "titre": "Les cadres et l’IA : usages et compétences",
-        "organisme": "Apec",
-        "annee": 2026,
-        "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-et-l-ia-2026.html",
-        "consulte": "2026-12-20"
-      },
-      {
-        "titre": "Baromètre France Num 2025 : résultats de l’enquête qualitative",
-        "organisme": "France Num",
-        "annee": 2025,
-        "url": "https://www.francenum.gouv.fr/guides-et-conseils/strategie-numerique/comprendre-le-numerique/barometre-france-num-2025-resultats",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "13",
-    "type": "exemple",
-    "domaines": [
-      "M03",
-      "M04"
-    ],
-    "picto": "archives",
-    "titre": "Nous avons vingt ans d’archives papier. Comment pouvons-nous les exploiter ?",
-    "situation": "Des années de rapports d’intervention dorment dans des dossiers papier, alors qu’ils pourraient aider à repérer les pannes répétitives.",
-    "intervention": "Organiser la numérisation, reconnaître les caractères par OCR, extraire les champs et demander une vérification pour les valeurs incertaines.",
-    "livrable": "Un export structuré relié aux images originales et une file de vérification.",
-    "benefice": "Rendre les archives consultables et exploitables pour des analyses métier.",
-    "reprise": "Retrouver l’original, corriger une lecture et relancer un lot sans doublons.",
-    "verification": "Comparer un lot extrait à ses scans et contrôler les dates, montants et identifiants ambigus.",
-    "preoccupations": [
-      "archives-papier",
-      "donnees"
-    ],
-    "questions": [
-      "ARCHIVES"
-    ],
-    "schema": {
-      "type": "parcours",
-      "legende": "Des documents papier aux données réutilisables",
-      "blocs": [
-        {
-          "titre": "Document",
-          "texte": "Scanner et identifier le rapport d’origine."
-        },
-        {
-          "titre": "Extraction",
-          "texte": "Reconnaître le texte et repérer les champs attendus."
-        },
-        {
-          "titre": "Vérification",
-          "texte": "Confirmer une date ou une valeur dont la lecture est incertaine."
-        },
-        {
-          "titre": "Réutilisation",
-          "texte": "Exporter les valeurs avec un lien vers le scan."
-        }
-      ]
-    },
-    "sources": [
-      {
-        "titre": "Comment améliorer la gestion électronique des documents de sa TPE PME avec l’intelligence artificielle ?",
-        "organisme": "France Num",
-        "annee": 2026,
-        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/dematerialisation-des-documents/comment-ameliorer-la",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "segmentation-clients",
-    "type": "exemple",
-    "domaines": [
-      "M01",
-      "M04"
-    ],
-    "picto": "graphique",
-    "titre": "Connaissons-nous réellement les différents profils de nos clients ?",
-    "situation": "L’équipe commerciale reconnaît des profils comme les clients réguliers, les acheteurs ponctuels et les clients à réactiver. Elle souhaite retrouver ces profils dans l’ensemble du portefeuille à partir de l’historique d’achat.",
-    "intervention": "Définir les profils avec l’équipe et annoter un échantillon de clients. Entraîner un modèle de classification supervisée à partir de variables comme la fréquence des achats et la date du dernier achat, puis le tester sur des clients qu’il n’a pas vus.",
-    "livrable": "Un modèle de classification, les définitions des profils et un tableau des profils attribués, avec les cas qui demandent une vérification.",
-    "benefice": "Adapter les prises de contact aux comportements d’achat observés et examiner en priorité les profils incertains.",
-    "reprise": "Relire les profils proposés, corriger les exemples annotés et vérifier les résultats lorsque les habitudes d’achat évoluent.",
-    "verification": "Comparer les profils prédits à ceux attribués par l’équipe sur un échantillon mis de côté et examiner les profils que le modèle confond.",
-    "preoccupations": [
-      "segmenter-clients",
-      "donnees"
-    ],
-    "questions": [
-      "SEGMENTS"
-    ],
-    "schema": {
-      "type": "parcours",
-      "legende": "Attribuer un profil par apprentissage automatique",
-      "blocs": [
-        {
-          "titre": "Préparer les données",
-          "texte": "Rapprocher le nombre d’achats et la date du dernier achat."
-        },
-        {
-          "titre": "Apprendre sur des exemples",
-          "texte": "Utiliser les profils attribués par l’équipe pour entraîner le modèle."
-        },
-        {
-          "titre": "Proposer un profil",
-          "texte": "Appliquer le modèle aux clients dont le profil n’est pas encore défini."
-        },
-        {
-          "titre": "Vérifier la prédiction",
-          "texte": "Comparer les prédictions aux évaluations de l’équipe et relire les cas ambigus."
-        }
-      ]
-    },
-    "demonstration": "segments",
-    "sources": [
-      {
-        "titre": "Segmenter sa base client pour mieux convertir : guide du débutant",
-        "organisme": "France Num",
-        "annee": 2025,
-        "url": "https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/gestion-des-donnees-clients/segmenter-sa-base-client",
-        "consulte": "2026-12-20"
-      },
-      {
-        "titre": "Gestion commerciale et gestion des impayés : la CNIL publie deux nouveaux référentiels",
-        "organisme": "CNIL",
-        "annee": 2022,
-        "url": "https://www.cnil.fr/fr/gestion-commerciale-et-gestion-des-impayes-la-cnil-publie-deux-nouveaux-referentiels",
-        "consulte": "2026-12-20"
-      }
-    ]
-  },
-  {
-    "id": "application-metier",
-    "type": "exemple",
-    "domaines": [
-      "M01",
-      "M02",
-      "M04"
-    ],
-    "picto": "application",
-    "titre": "Aucun logiciel ne correspond à notre métier. Pouvons-nous développer notre propre application ?",
-    "situation": "Une société de location répartit réservations, contrats et maintenance entre plusieurs outils.",
-    "intervention": "Comparer les solutions du marché, formaliser le besoin, développer progressivement une application web et intégrer les outils qui restent utiles. Tester avec les personnes qui traitent les dossiers.",
-    "livrable": "Une application, un modèle de données et une documentation de prise en main.",
-    "benefice": "Centraliser les opérations et réduire les erreurs de planning.",
-    "reprise": "Gérer les règles métier, les droits et la reprise d’une évolution avec la documentation.",
-    "verification": "Tester un matériel à la fois réservé et en maintenance, depuis un poste et un téléphone.",
-    "preoccupations": [
-      "application",
-      "faisabilite"
-    ],
-    "questions": [
-      "G"
-    ],
-    "schema": {
-      "type": "matrice",
-      "legende": "Une application de location accessible en mobilité",
-      "blocs": [
-        {
-          "titre": "Réservations",
-          "texte": "Saisir les dates et vérifier la disponibilité."
-        },
-        {
-          "titre": "Contrats",
-          "texte": "Générer le document et suivre l’état des lieux."
-        },
-        {
-          "titre": "Maintenance",
-          "texte": "Rendre le matériel indisponible sur la période prévue."
-        },
-        {
-          "titre": "Décision",
-          "texte": "Examiner un conflit entre une réservation et une immobilisation."
-        }
-      ]
-    },
-    "sources": [
-      {
-        "titre": "Comment choisir le bon logiciel de gestion pour une TPE PME du bâtiment ?",
-        "organisme": "France Num",
-        "annee": 2026,
-        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/logiciels-de-gestion-de-lentreprise/comment-choisir-le",
-        "consulte": "2026-12-20"
-      }
-    ]
+    "miseEnAvant": true
   },
   {
     "id": "fiabilite-outils-ia",
@@ -943,12 +139,12 @@
     ],
     "picto": "conseil",
     "titre": "Nous avons développé nos outils avec l’IA. Sont-ils fiables et sécurisés ?",
-    "situation": "Une application interne fonctionne depuis plusieurs mois, mais son équipe ignore comment reprendre les calculs, les accès ou les données en cas d’incident.",
-    "intervention": "Vérifier les règles métier, les tests, les sauvegardes, les droits, la documentation et les versions utilisées. Préparer avec l’équipe des exercices de continuité.",
-    "livrable": "Un bilan de fiabilité, un plan de corrections et des procédures de sauvegarde et de reprise testables.",
-    "benefice": "Limiter les arrêts évitables et rendre l’outil plus facile à reprendre.",
-    "reprise": "Mettre à jour un test, gérer un accès et vérifier une restauration sur des données de test.",
-    "verification": "Rejouer un dossier, tester la restauration d’une copie et faire reprendre un changement par un collègue.",
+    "situation": "Un salarié a créé un outil de suivi des commandes avec l’IA. Les calculs n’ont pas été testés sur les annulations et personne n’a essayé de restaurer une sauvegarde.",
+    "intervention": "Examiner les règles métier, les droits d’accès, les sauvegardes et la documentation. Tester des cas métier, une restauration et une reprise par une autre personne.",
+    "livrable": "Un état de fiabilité, des tests sur les cas critiques et un plan de remise à niveau et de maintenance.",
+    "benefice": "Réduire le risque de rupture quand les outils ou les personnes changent.",
+    "reprise": "Rejouer les tests avant un changement, restaurer une sauvegarde vérifiée et transmettre les règles à un collègue.",
+    "verification": "Contrôler un calcul, vérifier les droits d’un compte et tester une restauration sur un environnement adapté.",
     "preoccupations": [
       "fiabiliser-ia",
       "outils"
@@ -990,6 +186,1119 @@
         "url": "https://www.francenum.gouv.fr/guides-et-conseils/strategie-numerique/comprendre-le-numerique/barometre-france-num-2025-resultats",
         "consulte": "2026-12-20"
       }
+    ],
+    "categoriePrincipale": "M04",
+    "themesMetier": [
+      "donnees",
+      "gestion",
+      "pilotage"
+    ],
+    "questionPrioritaire": "AUDIT-OUTIL",
+    "resume": "L’outil fonctionne au quotidien. L’équipe doit pouvoir le vérifier, le sauvegarder et le reprendre si son auteur s’absente.",
+    "formats": [
+      "Diagnostic",
+      "Atelier de travail",
+      "Accompagnement dans la durée"
+    ],
+    "miseEnAvant": true
+  },
+  {
+    "id": "18",
+    "type": "exemple",
+    "domaines": [
+      "M02",
+      "M04"
+    ],
+    "picto": "transmission",
+    "titre": "Comment conserver et transmettre notre savoir-faire grâce à l’IA ?",
+    "situation": "Un nouveau conseiller SAV reçoit une demande de prise en charge. Deux versions de la procédure circulent. Il appelle un collègue pour savoir si la règle récente s’applique à ce dossier.",
+    "intervention": "Recueillir les connaissances, documenter les exceptions et dater les procédures. Étudier un assistant documentaire RAG local qui retrouve les bons passages, leur version et leurs sources.",
+    "livrable": "Un référentiel, une procédure de mise à jour et, si pertinent, un assistant qui cite ses sources et signale les contradictions.",
+    "benefice": "Faciliter la prise de poste et réduire le temps passé à chercher une règle connue.",
+    "reprise": "Corriger un document, retirer une version périmée et faire vérifier une réponse lorsque les sources divergent.",
+    "verification": "Vérifier qu’un nouveau conseiller retrouve la procédure applicable, cite sa version et demande un avis lorsque les sources divergent.",
+    "preoccupations": [
+      "transmettre"
+    ],
+    "questions": [
+      "CONNAISSANCES",
+      "H",
+      "E"
+    ],
+    "schema": {
+      "type": "architecture",
+      "legende": "Architecture RAG hébergée dans l’entreprise",
+      "blocs": [
+        {
+          "titre": "Documents de l’entreprise",
+          "texte": "Les équipes valident les procédures, les exceptions et les retours d’expérience à partager."
+        },
+        {
+          "titre": "Index documentaire local",
+          "texte": "Les documents sont découpés en passages. Un modèle local les convertit en repères numériques pour les retrouver par leur sens. L’index conserve leur source et leur version."
+        },
+        {
+          "titre": "Question d’un collaborateur",
+          "texte": "« Comment traiter un retour standard ? »"
+        },
+        {
+          "titre": "Recherche documentaire",
+          "texte": "La recherche interroge l’index et sélectionne les passages pertinents auxquels le collaborateur a accès."
+        },
+        {
+          "titre": "Modèle de langage local (LLM)",
+          "texte": "Sur un serveur de l’entreprise, le modèle reçoit la question et les passages retenus, puis formule une réponse à partir de ces passages."
+        },
+        {
+          "titre": "Réponse avec sources",
+          "texte": "Le collaborateur ouvre les sources citées pour vérifier la réponse. Si les sources manquent ou se contredisent, l’assistant le signale."
+        }
+      ]
+    },
+    "demonstration": "connaissances",
+    "sources": [
+      {
+        "titre": "Intégrer l’IA : retours d’expériences et cas d’usages accessibles aux PME",
+        "organisme": "France Num",
+        "annee": 2026,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/comprendre-et-adopter-lia/integrer-lia-retours",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M02",
+    "themesMetier": [
+      "formation",
+      "commerce",
+      "donnees"
+    ],
+    "questionPrioritaire": "CONNAISSANCES",
+    "resume": "Une procédure existe, mais les bonnes exceptions restent dans la tête des collègues les plus expérimentés.",
+    "formats": [
+      "Atelier de travail",
+      "Prototype",
+      "Accompagnement collectif"
+    ],
+    "miseEnAvant": true
+  },
+  {
+    "id": "encaissements",
+    "type": "exemple",
+    "domaines": [
+      "M03",
+      "M04"
+    ],
+    "picto": "facture",
+    "titre": "Quand mes clients vont-ils réellement me payer ?",
+    "situation": "Une PME fictive prévoit d’encaisser 85 000 € ce mois-ci. Plusieurs clients règlent avec deux ou trois semaines de retard. Le dirigeant souhaite anticiper les tensions de trésorerie avant d’engager de nouvelles dépenses.",
+    "intervention": "Comparer une prévision par échéance, une estimation statistique simple et, si les historiques le permettent, un modèle prédictif sur des factures passées. Suivre séparément le retard probable et l’impayé confirmé.",
+    "livrable": "Une projection d’encaissements avec ses hypothèses, ses écarts et son mode de mise à jour.",
+    "benefice": "Mieux anticiper les périodes où des paiements pourraient être décalés.",
+    "reprise": "Comparer les dates prévues aux dates réelles, adapter les règles et examiner les factures à risque.",
+    "verification": "Mesurer l’erreur des méthodes sur les mêmes factures à partir de dates de paiement connues.",
+    "preoccupations": [
+      "prevoir-paiements"
+    ],
+    "questions": [
+      "PAIEMENTS"
+    ],
+    "schema": {
+      "type": "comparatif",
+      "legende": "Deux visions de la trésorerie",
+      "blocs": [
+        {
+          "titre": "Contractuelle",
+          "texte": "Le montant est attendu à l’échéance de la facture."
+        },
+        {
+          "titre": "Illustrative",
+          "texte": "Le montant est décalé selon le retard observé dans le scénario."
+        }
+      ]
+    },
+    "demonstration": "paiements",
+    "sources": [
+      {
+        "titre": "Rapport de l’Observatoire des délais de paiement 2024",
+        "organisme": "Banque de France",
+        "annee": 2025,
+        "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/rapport-de-lobservatoire-des-delais-de-paiement-2024",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "combines",
+    "themesMetier": [
+      "finance",
+      "commerce",
+      "pilotage"
+    ],
+    "questionPrioritaire": "PAIEMENTS",
+    "resume": "Les échéances de nos factures correspondent rarement aux dates auxquelles nous sommes payés.",
+    "formats": [
+      "Diagnostic",
+      "Prototype",
+      "Intégration"
+    ],
+    "miseEnAvant": true
+  },
+  {
+    "id": "14",
+    "type": "exemple",
+    "domaines": [
+      "M01",
+      "M02"
+    ],
+    "picto": "formation",
+    "titre": "Comment nos collaborateurs peuvent-ils utiliser l’IA et les données dans leur métier ?",
+    "situation": "Dans une PME, l’accueil veut mieux transmettre ses demandes, les commerciaux souhaitent préparer leurs rendez-vous et une agence doit corriger un tableau Power BI qui compte plusieurs interventions pour le même dossier.",
+    "intervention": "Concevoir un parcours à partir de tâches réelles et des outils du poste. Alterner exercices, mise en pratique accompagnée et prise en main autonome.",
+    "livrable": "Des supports, des exercices propres à chaque métier, un test en situation et un accompagnement après la formation.",
+    "benefice": "Acquérir des pratiques réutilisables dans le travail quotidien.",
+    "reprise": "Refaire un exercice en situation réelle, expliquer ses contrôles et transmettre la méthode à un collègue.",
+    "verification": "Faire réaliser une tâche réelle sans assistance, vérifier le résultat et construire la suite avec le salarié.",
+    "preoccupations": [
+      "competences",
+      "preparer-ia"
+    ],
+    "questions": [
+      "FORMATION-DATA",
+      "T",
+      "IA-RESPONSABLE"
+    ],
+    "schema": {
+      "type": "comparatif",
+      "legende": "À l’accueil téléphonique, du carnet au compte rendu",
+      "blocs": [
+        {
+          "titre": "Avant",
+          "texte": "Notes manuscrites, recherche dans plusieurs procédures et transmission par courriel."
+        },
+        {
+          "titre": "Après",
+          "texte": "Compte rendu structuré, procédure retrouvée et informations manquantes signalées. L’opérateur relit et choisit le service destinataire."
+        }
+      ]
+    },
+    "demonstration": "formation",
+    "sources": [
+      {
+        "titre": "Les cadres et l’IA : usages et compétences",
+        "organisme": "Apec",
+        "annee": 2026,
+        "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-et-l-ia-2026.html",
+        "consulte": "2026-12-20"
+      },
+      {
+        "titre": "Baromètre France Num 2025 : résultats de l’enquête qualitative",
+        "organisme": "France Num",
+        "annee": 2025,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/strategie-numerique/comprendre-le-numerique/barometre-france-num-2025-resultats",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M02",
+    "themesMetier": [
+      "formation",
+      "commerce",
+      "gestion",
+      "pilotage",
+      "donnees"
+    ],
+    "questionPrioritaire": "FORMATION-DATA",
+    "resume": "Une même formation répond rarement aux besoins de l’accueil, des commerciaux et de la direction.",
+    "formats": [
+      "Formation",
+      "Accompagnement individuel ou collectif"
+    ],
+    "illustrations": [
+      {
+        "type": "tableau",
+        "legende": "Commercial · vérifier la marge d’un devis fictif",
+        "colonnes": [
+          "Calcul",
+          "Résultat",
+          "Vérification"
+        ],
+        "lignes": [
+          [
+            "Coût de revient",
+            "8 000 € HT",
+            "Base commune aux deux calculs"
+          ],
+          [
+            "Proposition IA : 20 % du coût",
+            "9 600 € HT",
+            "1 600 € de marge, soit 16,7 % du prix de vente"
+          ],
+          [
+            "Règle métier : 20 % du prix de vente",
+            "10 000 € HT",
+            "8 000 € ÷ 0,80. Écart de 400 € sur le prix proposé"
+          ]
+        ],
+        "note": "Le taux de marge se calcule sur le coût. Le taux de marque se calcule sur le prix de vente."
+      },
+      {
+        "type": "tableau",
+        "legende": "Commercial · relire un engagement",
+        "colonnes": [
+          "Message du client",
+          "Brouillon de l’assistant",
+          "Contrôle avant envoi"
+        ],
+        "lignes": [
+          [
+            "« Nous souhaiterions idéalement une livraison le 15 avril. »",
+            "« Nous vous confirmons une livraison le 15 avril. »",
+            "Le 15 avril est souhaité. Vérifier la disponibilité avant de confirmer."
+          ]
+        ]
+      }
+    ],
+    "miseEnAvant": true
+  },
+  {
+    "id": "15",
+    "type": "exemple",
+    "domaines": [
+      "M01",
+      "M03"
+    ],
+    "picto": "calcul",
+    "titre": "Combien nous coûte réellement l’intelligence artificielle et que nous rapporte-t-elle ?",
+    "situation": "Une PME paie des licences à plusieurs services. Une équipe gagne du temps sur la rédaction, une autre consacre ce temps à corriger les résultats. La direction doit décider quelles licences renouveler.",
+    "intervention": "Comparer licences, consommation, maintenance et temps de contrôle. Mesurer le temps libéré à part, puis relever les dépenses effectivement évitées et les pertes évitées que l’entreprise peut documenter.",
+    "livrable": "Un tableau de suivi et des scénarios comparables, avec leurs hypothèses.",
+    "benefice": "Choisir les usages à maintenir et les dépenses à réexaminer.",
+    "reprise": "Mettre à jour les volumes, tarifs et temps de contrôle avant un renouvellement.",
+    "verification": "Rapprocher le suivi des factures et vérifier séparément les économies et les pertes évitées.",
+    "preoccupations": [
+      "couts-ia",
+      "preparer-ia"
+    ],
+    "questions": [
+      "RENTABILITE"
+    ],
+    "schema": {
+      "type": "tableau",
+      "legende": "Trois scénarios à comparer",
+      "colonnes": [
+        "Scénario",
+        "Coûts à suivre",
+        "Ce qu’il faut vérifier"
+      ],
+      "lignes": [
+        [
+          "Outils déjà en place",
+          "Temps de travail et coûts existants",
+          "Qualité et temps complet sur une tâche"
+        ],
+        [
+          "Abonnement",
+          "Licences, maintenance et contrôle",
+          "Fréquence d’usage, temps libéré et dépenses supprimées"
+        ],
+        [
+          "Facturation à l’usage",
+          "Consommation, maintenance et contrôle",
+          "Variation des volumes et pertes évitées documentées"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Microsoft 365 Copilot Experiment: Cross-Government Findings Report",
+        "organisme": "Government Digital Service",
+        "annee": 2025,
+        "url": "https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M01",
+    "themesMetier": [
+      "pilotage",
+      "finance"
+    ],
+    "questionPrioritaire": "RENTABILITE",
+    "resume": "Les factures sont faciles à retrouver. Le coût des contrôles et les économies réelles le sont moins.",
+    "formats": [
+      "Diagnostic",
+      "Atelier de travail"
+    ]
+  },
+  {
+    "id": "organisation-equipe",
+    "type": "exemple",
+    "domaines": [
+      "M01",
+      "M02",
+      "M03"
+    ],
+    "picto": "equipe",
+    "titre": "Notre équipe passe de dix à neuf salariés. Pouvons-nous maintenir l’activité dans de bonnes conditions ?",
+    "situation": "Dans un service technique, la personne qui prépare le planning part. Certains ajustements nécessitent sa connaissance du terrain et personne ne sait encore qui peut les reprendre lors des absences.",
+    "intervention": "Cartographier la charge avec l’équipe, distinguer les tâches vitales des ressaisies, tester un relais et revoir l’organisation. Le diagnostic peut conduire à recruter.",
+    "livrable": "Une carte des activités, une comparaison de charge et un plan de transition.",
+    "benefice": "Préserver les délais, la qualité du service et les conditions de travail.",
+    "reprise": "Mettre à jour les périodes de pointe et vérifier la couverture des compétences.",
+    "verification": "Comparer les délais, la charge réellement reprise et les retours des salariés pendant l’essai.",
+    "preoccupations": [
+      "reorganisation",
+      "competences"
+    ],
+    "questions": [
+      "CHARGE"
+    ],
+    "schema": {
+      "type": "comparatif",
+      "legende": "Avant et après un départ",
+      "blocs": [
+        {
+          "titre": "Avant le départ",
+          "texte": "Une personne assure le planning, les ajustements urgents et la mise à jour des tableaux."
+        },
+        {
+          "titre": "Organisation à tester",
+          "texte": "Documenter les arbitrages, répartir les tâches, former un relais et mesurer la charge restante. Examiner un recrutement si la capacité manque."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Prendre en compte la QVCT dans un projet numérique : témoignages",
+        "organisme": "Anact",
+        "annee": 2024,
+        "url": "https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "combines",
+    "themesMetier": [
+      "operations",
+      "formation",
+      "pilotage"
+    ],
+    "questionPrioritaire": "CHARGE",
+    "resume": "Un départ nous oblige à revoir la charge, les priorités et les relais dans l’équipe.",
+    "formats": [
+      "Diagnostic",
+      "Accompagnement collectif"
+    ]
+  },
+  {
+    "id": "08",
+    "type": "exemple",
+    "domaines": [
+      "M02"
+    ],
+    "picto": "equipe",
+    "titre": "Mon métier évolue avec l’IA. Comment adapter mes pratiques et mes compétences ?",
+    "situation": "Dans un service administratif, un assistant prépare la première lecture des dossiers. La personne qui les traite doit désormais repérer les pièces manquantes et expliquer les exceptions à ses collègues.",
+    "intervention": "Observer le travail, identifier les savoir-faire à préserver et bâtir des exercices qui reprennent les situations du poste.",
+    "livrable": "Un plan de progression, des exercices métier et une grille de contrôle.",
+    "benefice": "Rester autonome lorsque la répartition des tâches change.",
+    "reprise": "Former un collègue à partir d’un cas réel et ajuster la grille lorsqu’une nouvelle exception apparaît.",
+    "verification": "Vérifier l’autonomie du salarié en situation réelle, y compris face à une exception.",
+    "preoccupations": [
+      "evolution-metier",
+      "competences"
+    ],
+    "questions": [
+      "J",
+      "K"
+    ],
+    "schema": {
+      "type": "comparatif",
+      "legende": "Le poste avant et après l’introduction d’une assistance",
+      "blocs": [
+        {
+          "titre": "Avant",
+          "texte": "Préparer le dossier, rédiger et vérifier le contenu."
+        },
+        {
+          "titre": "Après",
+          "texte": "Relire le brouillon, contrôler les sources, traiter les exceptions et décider de l’envoi."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Les cadres et l’IA : usages et compétences",
+        "organisme": "Apec",
+        "annee": 2026,
+        "url": "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/les-cadres-et-l-ia-2026.html",
+        "consulte": "2026-12-20"
+      },
+      {
+        "titre": "Prendre en compte la QVCT dans un projet numérique : témoignages",
+        "organisme": "Anact",
+        "annee": 2024,
+        "url": "https://www.anact.fr/prendre-en-compte-la-qvct-dans-un-projet-numerique-temoignages",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M02",
+    "themesMetier": [
+      "formation",
+      "gestion"
+    ],
+    "questionPrioritaire": "J",
+    "resume": "Je sais utiliser un assistant. Je veux savoir quelles décisions et quels contrôles relèvent encore de mon poste.",
+    "formats": [
+      "Formation",
+      "Accompagnement individuel"
+    ]
+  },
+  {
+    "id": "04",
+    "type": "exemple",
+    "domaines": [
+      "M03",
+      "M04"
+    ],
+    "picto": "tableaux",
+    "titre": "Puis-je interroger plusieurs fichiers Excel en français ?",
+    "situation": "La direction veut connaître la marge de la commande 4587. Les ventes, les achats et le transport sont tenus dans des classeurs distincts. Le transport est commun à plusieurs articles.",
+    "intervention": "Un assistant local retrouve les lignes pertinentes selon les droits d’accès et appelle une fonction de calcul vérifiée. Le transport est compté une seule fois pour la commande.",
+    "livrable": "Une interface de questions, les fonctions de calcul, les références aux lignes sources et des tests de rapprochement.",
+    "benefice": "Accéder à une réponse chiffrée que l’équipe peut vérifier.",
+    "reprise": "Retrouver les lignes d’origine, expliquer le calcul et corriger une règle si elle change.",
+    "verification": "Recalculer la marge sur une commande comportant plusieurs lignes et un seul transport.",
+    "preoccupations": [
+      "interroger-donnees",
+      "donnees"
+    ],
+    "questions": [
+      "INTERROGER",
+      "N"
+    ],
+    "schema": {
+      "type": "tableau",
+      "legende": "« Quelle est la marge de la commande 4587 ? »",
+      "colonnes": [
+        "Donnée",
+        "Source fictive",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Ventes",
+          "Ventes.xlsx · lignes 12 à 14",
+          "12 000 €"
+        ],
+        [
+          "Achats",
+          "Achats.xlsx · lignes 20 à 22",
+          "8 000 €"
+        ],
+        [
+          "Transport",
+          "Transport.xlsx · ligne 9, une fois par commande",
+          "600 €"
+        ],
+        [
+          "Marge après transport",
+          "12 000 € − 8 000 € − 600 €",
+          "3 400 €"
+        ]
+      ]
+    },
+    "demonstration": "donnees",
+    "sources": [
+      {
+        "titre": "Piloter sa TPE / PME avec les données : quel type de solution choisir ?",
+        "organisme": "France Num",
+        "annee": 2022,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/piloter-sa-tpe",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M04",
+    "themesMetier": [
+      "donnees",
+      "finance",
+      "pilotage"
+    ],
+    "questionPrioritaire": "INTERROGER",
+    "resume": "Pour connaître la marge d’une commande, nous ouvrons trois classeurs et rapprochons les lignes à la main.",
+    "formats": [
+      "Étude de faisabilité",
+      "Prototype",
+      "Développement"
+    ]
+  },
+  {
+    "id": "07",
+    "type": "exemple",
+    "domaines": [
+      "M01",
+      "M03",
+      "M04"
+    ],
+    "picto": "recherche",
+    "titre": "Comment mieux qualifier mes prospects avant de les contacter ?",
+    "situation": "Une société de services reçoit des demandes dont le nom commercial ne correspond pas à la raison sociale. L’équipe doit confirmer l’entreprise, comprendre son activité et vérifier si l’offre répond à son besoin.",
+    "intervention": "Étudier un agent IA qui rapproche les fiches, consulte les sources autorisées et signale les écarts. Il peut retrouver le SIREN, l’activité, l’implantation, l’effectif et les comptes publics lorsqu’ils sont disponibles, puis les rapprocher des échanges du CRM.",
+    "livrable": "Une fiche enrichie avec les sources, dates, incertitudes et points à vérifier avant toute prise de contact.",
+    "benefice": "Préparer les échanges en s’appuyant sur des informations mieux vérifiées.",
+    "reprise": "Corriger un rapprochement et décider s’il faut contacter le prospect ou demander une précision.",
+    "verification": "Vérifier le lien entre la fiche, l’entreprise et ses sources. Le commercial décide de la suite.",
+    "preoccupations": [
+      "qualifier-prospects"
+    ],
+    "questions": [
+      "U"
+    ],
+    "schema": {
+      "type": "comparatif",
+      "legende": "Fiche prospect avant et après enrichissement",
+      "blocs": [
+        {
+          "titre": "Avant",
+          "texte": "Atelier Horizon · Demande reçue sur le site. Raison sociale et implantation à confirmer."
+        },
+        {
+          "titre": "Après",
+          "texte": "Activité et implantation rapprochées du registre, historique CRM joint. Effectif à confirmer, comptes publics indisponibles. Sources et dates affichées."
+        }
+      ]
+    },
+    "demonstration": "prospects",
+    "sources": [
+      {
+        "titre": "Gestion commerciale et gestion des impayés : la CNIL publie deux nouveaux référentiels",
+        "organisme": "CNIL",
+        "annee": 2022,
+        "url": "https://www.cnil.fr/fr/gestion-commerciale-et-gestion-des-impayes-la-cnil-publie-deux-nouveaux-referentiels",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M03",
+    "themesMetier": [
+      "commerce",
+      "donnees"
+    ],
+    "questionPrioritaire": "U",
+    "resume": "Les fiches CRM sont incomplètes et le commercial passe d’un registre à l’autre pour préparer un rendez-vous.",
+    "formats": [
+      "Atelier de travail",
+      "Prototype",
+      "Intégration"
+    ]
+  },
+  {
+    "id": "tri-mails",
+    "type": "exemple",
+    "domaines": [
+      "M03",
+      "M04"
+    ],
+    "picto": "dialogue",
+    "titre": "Comment traiter nos courriels sans laisser passer les demandes urgentes ?",
+    "situation": "Un distributeur reçoit une commande de 48 articles. Un second courriel ramène la quantité à 36 en joignant encore le premier bon de commande. Les deux messages arrivent dans une boîte partagée.",
+    "intervention": "Lire les pièces jointes, relever les références et les corrections, rapprocher les messages, puis proposer un service destinataire et un brouillon de réponse. Soumettre les contradictions au gestionnaire.",
+    "livrable": "Un flux de traitement avec boîte de suivi, règles de rapprochement et procédure de traitement des exceptions.",
+    "benefice": "Limiter les doubles saisies et retrouver plus vite les demandes importantes.",
+    "reprise": "Ajuster les règles d’orientation et vérifier les demandes ambiguës.",
+    "verification": "Sur les deux messages fictifs, confirmer qu’une seule commande de 36 articles est enregistrée après validation.",
+    "preoccupations": [
+      "traiter-mails",
+      "processus"
+    ],
+    "questions": [
+      "TRI-MAILS",
+      "D"
+    ],
+    "schema": {
+      "type": "tableau",
+      "legende": "Une commande corrigée par mail",
+      "colonnes": [
+        "Message",
+        "Texte ou pièce jointe",
+        "Traitement proposé"
+      ],
+      "lignes": [
+        [
+          "Premier courriel",
+          "Bon de commande : 48 articles",
+          "Créer un dossier de commande en attente"
+        ],
+        [
+          "Second courriel",
+          "« Merci de ramener la quantité à 36. » Même pièce jointe : 48",
+          "Rapprocher du premier message et signaler l’écart"
+        ],
+        [
+          "Décision du gestionnaire",
+          "Correction confirmée : 36 articles",
+          "Enregistrer une seule commande"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Référentiel annuel 2026",
+        "organisme": "Observatoire de l’infobésité et de la collaboration numérique",
+        "annee": 2026,
+        "url": "https://www.infobesite.org/referentiel-annuel",
+        "consulte": "2026-12-20"
+      },
+      {
+        "titre": "L’automatisation : une solution indispensable pour gagner du temps et mieux gérer sa TPE PME",
+        "organisme": "France Num",
+        "annee": 2025,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/numerisation-des-processus/lautomatisation-une-solution",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M03",
+    "themesMetier": [
+      "commerce",
+      "gestion",
+      "operations"
+    ],
+    "questionPrioritaire": "TRI-MAILS",
+    "resume": "Deux messages sur la même commande peuvent aboutir à deux enregistrements ou à une demande oubliée.",
+    "formats": [
+      "Atelier de travail",
+      "Prototype",
+      "Intégration"
+    ]
+  },
+  {
+    "id": "20",
+    "type": "exemple",
+    "domaines": [
+      "M01",
+      "M02",
+      "M04"
+    ],
+    "picto": "application",
+    "titre": "Pouvons-nous transformer notre expertise en un service numérique ?",
+    "situation": "Un cabinet souhaite commercialiser un diagnostic personnalisé. Il dispose d’un questionnaire et de recommandations types, mais les réponses incomplètes exigent souvent un entretien.",
+    "intervention": "Formaliser la méthode, tester un questionnaire intelligent et étudier un agent IA qui approfondit des réponses, signale les informations manquantes et prépare une synthèse. Le consultant maîtrise les règles et les recommandations.",
+    "livrable": "Un prototype du parcours, une grille de synthèse et des critères de validation du service.",
+    "benefice": "Tester le service auprès de futurs utilisateurs avant d’investir dans son développement.",
+    "reprise": "Modifier le questionnaire, changer les règles et vérifier ce qui nécessite un entretien.",
+    "verification": "Vérifier qu’un dossier incomplet reste identifiable, et que le consultant peut justifier et modifier la recommandation.",
+    "preoccupations": [
+      "developper-activite",
+      "faisabilite"
+    ],
+    "questions": [
+      "Q"
+    ],
+    "schema": {
+      "type": "parcours",
+      "legende": "Un diagnostic qui reste sous la maîtrise du consultant",
+      "blocs": [
+        {
+          "titre": "Questionnaire",
+          "texte": "Le visiteur décrit sa situation et indique ses priorités."
+        },
+        {
+          "titre": "Agent IA",
+          "texte": "Il demande une précision si nécessaire et prépare une synthèse."
+        },
+        {
+          "titre": "Consultant",
+          "texte": "Il valide la méthode, ajuste les recommandations et décide si un échange est nécessaire."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Intégrer l’IA : retours d’expériences et cas d’usages accessibles aux PME",
+        "organisme": "France Num",
+        "annee": 2026,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/comprendre-et-adopter-lia/integrer-lia-retours",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "combines",
+    "themesMetier": [
+      "pilotage",
+      "commerce",
+      "donnees"
+    ],
+    "questionPrioritaire": "Q",
+    "resume": "Notre méthode de diagnostic est éprouvée. Nous voulons vérifier si une partie peut être proposée en ligne.",
+    "formats": [
+      "Étude de faisabilité",
+      "Prototype"
+    ]
+  },
+  {
+    "id": "17",
+    "type": "exemple",
+    "domaines": [
+      "M03",
+      "M04"
+    ],
+    "picto": "graphique",
+    "titre": "Pourquoi nos services n’obtiennent-ils pas les mêmes chiffres ?",
+    "situation": "Les commerciaux suivent la date de commande, la comptabilité la date de facturation et la direction la date d’encaissement. Une même vente peut apparaître dans trois mois différents.",
+    "intervention": "Définir les indicateurs métier, modéliser les relations entre commandes, factures et paiements, puis structurer une base avec les contrôles de qualité. Connecter les outils décisionnels à ces définitions.",
+    "livrable": "Une architecture de données documentée, une base consolidée et un dictionnaire des indicateurs.",
+    "benefice": "Comparer les résultats sur des définitions et des dates partagées.",
+    "reprise": "Expliquer un écart, remonter de l’indicateur à la donnée et corriger une règle de rapprochement.",
+    "verification": "Suivre une vente de la commande à l’encaissement et relier chaque montant à la bonne période.",
+    "preoccupations": [
+      "donnees"
+    ],
+    "questions": [
+      "N",
+      "INTEROPERABILITE"
+    ],
+    "schema": {
+      "type": "tableau",
+      "legende": "Une vente, trois dates qui répondent à trois questions",
+      "colonnes": [
+        "Événement fictif",
+        "Date",
+        "Indicateur"
+      ],
+      "lignes": [
+        [
+          "Commande enregistrée",
+          "28 février",
+          "Commandes de février"
+        ],
+        [
+          "Facture émise",
+          "3 mars",
+          "Montant facturé en mars"
+        ],
+        [
+          "Paiement reçu",
+          "5 avril",
+          "Encaissements d’avril"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Améliorer la gestion de sa TPE PME avec ses données : comment faire ?",
+        "organisme": "France Num",
+        "annee": 2022,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/ameliorer-la",
+        "consulte": "2026-12-20"
+      },
+      {
+        "titre": "Chiffre d’affaires : définition",
+        "organisme": "Insee",
+        "annee": 2021,
+        "url": "https://www.insee.fr/fr/metadonnees/definition/c1703",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M03",
+    "themesMetier": [
+      "donnees",
+      "finance",
+      "pilotage"
+    ],
+    "questionPrioritaire": "N",
+    "resume": "Les ventes, la comptabilité et la direction parlent du même mois, avec des totaux différents.",
+    "formats": [
+      "Diagnostic",
+      "Intégration"
+    ]
+  },
+  {
+    "id": "16",
+    "type": "exemple",
+    "domaines": [
+      "M02",
+      "M03",
+      "M04"
+    ],
+    "picto": "tableaux",
+    "titre": "Notre fichier Excel est devenu un logiciel métier. Comment le faire évoluer ?",
+    "situation": "Les chefs de site doivent modifier la date et le statut d’une intervention. Le classeur contient aussi des coûts, des formules et des colonnes sensibles inutiles pour eux.",
+    "intervention": "Cartographier les formules et les droits. Comparer un formulaire VBA lorsque le classeur suffit et une interface web mobile qui expose seulement les données et actions nécessaires.",
+    "livrable": "Un classeur fiabilisé ou un écran de saisie simple, avec les règles, les droits et la reprise documentés.",
+    "benefice": "Réduire les erreurs de saisie tout en gardant les calculs compréhensibles.",
+    "reprise": "Modifier une intervention depuis le terrain, corriger une règle et identifier les informations réservées.",
+    "verification": "Vérifier sur téléphone qu’un chef de site peut changer la date et le statut sans accéder aux coûts ni aux formules.",
+    "preoccupations": [
+      "outils",
+      "processus"
+    ],
+    "questions": [
+      "O",
+      "F",
+      "EVOLUTION-OUTILS"
+    ],
+    "schema": {
+      "type": "tableau",
+      "legende": "Le classeur de planning et l’écran du chef de site",
+      "colonnes": [
+        "Dans le classeur",
+        "Sur le téléphone"
+      ],
+      "lignes": [
+        [
+          "Intervention INT-042, client, coût et taux de déplacement",
+          "Intervention INT-042 · Site Nord"
+        ],
+        [
+          "Date prévue parmi les colonnes du classeur",
+          "Date d’intervention [ 16/04 ]"
+        ],
+        [
+          "Codes d’état et formules de consolidation",
+          "Statut [ Planifiée ]"
+        ],
+        [
+          "Recalcul du planning et des coûts",
+          "Action disponible : enregistrer la date et le statut"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Updated: 20 Principles for Good Spreadsheet Practice",
+        "organisme": "ICAEW",
+        "annee": 2024,
+        "url": "https://www.icaew.com/insights/viewpoints-on-the-news/2024/may-2024/updated-20-principles-for-good-spreadsheet-practice",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M04",
+    "themesMetier": [
+      "operations",
+      "donnees",
+      "gestion"
+    ],
+    "questionPrioritaire": "F",
+    "resume": "Un classeur concentre les règles du service. Sur le terrain, les équipes ont besoin de modifier deux champs seulement.",
+    "formats": [
+      "Étude de faisabilité",
+      "Prototype",
+      "Développement"
+    ]
+  },
+  {
+    "id": "13",
+    "type": "exemple",
+    "domaines": [
+      "M03",
+      "M04"
+    ],
+    "picto": "archives",
+    "titre": "Nous avons vingt ans d’archives papier. Comment pouvons-nous les exploiter ?",
+    "situation": "Un responsable maintenance recherche les interventions sur une pompe. Les dossiers papier mélangent des formulaires d’époques différentes et des dates parfois difficiles à lire.",
+    "intervention": "Numériser un lot, utiliser la reconnaissance de caractères (OCR), extraire les champs utiles et faire vérifier les valeurs douteuses. Conserver un lien entre données et scans.",
+    "livrable": "Un export structuré relié aux images originales et une file de vérification.",
+    "benefice": "Réutiliser les anciens rapports pour examiner les anomalies récurrentes.",
+    "reprise": "Retrouver le scan, corriger un champ et relancer un lot sans doublons.",
+    "verification": "Comparer les champs extraits aux scans, notamment les dates, références et annotations.",
+    "preoccupations": [
+      "archives-papier",
+      "donnees"
+    ],
+    "questions": [
+      "ARCHIVES"
+    ],
+    "schema": {
+      "type": "tableau",
+      "legende": "D’un rapport papier au dossier consultable",
+      "colonnes": [
+        "Extrait fictif du document",
+        "Donnée extraite",
+        "Contrôle"
+      ],
+      "lignes": [
+        [
+          "« Intervention n° 1084 · Pompe P-03 »",
+          "Rapport 1084 ; équipement P-03",
+          "Lien vers le scan"
+        ],
+        [
+          "Date manuscrite « 18/0?/2012 »",
+          "Date incomplète",
+          "À confirmer sur l’original"
+        ],
+        [
+          "« Joint remplacé »",
+          "Action : remplacement du joint",
+          "Recherche possible par action"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Comment améliorer la gestion électronique des documents de sa TPE PME avec l’intelligence artificielle ?",
+        "organisme": "France Num",
+        "annee": 2026,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/dematerialisation-des-documents/comment-ameliorer-la",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M03",
+    "themesMetier": [
+      "gestion",
+      "operations",
+      "donnees"
+    ],
+    "questionPrioritaire": "ARCHIVES",
+    "resume": "Les anciens rapports sont rangés par année. Il faut ouvrir plusieurs classeurs pour retrouver une panne récurrente.",
+    "formats": [
+      "Diagnostic",
+      "Prototype",
+      "Intégration"
+    ]
+  },
+  {
+    "id": "segmentation-clients",
+    "type": "exemple",
+    "domaines": [
+      "M01",
+      "M04"
+    ],
+    "picto": "graphique",
+    "titre": "Connaissons-nous réellement les différents profils de nos clients ?",
+    "situation": "Une équipe commerciale veut repérer les clients à fidéliser, ceux dont l’activité diminue et les différents niveaux de rentabilité de son portefeuille.",
+    "intervention": "Explorer les habitudes d’achat pour faire émerger des groupes. Tester d’abord des règles métier simples. Si les profils sont déjà définis et des exemples annotés disponibles, évaluer un modèle de classification supervisée.",
+    "livrable": "Des profils documentés, un tableau de suivi et, si utile, un modèle testé pour attribuer les profils déjà définis.",
+    "benefice": "Adapter les campagnes, identifier les clients à fidéliser et mieux lire la rentabilité du portefeuille.",
+    "reprise": "Revoir les clients dont le comportement évolue et ajuster les règles ou les exemples.",
+    "verification": "Comparer les profils proposés à ceux attribués par l’équipe sur un lot séparé et vérifier les confusions avant d’agir.",
+    "preoccupations": [
+      "segmenter-clients",
+      "donnees"
+    ],
+    "questions": [
+      "SEGMENTS"
+    ],
+    "schema": {
+      "type": "parcours",
+      "legende": "Des comportements d’achat aux profils clients",
+      "blocs": [
+        {
+          "titre": "Préparer les données",
+          "texte": "Rapprocher le nombre d’achats et la date du dernier achat."
+        },
+        {
+          "titre": "Apprendre sur des exemples",
+          "texte": "Utiliser les profils attribués par l’équipe pour entraîner le modèle."
+        },
+        {
+          "titre": "Proposer un profil",
+          "texte": "Appliquer le modèle aux clients dont le profil n’est pas encore défini."
+        },
+        {
+          "titre": "Vérifier la prédiction",
+          "texte": "Comparer les prédictions aux évaluations de l’équipe et relire les cas ambigus."
+        }
+      ]
+    },
+    "demonstration": "segments",
+    "sources": [
+      {
+        "titre": "Segmenter sa base client pour mieux convertir : guide du débutant",
+        "organisme": "France Num",
+        "annee": 2025,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/gestion-des-donnees-clients/segmenter-sa-base-client",
+        "consulte": "2026-12-20"
+      },
+      {
+        "titre": "Gestion commerciale et gestion des impayés : la CNIL publie deux nouveaux référentiels",
+        "organisme": "CNIL",
+        "annee": 2022,
+        "url": "https://www.cnil.fr/fr/gestion-commerciale-et-gestion-des-impayes-la-cnil-publie-deux-nouveaux-referentiels",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M04",
+    "themesMetier": [
+      "commerce",
+      "donnees",
+      "pilotage"
+    ],
+    "questionPrioritaire": "SEGMENTS",
+    "resume": "Certains clients achètent moins souvent, d’autres reviennent régulièrement. Nos campagnes leur envoient pourtant le même message.",
+    "formats": [
+      "Diagnostic",
+      "Atelier de travail",
+      "Prototype"
+    ]
+  },
+  {
+    "id": "application-metier",
+    "type": "exemple",
+    "domaines": [
+      "M01",
+      "M02",
+      "M04"
+    ],
+    "picto": "application",
+    "titre": "Aucun logiciel ne correspond à notre métier. Pouvons-nous développer notre propre application ?",
+    "situation": "Dans une société de location, l’agence réserve une nacelle pendant que l’atelier la bloque pour entretien. Le technicien doit retrouver le contrat et saisir un état des lieux depuis son téléphone.",
+    "intervention": "Examiner les logiciels existants, puis concevoir si nécessaire une application de réservation, de disponibilité, de contrats et de maintenance. Définir les droits par rôle et les échanges avec la facturation existante.",
+    "livrable": "Une application utilisable sur téléphone, un modèle de données, les intégrations nécessaires et une documentation de prise en main.",
+    "benefice": "Éviter des réservations incompatibles et retrouver les informations au bon endroit.",
+    "reprise": "Gérer les rôles, documenter les règles de réservation et reprendre une évolution avec le dossier technique.",
+    "verification": "Tester une réservation pendant une maintenance et un retour de matériel depuis un téléphone.",
+    "preoccupations": [
+      "application",
+      "faisabilite"
+    ],
+    "questions": [
+      "G"
+    ],
+    "schema": {
+      "type": "tableau",
+      "legende": "Aperçu fictif · Réservation R-138",
+      "colonnes": [
+        "Écran",
+        "Information",
+        "Action ou droit"
+      ],
+      "lignes": [
+        [
+          "Disponibilité",
+          "Nacelle N-08 · maintenance du 12 au 14 mai",
+          "Proposer N-12 à la réservation"
+        ],
+        [
+          "Contrat",
+          "R-138 · départ le 13 mai à 9 h",
+          "Agence : préparer le contrat"
+        ],
+        [
+          "État des lieux",
+          "Retour prévu le 16 mai",
+          "Technicien : saisir un état des lieux sur smartphone"
+        ],
+        [
+          "Facturation",
+          "Contrat validé",
+          "Transmettre au logiciel de facturation"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "titre": "En Haute-Loire, une PME du BTP facilite la participation des salariés avec le numérique et gagne en performance",
+        "organisme": "France Num",
+        "annee": 2026,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/gestion-des-ressources-humaines/qualite-de-vie-au-travail/en-haute-loire-une-pme",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "M04",
+    "themesMetier": [
+      "operations",
+      "commerce",
+      "donnees"
+    ],
+    "questionPrioritaire": "G",
+    "resume": "Les réservations, les contrats et la maintenance de notre matériel se trouvent dans des outils différents.",
+    "formats": [
+      "Étude de faisabilité",
+      "Développement",
+      "Intégration"
     ]
   },
   {
@@ -1002,13 +1311,13 @@
       "M04"
     ],
     "picto": "calcul",
-    "titre": "Seules deux personnes savent établir nos devis complexes. Comment automatiser sans perdre leur savoir-faire ?",
-    "situation": "Deux experts chiffrent les prestations et connaissent des règles et exceptions que l’équipe ne peut pas toujours retrouver.",
-    "intervention": "Recueillir les règles, structurer les historiques, automatiser les calculs déterministes et rechercher les justifications documentaires avant la validation métier.",
-    "livrable": "Un référentiel transmissible et, selon les cycles, des fichiers fiabilisés, une application et un assistant documentaire.",
-    "benefice": "Accélérer le chiffrage et permettre à un collègue de reprendre un devis courant.",
-    "reprise": "Retracer les montants, vérifier les sources et mettre à jour les règles après validation.",
-    "verification": "Faire expliquer un montant issu du calcul et rejouer un dossier avec une exception documentée.",
+    "titre": "Comment automatiser nos devis sans perdre le savoir-faire de l’équipe ?",
+    "situation": "Dans une PME industrielle, les prix et temps de montage dépendent de classeurs, de devis passés et de conditions de chantier que seuls deux collaborateurs savent repérer.",
+    "intervention": "Recueillir les règles et exceptions, automatiser les calculs selon les règles de l’entreprise et retrouver la documentation avec un assistant. Confier les cas particuliers et la validation finale à l’expert. Former un relais.",
+    "livrable": "Un référentiel métier, des calculs testés, une application et un parcours de transmission.",
+    "benefice": "Accélérer le chiffrage tout en conservant la capacité de comprendre et transmettre le métier.",
+    "reprise": "Vérifier l’origine d’un prix, réviser une règle, documenter une exception et former un nouveau collègue.",
+    "verification": "Confier un devis complexe à un collègue et lui demander de justifier les calculs, les sources et les exceptions.",
     "preoccupations": [
       "devis-complexes",
       "transmettre",
@@ -1020,23 +1329,23 @@
     ],
     "schema": {
       "type": "branches",
-      "legende": "Expertise métier et validation humaine",
+      "legende": "Automatiser sans perdre le savoir-faire",
       "blocs": [
         {
-          "titre": "Demande de devis",
-          "texte": "Rassembler les données et le besoin du client."
+          "titre": "Savoir-faire de départ",
+          "texte": "Tarifs, temps de fabrication, contraintes de chantier et exceptions recueillies auprès des experts."
         },
         {
-          "titre": "Calculs et tarifs",
-          "texte": "Appliquer les règles financières documentées."
+          "titre": "Calculer",
+          "texte": "Le moteur applique des règles métier explicites et vérifiées."
         },
         {
-          "titre": "Recherche documentaire",
-          "texte": "Retrouver les cas similaires et leurs sources."
+          "titre": "Rechercher et expliquer",
+          "texte": "L’assistant retrouve les passages utiles et cite les sources. L’équipe documente les exceptions."
         },
         {
-          "titre": "Validation métier",
-          "texte": "Vérifier la proposition, transmettre les règles et traiter les exceptions."
+          "titre": "Valider et transmettre",
+          "texte": "L’expert tranche les cas particuliers et valide le devis. Le relais peut justifier la décision."
         }
       ]
     },
@@ -1048,12 +1357,308 @@
         "annee": 2024,
         "url": "https://www.icaew.com/insights/viewpoints-on-the-news/2024/may-2024/updated-20-principles-for-good-spreadsheet-practice",
         "consulte": "2026-12-20"
+      }
+    ],
+    "categoriePrincipale": "combines",
+    "themesMetier": [
+      "operations",
+      "commerce",
+      "formation",
+      "donnees"
+    ],
+    "questionPrioritaire": "DEVIS",
+    "resume": "Deux personnes savent établir les devis complexes. Leurs règles et exceptions doivent rester compréhensibles.",
+    "formats": [
+      "Diagnostic",
+      "Formation",
+      "Développement",
+      "Accompagnement dans la durée"
+    ],
+    "illustrations": [
+      {
+        "type": "tableau",
+        "legende": "ProdConnect · Alerte d’atelier, exemple fictif",
+        "colonnes": [
+          "Étape",
+          "Information ou décision"
+        ],
+        "lignes": [
+          [
+            "Collecter et centraliser",
+            "Rassembler les relevés de la machine, les observations opérateur et le journal d’intervention."
+          ],
+          [
+            "Signaler et visualiser",
+            "Appliquer une règle d’alerte documentée. Afficher la mesure, son heure, son évolution et sa disponibilité."
+          ],
+          [
+            "Décider",
+            "Le responsable d’atelier examine l’alerte et choisit selon la procédure applicable de contrôler la machine, de demander une mesure ou de planifier une intervention."
+          ],
+          [
+            "Former les opérateurs",
+            "Lire l’indicateur, consigner une observation et identifier le responsable à prévenir."
+          ]
+        ],
+        "note": "L’illustration aide à examiner une alerte. Les décisions suivent les procédures établies par l’entreprise."
+      }
+    ]
+  },
+  {
+    "id": "qualite-donnees",
+    "type": "exemple",
+    "domaines": [
+      "M01",
+      "M03"
+    ],
+    "picto": "tableaux",
+    "categoriePrincipale": "M01",
+    "themesMetier": [
+      "donnees",
+      "pilotage",
+      "finance"
+    ],
+    "questionPrioritaire": "QUALITE-DONNEES",
+    "titre": "Nos données sont-elles suffisamment fiables pour prendre des décisions ou développer une IA ?",
+    "resume": "Nos fichiers contiennent des doublons et des valeurs manquantes. Nous voulons savoir quels usages restent possibles.",
+    "situation": "Le logiciel de gestion, Excel et une base interne décrivent les mêmes clients, parfois sous des noms différents. La direction veut exploiter ces historiques sans fausser un calcul par client.",
+    "intervention": "Cartographier les sources et leurs usages, relever doublons, manques et incohérences, évaluer les risques par usage, puis classer les corrections. Une tendance globale et un calcul financier individuel n’exigent pas la même précision.",
+    "livrable": "Une cartographie, un diagnostic par usage, les risques et une feuille de route avec des recommandations opérationnelles.",
+    "reprise": "Suivre la qualité et prioriser les corrections en fonction de l’usage.",
+    "benefice": "Savoir quelles données utiliser et lesquelles fiabiliser d’abord.",
+    "verification": "Comparer un suivi de tendance à un calcul par client et lister les défauts qui changent chaque résultat.",
+    "formats": [
+      "Diagnostic",
+      "Atelier de travail"
+    ],
+    "preoccupations": [
+      "qualifier-donnees",
+      "donnees"
+    ],
+    "questions": [
+      "QUALITE-DONNEES"
+    ],
+    "schema": {
+      "type": "tableau",
+      "legende": "Échantillon fictif · un identifiant client par entité",
+      "colonnes": [
+        "Source et ligne",
+        "Date",
+        "Montant",
+        "Point de vigilance"
+      ],
+      "lignes": [
+        [
+          "Gestion · C-214 Atelier Nord",
+          "2026-04-03",
+          "1 200 €",
+          "Ligne de référence"
+        ],
+        [
+          "Excel · C-214 Atelier N.",
+          "03/04/26",
+          "1 200",
+          "Doublon probable et formats différents"
+        ],
+        [
+          "Base interne · C-311",
+          "2026-04-07",
+          "Non renseigné",
+          "Montant individuel impossible à vérifier"
+        ]
+      ],
+      "note": "Après contrôle des doublons, les dates peuvent suffire à suivre une tendance. Un calcul financier par client exige aussi des montants complets et vérifiés."
+    },
+    "sources": [
+      {
+        "titre": "La qualité des données : un levier stratégique pour l’entreprise",
+        "organisme": "France Num",
+        "annee": 2026,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/la-qualite-des",
+        "consulte": "2026-12-20"
       },
       {
-        "titre": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
-        "organisme": "Lewis et al., NeurIPS",
-        "annee": 2020,
-        "url": "https://arxiv.org/abs/2005.11401",
+        "titre": "Les technologies de l’information et de la communication dans les entreprises en 2023",
+        "organisme": "Insee",
+        "annee": 2024,
+        "url": "https://www.insee.fr/fr/statistiques/8308942",
+        "consulte": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "preparation-donnees",
+    "type": "exemple",
+    "domaines": [
+      "M03",
+      "M04"
+    ],
+    "picto": "tableaux",
+    "categoriePrincipale": "M03",
+    "themesMetier": [
+      "donnees",
+      "gestion",
+      "operations"
+    ],
+    "questionPrioritaire": "PREPARATION-DONNEES",
+    "titre": "Comment automatiser la préparation de nos données ?",
+    "resume": "Un export modifié suffit à bloquer la consolidation que nous refaisons chaque semaine.",
+    "situation": "Chaque vendredi, trois personnes téléchargent les ventes et les interventions. Elles corrigent les formats, rapprochent les fichiers et importent le résultat. Un changement de nom de colonne a déjà interrompu le reporting.",
+    "intervention": "Définir les formats et règles de transformation, automatiser l’extraction, la transformation et le chargement (ETL), contrôler les données et orienter les anomalies vers un référent. Utiliser des clés stables pour éviter les doublons lors d’une relance.",
+    "livrable": "Un traitement automatisé, des contrôles, un journal des anomalies et une procédure de reprise.",
+    "reprise": "Vérifier un export, corriger une anomalie et rejouer le lot sans le charger deux fois.",
+    "benefice": "Actualiser les données de façon régulière avec une procédure en cas d’incident.",
+    "verification": "Renommer une colonne, vérifier le signalement, puis relancer deux fois le lot et comparer le nombre de lignes.",
+    "formats": [
+      "Diagnostic",
+      "Développement",
+      "Intégration"
+    ],
+    "preoccupations": [
+      "preparer-donnees",
+      "donnees"
+    ],
+    "questions": [
+      "PREPARATION-DONNEES",
+      "CONTROLES"
+    ],
+    "schema": {
+      "type": "comparatif",
+      "legende": "Préparation hebdomadaire des données",
+      "blocs": [
+        {
+          "titre": "Avant",
+          "texte": "Téléchargements → corrections manuelles → copier-coller → consolidation → vérification."
+        },
+        {
+          "titre": "Après",
+          "texte": "Sources → collecte automatique → transformation → contrôles → base de données. En cas d’anomalie, le référent vérifie le lot avant une relance sans doublons."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "titre": "L’automatisation : une solution indispensable pour gagner du temps et mieux gérer sa TPE PME",
+        "organisme": "France Num",
+        "annee": 2025,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/numerisation-des-processus/lautomatisation-une-solution",
+        "consulte": "2026-12-20"
+      },
+      {
+        "titre": "Piloter sa TPE / PME avec les données : quel type de solution choisir ?",
+        "organisme": "France Num",
+        "annee": 2022,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/piloter-sa-tpe",
+        "consulte": "2026-12-20"
+      }
+    ],
+    "illustrations": [
+      {
+        "type": "branches",
+        "legende": "Le traitement contrôle le lot avant son chargement",
+        "blocs": [
+          {
+            "titre": "Contrôles",
+            "texte": "Colonnes attendues, formats et clés des lignes."
+          },
+          {
+            "titre": "Lot conforme",
+            "texte": "Les lignes sont chargées dans la base avec une clé stable."
+          },
+          {
+            "titre": "Anomalie détectée",
+            "texte": "Le référent reçoit le rapport, examine l’erreur et corrige le fichier ou la règle."
+          },
+          {
+            "titre": "Relance contrôlée",
+            "texte": "Une ligne déjà chargée est reconnue. Le traitement ne crée pas de doublon."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "outil-pilotage",
+    "type": "exemple",
+    "domaines": [
+      "M03",
+      "M04"
+    ],
+    "picto": "graphique",
+    "categoriePrincipale": "M04",
+    "themesMetier": [
+      "pilotage",
+      "finance",
+      "donnees",
+      "operations"
+    ],
+    "questionPrioritaire": "TABLEAU-PILOTAGE",
+    "titre": "Comment construire un outil de pilotage adapté à notre activité ?",
+    "resume": "Le logiciel enregistre nos opérations. Il ne donne pas les indicateurs dont nous avons besoin pour décider.",
+    "situation": "La direction d’une entreprise de maintenance suit les ventes et interventions dans le logiciel de gestion. En réunion, elle doit rapprocher des tableaux séparés pour évaluer la marge et savoir où intervenir.",
+    "intervention": "Partir des décisions, définir les indicateurs et modéliser les données. Construire le tableau dans Power BI, un outil décisionnel déjà disponible ou une application web selon les besoins. Gérer les droits et former les utilisateurs.",
+    "livrable": "Un tableau de bord ou une application Data, avec des indicateurs documentés, des droits et des contrôles.",
+    "reprise": "Vérifier un chiffre jusqu’à sa source et adapter un indicateur quand le métier change.",
+    "benefice": "Suivre les objectifs et repérer les écarts à examiner.",
+    "verification": "Rapprocher le tableau des données sources, puis faire interpréter un écart par un responsable.",
+    "formats": [
+      "Atelier de travail",
+      "Prototype",
+      "Développement",
+      "Formation"
+    ],
+    "preoccupations": [
+      "outil-pilotage",
+      "donnees"
+    ],
+    "questions": [
+      "TABLEAU-PILOTAGE",
+      "N"
+    ],
+    "schema": {
+      "type": "indicateurs",
+      "legende": "Tableau de bord fictif · avril",
+      "blocs": [
+        {
+          "titre": "Chiffre d’affaires",
+          "texte": "Objectif mensuel : 130 000 €",
+          "valeur": "124 000 €"
+        },
+        {
+          "titre": "Marge brute",
+          "texte": "25 % du chiffre d’affaires",
+          "valeur": "31 000 €"
+        },
+        {
+          "titre": "Commandes",
+          "texte": "76 en février · 80 en mars · 92 en avril",
+          "valeur": "92"
+        },
+        {
+          "titre": "Activité",
+          "texte": "Maintenance : 74 000 € · Installation : 50 000 €",
+          "valeur": "2 activités"
+        },
+        {
+          "titre": "Alerte",
+          "texte": "Écart de 6 000 € par rapport à l’objectif d’avril",
+          "valeur": "Objectif à suivre"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Piloter sa TPE / PME avec les données : quel type de solution choisir ?",
+        "organisme": "France Num",
+        "annee": 2022,
+        "url": "https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/piloter-sa-tpe",
+        "consulte": "2026-12-20"
+      },
+      {
+        "titre": "Les technologies de l’information et de la communication dans les entreprises en 2023",
+        "organisme": "Insee",
+        "annee": 2024,
+        "url": "https://www.insee.fr/fr/statistiques/8308942",
         "consulte": "2026-12-20"
       }
     ]

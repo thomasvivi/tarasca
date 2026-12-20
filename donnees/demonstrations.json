@@ -65,6 +65,23 @@
     "note": "Questions et résultats fictifs préparés à l’avance. Les exemples illustrent des calculs et rapprochements vérifiables.",
     "scenarios": [
       [
+        "Quelle est la marge de la commande 4587 ?",
+        [
+          [
+            "Résultat fictif",
+            "3 400 € après transport : 12 000 € − 8 000 € − 600 €."
+          ],
+          [
+            "Lignes sources",
+            "Ventes.xlsx, lignes 12 à 14 ; Achats.xlsx, lignes 20 à 22 ; Transport.xlsx, ligne 9."
+          ],
+          [
+            "Contrôle",
+            "L’assistant local transmet les lignes à une fonction de calcul vérifiée. Le transport est compté une seule fois pour la commande."
+          ]
+        ]
+      ],
+      [
         "Quels clients commandent moins alors que leur marge unitaire augmente ?",
         [
           [
@@ -120,23 +137,23 @@
     "enrichie": [
       [
         "Identité et activité",
-        "SIM-AR-014 · maintenance de matériel. Source : registre fictif."
+        "Atelier Rivage · Référence fictive SIM-AR-014 · maintenance de matériel. Registre fictif, consulté le 6 avril."
+      ],
+      [
+        "Implantation",
+        "Établissement à Lyon. Registre fictif, consulté le 6 avril."
       ],
       [
         "Historique",
-        "Une demande de centralisation de documents. Source : note de contact interne fictive."
+        "Demande de centralisation de documents. Note CRM fictive du 3 avril."
       ],
       [
-        "Incertitude",
-        "Nom proche d’une autre entreprise. Identité confirmée dans le registre fictif, qualification à vérifier."
+        "À confirmer",
+        "Effectif non renseigné et comptes publics indisponibles. Vérifier le périmètre et le calendrier avec le prospect."
       ],
       [
-        "Données manquantes",
-        "Taille de l’équipe, calendrier et budget."
-      ],
-      [
-        "Piste proposée",
-        "Approfondir le besoin avant de choisir de reprendre contact."
+        "Adéquation avec l’offre",
+        "Le besoin pourrait relever d’un diagnostic documentaire. Le commercial décide s’il poursuit l’échange."
       ]
     ],
     "decisions": [
@@ -178,61 +195,104 @@
   },
   "rapport": {
     "titre": "Essayer le rapport quotidien",
-    "note": "Données commerciales fictives. Un indicateur indisponible demande une vérification.",
+    "note": "Données fictives. Les nouveaux dossiers sont des flux du jour. Les relances et dossiers en attente restent suivis d’une journée à l’autre.",
     "seuil": 15,
     "indicateurs": [
-      "Nouveaux prospects",
-      "Nouveaux clients",
-      "Devis réalisés",
-      "Relances en retard",
-      "Opportunités sans activité depuis 30 jours",
-      "Chiffre d’affaires signé"
+      [
+        "prospects",
+        "Nouveaux prospects"
+      ],
+      [
+        "clients",
+        "Nouveaux clients"
+      ],
+      [
+        "devis",
+        "Nouveaux devis"
+      ],
+      [
+        "ca",
+        "Chiffre d’affaires signé dans la journée"
+      ],
+      [
+        "relances",
+        "Relances en retard"
+      ],
+      [
+        "opportunites",
+        "Opportunités sans activité depuis 30 jours"
+      ],
+      [
+        "attente",
+        "Dossiers en attente"
+      ]
     ],
     "scenarios": [
-      [
-        "Tous les fichiers sont reçus",
-        [
-          24,
-          6,
-          12,
-          17,
-          8,
-          14500
-        ]
-      ],
-      [
-        "Le fichier des devis manque",
-        [
-          24,
-          6,
-          null,
-          17,
-          8,
-          14500
-        ]
-      ],
-      [
-        "Aucune nouvelle activité",
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ]
-      ],
-      [
-        "Le seuil de relance est dépassé",
-        [
-          16,
-          4,
-          8,
-          26,
-          10,
-          9600
-        ]
-      ]
+      {
+        "libelle": "Tous les fichiers sont reçus",
+        "statut": "Rapport complet.",
+        "valeurs": {
+          "prospects": 24,
+          "clients": 6,
+          "devis": 12,
+          "ca": 14500,
+          "relances": 17,
+          "opportunites": 8,
+          "attente": 11
+        }
+      },
+      {
+        "libelle": "Le fichier des devis manque",
+        "statut": "Rapport incomplet : le fichier des devis n’a pas été reçu.",
+        "valeurs": {
+          "prospects": 24,
+          "clients": 6,
+          "devis": null,
+          "ca": 14500,
+          "relances": 17,
+          "opportunites": 8,
+          "attente": 11
+        }
+      },
+      {
+        "libelle": "Aucune nouvelle activité",
+        "statut": "Aucun nouveau dossier. Deux relances sont arrivées à échéance depuis hier.",
+        "valeurs": {
+          "prospects": 0,
+          "clients": 0,
+          "devis": 0,
+          "ca": 0,
+          "relances": 19,
+          "opportunites": 8,
+          "attente": 11
+        }
+      },
+      {
+        "libelle": "Le seuil de relance est dépassé",
+        "statut": "Rapport complet.",
+        "valeurs": {
+          "prospects": 16,
+          "clients": 4,
+          "devis": 8,
+          "ca": 9600,
+          "relances": 26,
+          "opportunites": 10,
+          "attente": 14
+        }
+      },
+      {
+        "libelle": "Consolidation en cours",
+        "statut": "Rapport provisoire : une agence doit confirmer son export.",
+        "valeurs": {
+          "prospects": 12,
+          "clients": 3,
+          "devis": "Indisponible : contrôle en cours",
+          "ca": "8 700 € · résultat provisoire",
+          "relances": 17,
+          "opportunites": 8,
+          "attente": 11
+        }
+      }
     ]
   },
   "formation": {
@@ -240,53 +300,177 @@
     "note": "Exemples de parcours à adapter aux activités de l’équipe.",
     "scenarios": [
       [
+        "Commercial",
+        [
+          [
+            "Situation de travail",
+            "Préparer un rendez-vous à partir du CRM."
+          ],
+          [
+            "Compétences",
+            "Lire l’historique, repérer ce qui manque et préparer une proposition avec l’IA."
+          ],
+          [
+            "Exercice",
+            "Comparer la synthèse de l’assistant au dossier client et vérifier le devis fictif."
+          ],
+          [
+            "Points de vigilance",
+            "Contrôler les calculs et la date de livraison avant toute communication."
+          ],
+          [
+            "En autonomie",
+            "Préparer le rendez-vous et expliquer les éléments retenus."
+          ]
+        ]
+      ],
+      [
+        "Accueil téléphonique",
+        [
+          [
+            "Situation de travail",
+            "Traiter un appel dont les notes sont incomplètes."
+          ],
+          [
+            "Compétences",
+            "Structurer les notes, retrouver la procédure et identifier les informations à demander."
+          ],
+          [
+            "Exercice",
+            "Passer des notes de l’appel à un compte rendu prêt à transmettre."
+          ],
+          [
+            "Points de vigilance",
+            "Relire la synthèse et choisir le service destinataire."
+          ],
+          [
+            "En autonomie",
+            "Transmettre un dossier complet ou demander les éléments manquants."
+          ]
+        ]
+      ],
+      [
+        "Assistant administratif",
+        [
+          [
+            "Situation de travail",
+            "Comparer des documents et préparer un courrier."
+          ],
+          [
+            "Compétences",
+            "Extraire des champs, organiser l’information et simplifier une tâche récurrente."
+          ],
+          [
+            "Exercice",
+            "Comparer deux bordereaux et préparer un courrier de demande de correction."
+          ],
+          [
+            "Points de vigilance",
+            "Vérifier les références sur les originaux et retirer les données inutiles."
+          ],
+          [
+            "En autonomie",
+            "Préparer un courrier vérifié et corriger une extraction."
+          ]
+        ]
+      ],
+      [
+        "Responsable de service",
+        [
+          [
+            "Situation de travail",
+            "Préparer un point d’activité avec plusieurs indicateurs."
+          ],
+          [
+            "Compétences",
+            "Repérer les anomalies, synthétiser les écarts et suivre un plan d’action."
+          ],
+          [
+            "Exercice",
+            "Préparer la réunion à partir d’un tableau d’activité et d’un suivi des actions."
+          ],
+          [
+            "Points de vigilance",
+            "Vérifier les périodes et les définitions avant d’interpréter un écart."
+          ],
+          [
+            "En autonomie",
+            "Expliquer les écarts et tenir le plan d’action à jour."
+          ]
+        ]
+      ],
+      [
+        "Ressources humaines",
+        [
+          [
+            "Situation de travail",
+            "Organiser l’arrivée d’un nouveau salarié."
+          ],
+          [
+            "Compétences",
+            "Structurer les connaissances, préparer des supports et identifier les compétences à développer."
+          ],
+          [
+            "Exercice",
+            "Créer un parcours d’intégration à partir des procédures et des tâches du poste."
+          ],
+          [
+            "Points de vigilance",
+            "Vérifier les documents et limiter leur partage aux personnes concernées."
+          ],
+          [
+            "En autonomie",
+            "Adapter un parcours et tenir ses ressources à jour."
+          ]
+        ]
+      ],
+      [
         "Direction",
         [
           [
-            "Objectif",
-            "Choisir un usage et décider de ses critères d’évaluation."
+            "Situation de travail",
+            "Comparer plusieurs usages et décider d’un investissement."
           ],
           [
             "Compétences",
-            "Coûts, risques et gouvernance."
+            "Évaluer les coûts, les risques et les conditions d’adoption."
           ],
           [
-            "Projet d’application",
-            "Comparer un usage d’IA avec le processus actuel."
+            "Exercice",
+            "Comparer l’essai d’un outil IA au fonctionnement actuel sur une même tâche."
+          ],
+          [
+            "Points de vigilance",
+            "Distinguer temps libéré et économies réalisées."
+          ],
+          [
+            "En autonomie",
+            "Choisir les critères de décision et définir la suite de l’essai."
           ]
         ]
       ],
       [
-        "Fonctions support",
+        "Salarié chargé de l’analyse des données",
         [
           [
-            "Objectif",
-            "Fiabiliser des tâches de bureautique avec des outils existants."
+            "Situation de travail",
+            "Le tableau Power BI compte plusieurs interventions pour le même dossier et surestime les dossiers clôturés."
           ],
           [
             "Compétences",
-            "Rédaction assistée, vérification et automatisation."
+            "Excel avancé, Power Query, Power BI et SQL. Python lorsque le poste le justifie."
           ],
           [
-            "Projet d’application",
-            "Produire un brouillon et le relire avec une grille métier."
-          ]
-        ]
-      ],
-      [
-        "Commerciaux",
-        [
-          [
-            "Objectif",
-            "Préparer un rendez-vous à partir des données du CRM."
+            "Exercice",
+            "Construire un tableau depuis deux sources et compter les dossiers distincts clôturés."
           ],
           [
-            "Compétences",
-            "Lire un historique d’achat, demander une synthèse à l’IA et vérifier les informations."
+            "Points de vigilance",
+            "Rapprocher le total d’un échantillon métier et contrôler les doublons."
           ],
           [
-            "Projet d’application",
-            "Préparer un rendez-vous sur un dossier fictif et confronter la synthèse au dossier source."
+            "En autonomie",
+            "Expliquer les résultats, corriger l’indicateur et actualiser les données."
           ]
         ]
       ]

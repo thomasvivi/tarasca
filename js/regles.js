@@ -27,20 +27,24 @@ function themesApprofondis(questions, selection, reponses) {
     (selection.includes(INCERTAIN) && reponses[theme.id] === "explorer"));
 }
 
-export function situationsRetenues(questions, selection, reponses = {}) {
+export function situationsRetenues(questions, selection, reponses = {}, fiche) {
   const themes = themesApprofondis(questions, selection, reponses);
   const directes = situationsDirectes(questions, selection);
   const situations = new Map(questions.situations.map(situation => [situation.id, situation]));
+  const priorite = directes.has(fiche?.questionPrioritaire) ? fiche.questionPrioritaire : null;
   const ids = [...new Set([
+    ...(priorite ? [priorite] : []),
     ...questions.situations.filter(situation => directes.has(situation.id)).map(situation => situation.id),
     ...themes.flatMap(theme => theme.questionsInitiales)
   ])];
   const retenues = new Set(ids);
   const autorisees = new Set(themes.flatMap(theme => theme.questions));
+  if (priorite) fiche.questions.forEach(id => autorisees.add(id));
   // Les compléments viennent après les questions de départ, une seule fois même si leurs déclencheurs se recoupent.
   for (const id of ids) {
     if (!difficulte(reponses[id]) && reponses[id] !== "incertain") continue;
-    for (const complement of questions.complements[id] ?? []) {
+    const complements = questions.complements[id] ?? [];
+    for (const complement of id === priorite ? [...complements, ...fiche.questions] : complements) {
       if (!autorisees.has(complement) || retenues.has(complement)) continue;
       retenues.add(complement);
       ids.push(complement);
@@ -54,8 +58,8 @@ function situationsARelancer(questions, situations, reponses) {
     questions.relance.apres.includes(situation.id) && difficulte(reponses[situation.id]));
 }
 
-export function parcours(questions, selection, reponses) {
-  const situations = situationsRetenues(questions, selection, reponses);
+export function parcours(questions, selection, reponses, fiche) {
+  const situations = situationsRetenues(questions, selection, reponses, fiche);
   const etapes = situations.map(situation => situation.id);
   if (situationsARelancer(questions, situations, reponses).length &&
       !etapes.includes(questions.relance.reutiliser)) etapes.push(RELANCE);
@@ -112,8 +116,8 @@ export function evaluerProjet(configuration, description, reponses, sujetsChoisi
   return resultat;
 }
 
-export function evaluer(questions, selection, reponses) {
-  const retenues = situationsRetenues(questions, selection, reponses);
+export function evaluer(questions, selection, reponses, fiche) {
+  const retenues = situationsRetenues(questions, selection, reponses, fiche);
   const concernes = situationsARelancer(questions, retenues, reponses);
   const reutilisee = questions.situations.find(situation => situation.id === questions.relance.reutiliser);
   const pistes = new Map();
@@ -158,7 +162,7 @@ export function evaluer(questions, selection, reponses) {
     incertitudes.push({ id: ACCORD, texte: questions.accord.question,
       etat: reponses[ACCORD] === null ? "Question passée" : "Réponse incertaine" });
   }
-  const incomplet = parcours(questions, selection, reponses).some(id =>
+  const incomplet = parcours(questions, selection, reponses, fiche).some(id =>
     id !== ACCORD && id !== CONTEXTE && !Object.hasOwn(reponses, id));
   return {
     pistes: Array.from(pistes, ([domaine, motifs]) => ({ domaine, motifs })),
@@ -169,9 +173,9 @@ export function evaluer(questions, selection, reponses) {
   };
 }
 
-export function organiserParThemes(questions, selection, reponses, bilan) {
-  const retenues = situationsRetenues(questions, selection, reponses);
-  const parcoursActif = parcours(questions, selection, reponses);
+export function organiserParThemes(questions, selection, reponses, bilan, fiche) {
+  const retenues = situationsRetenues(questions, selection, reponses, fiche);
+  const parcoursActif = parcours(questions, selection, reponses, fiche);
   const prioritaires = themesApprofondis(questions, selection, reponses);
   const themes = [...new Set([...prioritaires, ...themesPourSelection(questions, selection), ...questions.themes])];
   const groupes = new Map();

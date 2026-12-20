@@ -1,8 +1,8 @@
-import { chargerDomaines, domaines, element, fichesDuFiltre, lienFiche } from "./donnees.js";
-
+import { chargerDomaines, domaines, element, fichesDuFiltre, lienFiche, metiersCatalogue } from "./donnees.js";
 import { ouvrirDemonstration } from "./demonstrations.js";
 
 const filtres = document.querySelector("#filtres");
+const filtresMetier = document.querySelector("#filtres-metier");
 const titre = document.querySelector("#domaine-titre");
 const compteur = document.querySelector("#compte-exemples");
 const introduction = document.querySelector("#domaine-introduction");
@@ -11,10 +11,11 @@ const notice = document.querySelector("#notice-catalogue");
 const plus = document.querySelector("#voir-exemples");
 const message = document.querySelector("#chargement");
 const reessayer = document.querySelector("#reessayer");
-const seuil = 4;
 const fiches = [...document.querySelectorAll("#exemples > details")].map(panneau => ({
   id: panneau.id.slice("exemple-".length),
-  domaines: panneau.dataset.domaines.split(" "),
+  categoriePrincipale: panneau.dataset.categorie,
+  themesMetier: panneau.dataset.metiers.split(" "),
+  miseEnAvant: panneau.hasAttribute("data-phares"),
   type: panneau.dataset.type,
   panneau
 }));
@@ -35,7 +36,7 @@ function afficherLivrables(presentation) {
   livrables.replaceChildren();
   for (const [cle, libelle] of [
     ["livrable", "Ce que vous recevez"],
-    ["reprise", "Ce que vous pouvez reprendre sans nous"]
+    ["reprise", "Ce que vos équipes pourront faire en autonomie"]
   ]) {
     if (!presentation?.[cle]) continue;
     const groupe = element("div");
@@ -45,38 +46,77 @@ function afficherLivrables(presentation) {
   livrables.hidden = !livrables.childElementCount;
 }
 
-function afficher({ defiler = false, cibler = false } = {}) {
-  const demande = new URLSearchParams(location.search).get("domaine");
-  const id = location.hash.startsWith("#exemple-") ? location.hash.slice("#exemple-".length) : "";
+function afficherComptes() {
+  for (const lien of filtres.querySelectorAll("a")) {
+    const total = fichesDuFiltre(fiches, lien.dataset.filtre).length;
+    lien.append(element("span", String(total), "filtre-compte"));
+  }
+  for (const [metier, libelle] of [["tout", "Tous les métiers"], ...Object.entries(metiersCatalogue)]) {
+    const nombre = fichesDuFiltre(fiches, "combines", metier).length;
+    if (!nombre) continue;
+    const lien = element("a", libelle);
+    lien.href = "?domaine=combines" + (metier === "tout" ? "" : "&metier=" + metier);
+    lien.dataset.filtre = metier;
+    lien.append(element("span", String(nombre), "filtre-compte"));
+    filtresMetier.append(lien);
+  }
+}
+
+function activerFiltre(navigation, id) {
+  for (const lien of navigation.querySelectorAll("a")) {
+    if (lien.dataset.filtre === id) lien.setAttribute("aria-current", "true");
+    else lien.removeAttribute("aria-current");
+  }
+}
+
+function lireAdresse() {
+  const adresse = new URL(location.href);
+  const demande = adresse.searchParams.get("domaine");
+  const metier = adresse.searchParams.get("metier");
+  const id = adresse.hash.startsWith("#exemple-") ? adresse.hash.slice("#exemple-".length) : "";
   const fiche = fiches.find(exemple => exemple.id === id);
-  const filtre = demande === "combines" || Object.hasOwn(domaines, demande) ? demande : "tout";
-  const compatibles = fichesDuFiltre(fiches, filtre);
-  const exemples = fiche && !compatibles.includes(fiche) ? fiches : compatibles;
-  const courant = exemples === compatibles ? filtre : "tout";
-  if (filtreAffiche !== courant) voirTout = false;
-  filtreAffiche = courant;
+  let filtre = demande === "combines" || Object.hasOwn(domaines, demande) ? demande : "tout";
+  if (fiche && filtre !== "tout" && filtre !== fiche.categoriePrincipale) filtre = fiche.categoriePrincipale;
+
+  const specialise = filtre === "combines" && Object.hasOwn(metiersCatalogue, metier) &&
+    (!fiche || fiche.themesMetier.includes(metier)) && fichesDuFiltre(fiches, filtre, metier).length > 0;
+  if (demande && filtre !== demande) {
+    if (filtre === "tout") adresse.searchParams.delete("domaine");
+    else adresse.searchParams.set("domaine", filtre);
+  }
+  if (!specialise) adresse.searchParams.delete("metier");
+  if (adresse.href !== location.href) history.replaceState(history.state, "", adresse);
+  return { filtre, metier: specialise ? metier : "tout", fiche, id };
+}
+
+function afficher({ defiler = false, cibler = false } = {}) {
+  const { filtre, metier, fiche, id } = lireAdresse();
+  const exemples = fichesDuFiltre(fiches, filtre, metier);
+  if (filtreAffiche !== filtre) voirTout = false;
+  filtreAffiche = filtre;
+  if (filtre === "tout" && fiche && !fiche.miseEnAvant) voirTout = true;
 
   const illustratifs = exemples.every(exemple => exemple.type === "exemple");
-  const presentation = presentations[courant];
+  const presentation = presentations[filtre];
   titre.textContent = presentation?.titre ?? (illustratifs ? "Exemples de missions" : "Catalogue des missions");
   introduction.textContent = presentation?.introduction ?? "";
   introduction.hidden = !presentation;
   afficherLivrables(presentation);
   const libelle = illustratifs ? " exemple" : " fiche";
   compteur.textContent = exemples.length + libelle + (exemples.length === 1 ? "" : "s");
-  for (const lien of filtres.querySelectorAll("a")) {
-    if (lien.dataset.filtre === courant) lien.setAttribute("aria-current", "true");
-    else lien.removeAttribute("aria-current");
-  }
+  activerFiltre(filtres, filtre);
+  filtresMetier.hidden = filtre !== "combines";
+  activerFiltre(filtresMetier, metier);
 
-  const visibles = voirTout || exemples.indexOf(fiche) >= seuil ? exemples : exemples.slice(0, seuil);
+  const visibles = filtre === "tout" && !voirTout ? exemples.filter(exemple => exemple.miseEnAvant) : exemples;
   for (const exemple of fiches) {
     exemple.panneau.hidden = !visibles.includes(exemple);
-    exemple.panneau.querySelector("[data-lien-fiche]").href = lienFiche(exemple.id, courant);
+    if (exemple.panneau.hidden || fiche && exemple !== fiche) exemple.panneau.open = false;
+    exemple.panneau.querySelector("[data-lien-fiche]").href = lienFiche(exemple.id, filtre, metier);
   }
   if (fiche) fiche.panneau.open = true;
   notice.textContent = id && !fiche ? "Cet exemple est introuvable. Vous pouvez parcourir les exemples disponibles."
-    : exemples.length ? "" : "Ce domaine ne contient pas encore d’exemple.";
+    : exemples.length ? "" : "Aucun exemple ne correspond à ce filtre.";
   notice.hidden = !notice.textContent;
 
   const reste = exemples.length - visibles.length;
@@ -84,16 +124,19 @@ function afficher({ defiler = false, cibler = false } = {}) {
   plus.textContent = reste === 1 ? "Afficher l’autre exemple" : "Afficher les " + reste + " autres exemples";
 
   if (defiler && fiche) fiche.panneau.scrollIntoView();
-  if (cibler) visibles[seuil]?.panneau.querySelector("summary").focus();
+  if (cibler) visibles.find(exemple => !exemple.miseEnAvant)?.panneau.querySelector("summary").focus();
 }
 
-filtres.addEventListener("click", evenement => {
+function choisirFiltre(evenement) {
   const lien = evenement.target.closest("a");
   if (!lien || evenement.button !== 0 || evenement.metaKey || evenement.ctrlKey || evenement.shiftKey || evenement.altKey) return;
   evenement.preventDefault();
   if (lien.href !== location.href) history.pushState(null, "", lien.href);
   afficher();
-});
+}
+
+filtres.addEventListener("click", choisirFiltre);
+filtresMetier.addEventListener("click", choisirFiltre);
 plus.addEventListener("click", () => {
   voirTout = true;
   afficher({ cibler: true });
@@ -102,6 +145,7 @@ plus.addEventListener("click", () => {
 function afficherAdresse() {
   if (presentations) afficher({ defiler: Boolean(location.hash) });
 }
+
 window.addEventListener("popstate", afficherAdresse);
 window.addEventListener("hashchange", afficherAdresse);
 
@@ -117,6 +161,7 @@ async function charger() {
     if (depuisBouton) reessayer.focus();
     return;
   }
+  afficherComptes();
   message.hidden = true;
   filtres.hidden = false;
   afficherAdresse();

@@ -27,12 +27,14 @@
         "RENTABILITE",
         "RISQUES",
         "S",
-        "SEGMENTS"
+        "SEGMENTS",
+        "QUALITE-DONNEES"
       ],
       "preoccupations": [
         "preparer-ia",
         "couts-ia",
-        "segmenter-clients"
+        "segmenter-clients",
+        "qualifier-donnees"
       ],
       "pistes": [
         "M01",
@@ -105,7 +107,8 @@
         "TRI-MAILS",
         "PAIEMENTS",
         "CHARGE",
-        "DEVIS"
+        "DEVIS",
+        "PREPARATION-DONNEES"
       ],
       "preoccupations": [
         "processus",
@@ -117,7 +120,8 @@
         "prevoir-paiements",
         "reorganisation",
         "qualifier-prospects",
-        "devis-complexes"
+        "devis-complexes",
+        "preparer-donnees"
       ],
       "pistes": [
         "M02",
@@ -152,7 +156,8 @@
         "F",
         "INTERROGER",
         "ARCHIVES",
-        "AUDIT-OUTIL"
+        "AUDIT-OUTIL",
+        "TABLEAU-PILOTAGE"
       ],
       "preoccupations": [
         "donnees",
@@ -162,7 +167,8 @@
         "developper-activite",
         "interroger-donnees",
         "archives-papier",
-        "fiabiliser-ia"
+        "fiabiliser-ia",
+        "outil-pilotage"
       ],
       "pistes": [
         "M01",
@@ -213,7 +219,8 @@
     "A": [
       "RENTABILITE",
       "RISQUES",
-      "SEGMENTS"
+      "SEGMENTS",
+      "QUALITE-DONNEES"
     ],
     "I": [
       "S",
@@ -236,7 +243,8 @@
       "EXCEPTIONS",
       "CONTROLES",
       "U",
-      "TRI-MAILS"
+      "TRI-MAILS",
+      "PREPARATION-DONNEES"
     ],
     "P": [
       "PERTES",
@@ -249,7 +257,8 @@
       "ACCES",
       "S",
       "INTERROGER",
-      "ARCHIVES"
+      "ARCHIVES",
+      "TABLEAU-PILOTAGE"
     ],
     "O": [
       "G",
@@ -316,7 +325,7 @@
     {
       "id": "F",
       "situation": "Adapter un planning",
-      "question": "Les règles actuelles vous permettent-elles de repérer les conflits de planning ?",
+      "question": "Les équipes sur le terrain peuvent-elles modifier les informations utiles dans le planning, avec des droits adaptés ?",
       "domaine": "M03",
       "verification": "Examiner un conflit et distinguer les contraintes impératives des préférences.",
       "exemple": "16"
@@ -578,7 +587,7 @@
     {
       "id": "PAIEMENTS",
       "situation": "Anticiper les encaissements",
-      "question": "Vos prévisions tiennent-elles compte des dates auxquelles les clients règlent effectivement leurs factures ?",
+      "question": "Vos prévisions tiennent-elles compte des dates auxquelles vos clients règlent réellement leurs factures ?",
       "domaine": "M03",
       "verification": "Comparer sur deux périodes closes les échéances, les dates réelles et l’erreur de la prévision actuelle.",
       "exemple": "encaissements"
@@ -586,7 +595,7 @@
     {
       "id": "TRI-MAILS",
       "situation": "Trier les messages et repérer les urgences",
-      "question": "Votre équipe oriente-t-elle les messages entrants sans laisser passer les urgences ?",
+      "question": "Votre équipe peut-elle traiter les messages entrants sans laisser passer une urgence ou une demande importante ?",
       "domaine": "M03",
       "verification": "Rejouer une journée de messages anonymisés et mesurer les urgences manquées et les dossiers mal orientés.",
       "exemple": "tri-mails"
@@ -594,7 +603,7 @@
     {
       "id": "FORMATION-DATA",
       "situation": "Former les équipes à la Data et à l’IA",
-      "question": "Vos formations en Data et en IA correspondent-elles aux acquis et aux situations de travail de chaque profil ?",
+      "question": "Vos collaborateurs disposent-ils des compétences nécessaires pour utiliser les données et l’IA dans leur métier ?",
       "domaine": "M02",
       "verification": "Choisir un profil et un cas de travail, vérifier les acquis et définir un exercice d’application adapté.",
       "exemple": "14"
@@ -602,7 +611,7 @@
     {
       "id": "ARCHIVES",
       "situation": "Exploiter les archives papier",
-      "question": "Pouvez-vous retrouver et analyser les informations utiles dans vos archives papier ?",
+      "question": "Pouvez-vous retrouver et exploiter facilement les informations contenues dans vos archives papier ?",
       "domaine": "M03",
       "verification": "Échantillonner plusieurs générations de documents et relever les champs qui restent illisibles après numérisation.",
       "exemple": "13"
@@ -610,7 +619,7 @@
     {
       "id": "SEGMENTS",
       "situation": "Comprendre les profils des clients existants",
-      "question": "Pouvez-vous distinguer les profils de vos clients à partir de leur fréquence d’achat, de leur marge et de leur activité récente ?",
+      "question": "Pouvez-vous distinguer les profils de vos clients à partir de leurs comportements et de leur activité ?",
       "domaine": "M01",
       "verification": "Vérifier sur quelques clients si les historiques d’achat permettent de définir des exemples de profils que l’équipe reconnaît.",
       "exemple": "segmentation-clients"
@@ -618,7 +627,7 @@
     {
       "id": "AUDIT-OUTIL",
       "situation": "Vérifier des outils développés avec l’IA",
-      "question": "Pouvez-vous vérifier les calculs, les accès et la reprise de vos outils développés avec l’IA ?",
+      "question": "Savez-vous vérifier les calculs, les accès et la continuité de fonctionnement de vos outils développés avec l’IA ?",
       "domaine": "M04",
       "verification": "Sur une copie, refaire un calcul de référence et vérifier qu’un collègue peut restaurer une sauvegarde et retrouver la version du code.",
       "exemple": "fiabilite-outils-ia"
@@ -626,10 +635,34 @@
     {
       "id": "DEVIS",
       "situation": "Transmettre les règles de chiffrage",
-      "question": "Une autre personne peut-elle établir un devis complexe, justifier ses calculs et reconnaître les exceptions ?",
+      "question": "Une autre personne peut-elle établir un devis complexe, justifier ses calculs et reconnaître les exceptions ?",
       "domaine": "M03",
       "verification": "Choisir un devis ancien et demander à un collègue de retrouver les tarifs, les règles et les documents qui justifient le montant.",
       "exemple": "21"
+    },
+    {
+      "id": "QUALITE-DONNEES",
+      "situation": "Fiabiliser les données avant de les exploiter",
+      "question": "Vos données sont-elles assez fiables pour l’usage envisagé ?",
+      "domaine": "M01",
+      "verification": "Vérifier sur un échantillon les doublons, les champs manquants et les formats. Noter les défauts qui changent le résultat.",
+      "exemple": "qualite-donnees"
+    },
+    {
+      "id": "PREPARATION-DONNEES",
+      "situation": "Automatiser la préparation des données",
+      "question": "Vos équipes peuvent-elles préparer les données avec des contrôles et les recharger sans doublons ?",
+      "domaine": "M03",
+      "verification": "Suivre un export jusqu’à sa destination, modifier une colonne et vérifier comment détecter l’anomalie et relancer le chargement.",
+      "exemple": "preparation-donnees"
+    },
+    {
+      "id": "TABLEAU-PILOTAGE",
+      "situation": "Construire un tableau de bord adapté",
+      "question": "Vos responsables disposent-ils d’indicateurs vérifiables pour prendre leurs décisions ?",
+      "domaine": "M04",
+      "verification": "Choisir une décision concrète, calculer un indicateur sur des données connues et vérifier si votre outil peut l’afficher.",
+      "exemple": "outil-pilotage"
     }
   ],
   "relance": {
@@ -845,6 +878,30 @@
       "titre": "Transmettre les règles de chiffrage des devis",
       "questions": [
         "DEVIS"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "qualifier-donnees",
+      "titre": "Fiabiliser les données avant de les exploiter",
+      "questions": [
+        "QUALITE-DONNEES"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "preparer-donnees",
+      "titre": "Automatiser la préparation des données",
+      "questions": [
+        "PREPARATION-DONNEES"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "outil-pilotage",
+      "titre": "Construire un tableau de bord adapté",
+      "questions": [
+        "TABLEAU-PILOTAGE"
       ],
       "contextuelle": true
     }

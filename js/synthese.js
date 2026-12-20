@@ -71,10 +71,10 @@ function vuePiste({ domaine, motifs, rythmes }) {
 }
 
 function exemplesLies(exemples, fiches) {
-  return exemples.map(({ id, domaine }) => {
+  return exemples.map(({ id }) => {
     const fiche = fiches.find(item => item.id === id);
     const lien = element("a", fiche.titre + " (nouvel onglet)");
-    lien.href = lienFiche(id, fiche.domaines.includes(domaine) ? domaine : "tout");
+    lien.href = lienFiche(id, fiche.categoriePrincipale);
     lien.target = "_blank";
     lien.rel = "noopener";
     return { lien, titre: fiche.titre };

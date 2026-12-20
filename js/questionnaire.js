@@ -18,8 +18,17 @@ let brouillon = sauvegarde.brouillon ?? { id: "exploration" };
 let etape = sauvegarde.etape ?? "situation";
 let reprise = sauvegarde.reprise ?? null;
 let origine = sauvegarde.origine ?? "";
+let idMissionCatalogue = sauvegarde.idMissionCatalogue ?? "";
 let themeAccueil = "";
 let depuisCatalogue = false;
+
+function ficheCatalogue() {
+  return fiches?.find(fiche => fiche.id === idMissionCatalogue);
+}
+
+function cheminActif() {
+  return parcours(questions, selection, reponses, ficheCatalogue());
+}
 
 function sauvegarder() {
   if (themeAccueil || depuisCatalogue) {
@@ -28,11 +37,11 @@ function sauvegarder() {
     history.replaceState({ ...history.state, [cle]: selection }, "");
     return;
   }
-  conserverBrouillon("exploration", { selection, reponses, notes, brouillon, etape, reprise, origine });
+  conserverBrouillon("exploration", { selection, reponses, notes, brouillon, etape, reprise, origine, idMissionCatalogue });
 }
 
 function mettreAjour(jeton) {
-  origine = suggestionsCatalogue().join(",") || origine;
+  origine = origineCatalogue() || origine;
   etape = jeton;
   afficher(true);
   sauvegarder();
@@ -40,7 +49,7 @@ function mettreAjour(jeton) {
 
 function enregistrer(id, reponse) {
   reponses[id] = reponse;
-  if (!parcours(questions, selection, reponses).includes(RELANCE)) delete reponses[RELANCE];
+  if (!cheminActif().includes(RELANCE)) delete reponses[RELANCE];
   sauvegarder();
 }
 
@@ -81,10 +90,22 @@ function option(type, nom, valeur, libelle, coche = false) {
   return ligne;
 }
 
+function ficheDansAdresse() {
+  const mission = new URLSearchParams(location.search).get("mission");
+  return fiches?.find(fiche => fiche.id === mission);
+}
+
 function suggestionsCatalogue() {
+  const fiche = ficheDansAdresse();
+  if (fiche) return [...(fiche.preoccupations ?? []), ...fiche.questions];
   const valeurs = new URLSearchParams(location.search).get("themes")?.split(",") ?? [];
   const valides = new Set([...questions.preoccupations, ...questions.situations].map(item => item.id));
   return [...new Set(valeurs)].filter(id => valides.has(id));
+}
+
+function origineCatalogue() {
+  const fiche = ficheDansAdresse();
+  return fiche ? "mission:" + fiche.id : suggestionsCatalogue().join(",");
 }
 
 function commencer(sujets) {
@@ -100,7 +121,7 @@ function commencer(sujets) {
   }
   selection = sujets;
   reprise = null;
-  const chemin = parcours(questions, selection, reponses);
+  const chemin = cheminActif();
   if (!chemin.includes(RELANCE)) delete reponses[RELANCE];
   mettreAjour(chemin[0]);
 }
@@ -133,6 +154,7 @@ function carteTheme(theme, suggeres) {
 function afficherSituations() {
   const liens = suggestionsCatalogue();
   const suggestions = [...new Set([...liens, ...selection])];
+  const priorite = ficheCatalogue()?.questionPrioritaire;
   const preoccupations = questions.preoccupations.filter(item => suggestions.includes(item.id));
   const questionsCouvertes = new Set(preoccupations.flatMap(item => item.questions));
   const propositions = [...preoccupations, ...questions.situations.filter(item =>
@@ -148,11 +170,11 @@ function afficherSituations() {
     const contexte = element("fieldset", undefined, "catalogue-choices suggestions-mission");
     contexte.append(element("legend", liens.length ? "Questions liées à la mission consultée" : "Sujets de votre parcours précédent"));
     const choix = element("div", undefined, "choices");
-    for (const sujet of propositions) {
+    for (const sujet of [...propositions.filter(item => item.id === priorite), ...propositions.filter(item => item.id !== priorite)]) {
       choix.append(option("checkbox", "situation", sujet.id, sujet.titre ?? sujet.situation, selection.includes(sujet.id)));
     }
     contexte.append(choix);
-    if (liens.length) contexte.append(bouton("Explorer les questions de cette fiche", () => commencer(liens)));
+    if (liens.length) contexte.append(bouton("Explorer les questions de cette fiche", () => commencer(priorite ? [priorite] : liens)));
     form.append(contexte);
   }
 
@@ -166,7 +188,7 @@ function afficherSituations() {
   const estimation = element("p", undefined, "intro-question");
   estimation.setAttribute("role", "status");
   function annoncerQuestions() {
-    const nombre = situationsRetenues(questions, selection).length;
+    const nombre = situationsRetenues(questions, selection, {}, ficheCatalogue()).length;
     estimation.textContent = nombre ? nombre + (nombre === 1 ? " question de départ" : " questions de départ") +
       ". Des précisions peuvent s’ajouter selon vos réponses." : "";
   }
@@ -178,7 +200,7 @@ function afficherSituations() {
     if (evenement.target.name !== "situation") return;
     selection = [...form.querySelectorAll('input[name="situation"]:checked')].map(entree => entree.value);
     annoncerQuestions();
-    if (!parcours(questions, selection, reponses).includes(RELANCE)) delete reponses[RELANCE];
+    if (!cheminActif().includes(RELANCE)) delete reponses[RELANCE];
     sauvegarder();
     erreur.textContent = "";
   });
@@ -221,7 +243,7 @@ function afficherSituations() {
 }
 
 function avancer(id) {
-  const chemin = parcours(questions, selection, reponses);
+  const chemin = cheminActif();
   const suite = chemin[chemin.indexOf(id) + 1];
   if (!suite) reprise = null;
   mettreAjour(suite ?? "synthese");
@@ -256,14 +278,14 @@ function afficherOrientation(theme, chemin) {
 
 function afficherPrecision() {
   const id = etape;
-  const chemin = parcours(questions, selection, reponses);
+  const chemin = cheminActif();
   const orientation = selection.includes(INCERTAIN) && questions.themes.find(theme => theme.id === id);
   if (orientation) return afficherOrientation(orientation, chemin);
   const index = chemin.indexOf(id);
   const form = element("form");
   const progression = element("p", undefined, "eyebrow");
   function actualiserProgression() {
-    const total = parcours(questions, selection, reponses).length;
+    const total = cheminActif().length;
     progression.textContent = "Étape " + (index + 1) + " sur " + total + " à ce stade";
   }
   actualiserProgression();
@@ -351,7 +373,7 @@ function afficherPrecision() {
 }
 
 function afficherSynthese() {
-  const bilan = evaluer(questions, selection, reponses);
+  const bilan = evaluer(questions, selection, reponses, ficheCatalogue());
   const contexte = [];
   if (!notes.contextePasse && notes.contexte?.trim()) contexte.push(notes.contexte.trim());
   const aApprofondir = bilan.incertitudes.filter(point => [ACCORD, INCERTAIN].includes(point.id)).map(point =>
@@ -363,7 +385,7 @@ function afficherSynthese() {
   } else if (verificationPour(ACCORD) && reponses[ACCORD] === "incertain") {
     aApprofondir.push(verificationPour(ACCORD));
   }
-  const themes = organiserParThemes(questions, selection, reponses, bilan);
+  const themes = organiserParThemes(questions, selection, reponses, bilan, ficheCatalogue());
   const exemples = new Map();
   const pistes = bilan.pistes.map(({ domaine, motifs }) => ({
     domaine,
@@ -386,7 +408,7 @@ function afficherSynthese() {
   return dessinerSynthese({
     resultat, fiches, brouillon,
     modifier: () => {
-      const chemin = parcours(questions, selection, reponses);
+      const chemin = cheminActif();
       mettreAjour(chemin.includes(reprise) || reprise === "situation" ? reprise : chemin.at(-1) ?? "situation");
     },
     recommencer: () => {
@@ -438,14 +460,16 @@ async function charger() {
     return;
   }
   const contexte = suggestionsCatalogue();
-  if (contexte.length && contexte.join(",") !== origine) {
+  const fiche = ficheDansAdresse();
+  if (contexte.length && origineCatalogue() !== origine) {
     const memoire = history.state?.selectionCatalogue;
     reinitialiserEtat();
     depuisCatalogue = true;
+    idMissionCatalogue = fiche?.id ?? "";
     selection = Array.isArray(memoire) ? memoire.filter(id => contexte.includes(id) ||
-      questions.themes.some(theme => theme.id === id)) : contexte;
+      questions.themes.some(theme => theme.id === id)) : fiche ? [fiche.questionPrioritaire] : contexte;
   }
-  const chemin = parcours(questions, selection, reponses);
+  const chemin = cheminActif();
   if (!["situation", "synthese", ...chemin].includes(etape)) etape = "situation";
   afficher(depuisBouton);
 }
@@ -458,12 +482,19 @@ function reinitialiserEtat() {
   etape = "situation";
   reprise = null;
   origine = "";
+  idMissionCatalogue = "";
   themeAccueil = "";
   depuisCatalogue = false;
 }
 
 export function reinitialiserQuestionnaire(cibler = false) {
   reinitialiserEtat();
+  const fiche = ficheDansAdresse();
+  if (fiche) {
+    idMissionCatalogue = fiche.id;
+    selection = [fiche.questionPrioritaire];
+    depuisCatalogue = true;
+  }
   if (questions) afficher(cibler);
 }
 

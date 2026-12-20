@@ -165,15 +165,15 @@
     {
       "id": "outils",
       "domaine": "M03",
-      "titre": "Fiabiliser un classeur Excel métier",
-      "action": "Faire saisir les mêmes dossiers par deux personnes, tester une valeur interdite et vérifier le comportement en accès simultané.",
+      "titre": "Faire évoluer un classeur métier",
+      "action": "Choisir une saisie terrain et vérifier quelles informations et actions doivent rester disponibles.",
       "exemple": "16"
     },
     {
       "id": "competences",
       "domaine": "M02",
-      "titre": "Former les équipes à la Data et à l’IA",
-      "action": "Évaluer un exercice réalisé sans aide, puis vérifier quelques semaines plus tard la réutilisation de la compétence au travail.",
+      "titre": "Former les collaborateurs aux données et à l’IA",
+      "action": "Choisir une situation du poste, un résultat à vérifier et l’outil déjà disponible.",
       "exemple": "14"
     },
     {
@@ -207,9 +207,30 @@
     {
       "id": "devis-complexes",
       "domaine": "M03",
-      "titre": "Transmettre les règles des devis complexes",
-      "action": "Comparer les propositions avec des devis validés, puis faire chiffrer un cas inédit à un nouveau collègue avec l’aide des experts.",
+      "titre": "Transmettre et automatiser les règles de chiffrage",
+      "action": "Confier un devis complexe à un collègue et relever les règles et exceptions qu’il ne retrouve pas.",
       "exemple": "21"
+    },
+    {
+      "id": "qualifier-donnees",
+      "domaine": "M01",
+      "titre": "Fiabiliser les données avant de les exploiter",
+      "action": "Vérifier sur un échantillon les doublons, les champs manquants et les formats. Noter les défauts qui changent le résultat.",
+      "exemple": "qualite-donnees"
+    },
+    {
+      "id": "preparer-donnees",
+      "domaine": "M03",
+      "titre": "Automatiser la préparation des données",
+      "action": "Suivre un export jusqu’à sa destination, modifier une colonne et vérifier comment détecter l’anomalie et relancer le chargement.",
+      "exemple": "preparation-donnees"
+    },
+    {
+      "id": "outil-pilotage",
+      "domaine": "M04",
+      "titre": "Construire un tableau de bord adapté",
+      "action": "Choisir une décision concrète, calculer un indicateur sur des données connues et vérifier si votre outil peut l’afficher.",
+      "exemple": "outil-pilotage"
     }
   ],
   "actionGenerale": "Choisir une situation de travail récente, décrire les étapes et vérifier les réglages disponibles dans les outils que vous utilisez déjà."

@@ -884,6 +884,34 @@ dialog::backdrop { background: rgb(17 59 46 / .35); }
 }
 
 /* Illustrations et simulations du catalogue. */
+.catalogue .filtres-metier { margin-block-start: .65rem; padding-block-start: .65rem; border-top: 1px solid var(--line); }
+.catalogue .filtres-metier a { font-size: .85rem; }
+.catalogue .filtre-compte {
+  display: inline-flex; min-width: 1.5em; justify-content: center; margin-inline-start: .25em;
+  border: 1px solid currentColor; border-radius: 1em; padding-inline: .2em; font-size: .78em;
+}
+.catalogue .fiche-formats { margin-block: .4rem .8rem; color: var(--body); font-size: .88rem; }
+.catalogue .visuel-chiffre { display: block; margin-block: .15rem; color: var(--green); font-size: 1.25rem; }
+.catalogue .visuel-note { margin-block-start: .6rem; font-size: .9rem; }
+.catalogue .visuel-tableau .demo-table table { table-layout: fixed; overflow-wrap: anywhere; }
+.catalogue .visuel-tableau .demo-table table:has(thead th:nth-child(4)) { min-width: 24rem; }
+.donnees-catalogue { margin-block: clamp(2.5rem, 6vw, 5rem); }
+.donnees-catalogue > p { max-width: 74ch; }
+.flux-donnees, .usages-donnees ul { display: grid; list-style: none; padding: 0; gap: .6rem; }
+.flux-donnees { margin-block: 1rem; text-align: center; gap: 1.4rem; }
+.flux-donnees > li { position: relative; }
+.flux-donnees > li + li::before {
+  content: "↓" / ""; position: absolute; inset: -.72rem auto auto 50%; transform: translate(-50%, -50%);
+  color: var(--green); font-weight: 700;
+}
+.flux-donnees > li:not(.usages-donnees), .usages-donnees ul > li {
+  border: 1px solid var(--line); border-radius: 6px; padding: .55rem .65rem; background: var(--wash);
+}
+.usages-donnees ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.usages-donnees ul > li { background: var(--mint); }
+.flux-donnees li > span { display: block; font-size: .88rem; }
+.donnees-transmission { border-inline-start: 2px solid var(--rust); padding-inline-start: .7rem; }
+@media (max-width: 530px) { .usages-donnees ul { grid-template-columns: 1fr; } }
 .catalogue .mission-visuel {
   margin-block: .8rem 1rem; padding: clamp(.7rem, 1.8vw, 1.1rem); border: 1px solid var(--line);
   border-radius: 8px; background: var(--wash);

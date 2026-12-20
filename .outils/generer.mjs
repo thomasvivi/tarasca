@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { canauxContact } from "../js/contact.js";
-import { schemaMission, typesMissions, validerMissions, validerProjet, validerQuestions } from "../js/donnees.js";
+import { domaines, schemaMission, typesMissions, validerMissions, validerProjet, validerQuestions } from "../js/donnees.js";
 
 const racine = new URL("../", import.meta.url);
 const echapper = valeur => String(valeur).replace(/[&<>"']/g, signe =>
@@ -16,6 +16,7 @@ function lienRessource(valeur) {
 function lienEvaluation(fiche) {
   const themes = [...(fiche.preoccupations ?? []), ...(fiche.questions ?? [])];
   const parametres = new URLSearchParams({ mode: themes.length ? "exploration" : "projet" });
+  if (fiche.questionPrioritaire) parametres.set("mission", fiche.id);
   if (themes.length) parametres.set("themes", themes.join(","));
   return "../evaluer-vos-besoins/?" + parametres;
 }
@@ -25,13 +26,21 @@ function dessin(trace, vue, classe) {
     '" aria-hidden="true"><path d="' + trace + '"/></svg>';
 }
 
-function schema(fiche) {
-  const { type, etapes, legende, blocs } = schemaMission(fiche);
+function schema({ type, etapes, legende, blocs, colonnes, lignes, note }) {
+  if (type === "tableau") {
+    return '<figure class="mission-visuel visuel-tableau"><figcaption>' + echapper(legende) + '</figcaption>' +
+      '<div class="demo-table" role="region" tabindex="0" aria-label="' + echapper(legende) + '"><table aria-label="' + echapper(legende) + '">' +
+      '<thead><tr>' + colonnes.map(titre => '<th scope="col">' + echapper(titre) + '</th>').join("") + '</tr></thead><tbody>' +
+      lignes.map(([entete, ...cellules]) => '<tr><th scope="row">' + echapper(entete) + '</th>' +
+        cellules.map(cellule => '<td>' + echapper(cellule) + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>' +
+      (note ? '<p class="visuel-note">' + echapper(note) + '</p>' : '') + '</figure>';
+  }
   if (blocs) {
     return '<figure class="mission-visuel visuel-' + type + '">' +
       '<figcaption>' + echapper(legende) + '</figcaption><dl>' +
-      blocs.map(({ titre, texte }) => '<div><dt>' + echapper(titre) +
-        '</dt><dd>' + echapper(texte) + '</dd></div>').join("") + '</dl></figure>';
+      blocs.map(({ titre, texte, valeur }) => '<div><dt>' + echapper(titre) +
+        '</dt><dd>' + (valeur ? '<strong class="visuel-chiffre">' + echapper(valeur) + '</strong> ' : '') +
+        echapper(texte) + '</dd></div>').join("") + '</dl></figure>';
   }
   const noeud = texte => '<span class="mini-node">' + echapper(texte) + '</span>';
   if (type === "comparaison") {
@@ -47,7 +56,7 @@ function schema(fiche) {
 
 const rubriques = {
   situation: "Situation", intervention: "Notre intervention", livrable: "Ce que vous recevez",
-  reprise: "Ce que vous pouvez reprendre sans nous", benefice: "Bénéfice attendu", verification: "Comment le vérifier"
+  reprise: "Ce que vos équipes pourront faire en autonomie", benefice: "Bénéfice attendu", verification: "Comment le vérifier"
 };
 
 function termes(paires) {
@@ -78,10 +87,13 @@ function ficheHtml(fiche) {
   const qualification = fiche.mention ? typesMissions[type] + " · " + fiche.mention : typesMissions[type];
   const etiquettes = [...(fiche.secteurs ?? []), ...(fiche.thematiques ?? [])];
   const codes = fiche.domaines.map(domaine => '<span class="mission-code ' + domaine.toLowerCase() +
-    '">' + domaine + '</span>').join("");
+    '" title="' + echapper(domaines[domaine]) + '">' + domaine + '<span class="sr-only"> · ' +
+    echapper(domaines[domaine]) + '</span></span>').join("");
+  const filtres = ' data-categorie="' + fiche.categoriePrincipale + '" data-metiers="' + fiche.themesMetier.join(" ") + '"' +
+    (fiche.miseEnAvant ? ' data-phares=""' : '');
   const methode = fiche.lienMethode === "chiffrage" ? "../methode/cas-chiffrage/" : "../methode/#" + fiche.lienMethode;
   return [
-    '        <details id="exemple-' + fiche.id + '" data-domaines="' + fiche.domaines.join(" ") + '" data-type="' + type + '">',
+    '        <details id="exemple-' + fiche.id + '" data-domaines="' + fiche.domaines.join(" ") + '" data-type="' + type + '"' + filtres + '>',
     '          <summary>',
     '            <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#' + (fiche.picto ?? "documents") + '"/></svg>',
     '            <span class="fiche-presentation">',
@@ -95,8 +107,10 @@ function ficheHtml(fiche) {
     '          <div class="example-detail">',
     '            <p class="fiche-type eyebrow">' + echapper(qualification) + '</p>',
     etiquettes.length && '            <p class="fiche-thematiques">' + echapper(etiquettes.join(" · ")) + '</p>',
-    fiche.schema && '            ' + schema(fiche),
+    fiche.formats?.length && '            <p class="fiche-formats"><strong>Formats possibles</strong> · ' + echapper(fiche.formats.join(" · ")) + '</p>',
+    fiche.schema && '            ' + schema(schemaMission(fiche)),
     fiche.demonstration && '            <div class="mission-demo" data-demonstration="' + fiche.demonstration + '" hidden></div>',
+    ...(fiche.illustrations ?? []).map(illustration => '            ' + schema(illustration)),
     '            <dl class="fiche-contenu">',
     termes(Object.entries(rubriques).filter(([cle]) => fiche[cle]?.trim()).map(([cle, titre]) => [titre, fiche[cle]])),
     '            </dl>',

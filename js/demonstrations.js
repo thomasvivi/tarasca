@@ -100,15 +100,15 @@ function jauges(valeurs) {
   return liste;
 }
 
-function lireScenario({ scenarios }, controles) {
-  const option = choix("Situation", scenarios.map(([label], index) => [index, label]), controles);
+function lireScenario({ scenarios }, controles, libelle = "Situation") {
+  const option = choix(libelle, scenarios.map(([label], index) => [index, label]), controles);
   return () => [listeResultats(scenarios[option.selectedIndex][1])];
 }
 
 const rendus = {
   connaissances: lireScenario,
   donnees: lireScenario,
-  formation: lireScenario,
+  formation: (data, controles) => lireScenario(data, controles, "Métier ou responsabilité"),
   prospects(data, controles) {
     const enrichir = caseACocher("Simuler la recherche d’informations", false, controles);
     const decision = choix("Votre décision", [["", "Aucune décision"], ...data.decisions.map(label => [label, label])], controles);
@@ -134,16 +134,18 @@ const rendus = {
     ];
   },
   rapport(data, controles) {
-    const scenario = choix("État des fichiers", data.scenarios.map(([libelle], i) => [i, libelle]), controles);
+    const scenario = choix("Situation de la journée", data.scenarios.map(({ libelle }, i) => [i, libelle]), controles);
     const seuil = nombre("Seuil d’alerte pour les relances en retard", data.seuil, 500, 1, controles);
     return () => {
-      const [, chiffres] = data.scenarios[scenario.selectedIndex];
+      const { valeurs, statut } = data.scenarios[scenario.selectedIndex];
       const seuilActuel = seuil() ?? data.seuil;
       return [
-        listeResultats(data.indicateurs.map((label, i) => [label,
-          chiffres[i] === null ? "Indisponible : fichier des devis manquant" :
-            i === 5 ? euros.format(chiffres[i]) : nombres.format(chiffres[i])])),
-        element("p", chiffres[3] > seuilActuel ? "Alerte : relances en retard au-delà du seuil de " + seuilActuel + "."
+        element("p", statut),
+        listeResultats(data.indicateurs.map(([id, label]) => {
+          const valeur = valeurs[id];
+          return [label, typeof valeur === "number" ? (id === "ca" ? euros : nombres).format(valeur) : valeur ?? "Donnée absente"];
+        })),
+        element("p", valeurs.relances > seuilActuel ? "Alerte : relances en retard au-delà du seuil de " + seuilActuel + "."
           : "Le seuil de relances n’est pas dépassé.")
       ];
     };
