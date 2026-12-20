@@ -1,0 +1,454 @@
+{
+  "connaissances": {
+    "titre": "Consulter les réponses et leurs sources",
+    "note": "Réponses écrites à l’avance pour des documents fictifs. L’exercice illustre la recherche documentaire et la vérification humaine.",
+    "scenarios": [
+      [
+        "Comment traiter un retour standard ?",
+        [
+          [
+            "Réponse",
+            "Ouvrir un dossier de retour et vérifier la référence de la commande."
+          ],
+          [
+            "Source et extrait",
+            "Procédure Retours, v3, 10/03/2026. « Relever le numéro de commande avant d’ouvrir le dossier. »"
+          ],
+          [
+            "Information à demander",
+            "Le numéro de commande du matériel."
+          ]
+        ]
+      ],
+      [
+        "Quel délai appliquer à un retour après réparation ?",
+        [
+          [
+            "Réponse",
+            "Les deux documents donnent des délais différents. Le responsable doit confirmer la règle applicable."
+          ],
+          [
+            "Version 2 • Consigne atelier",
+            "08/01/2025. « Retour accepté sous dix jours. »"
+          ],
+          [
+            "Version 3 • Procédure Retours",
+            "10/03/2026. « Pour les articles réparés, appliquer le délai du contrat. »"
+          ],
+          [
+            "Information à demander",
+            "Le contrat et la procédure applicable à ce cas."
+          ]
+        ]
+      ],
+      [
+        "Comment traiter un retour hors garantie à l’étranger ?",
+        [
+          [
+            "Réponse",
+            "Les documents disponibles ne permettent pas de conclure."
+          ],
+          [
+            "Sources examinées",
+            "Procédure Retours v3 et consigne atelier v2. Elles concernent les retours nationaux."
+          ],
+          [
+            "Information manquante",
+            "Les conditions du contrat international. Demander un avis métier."
+          ]
+        ]
+      ]
+    ]
+  },
+  "donnees": {
+    "titre": "Voir quelles données répondent à une question",
+    "note": "Questions et résultats fictifs préparés à l’avance. Les exemples illustrent des calculs et rapprochements vérifiables.",
+    "scenarios": [
+      [
+        "Quels clients commandent moins alors que leur marge unitaire augmente ?",
+        [
+          [
+            "Résultat calculé",
+            "Client A : 12 puis 9 commandes. Marge unitaire de 8 € à 12 €."
+          ],
+          [
+            "Sources",
+            "Clients.xlsx et Commandes.xlsx pour les volumes, Factures.xlsx et Tarifs.xlsx pour la marge."
+          ],
+          [
+            "Contrôle",
+            "Vérifier que les périodes sont de même durée et que les coûts s’appliquent aux dates facturées."
+          ]
+        ]
+      ],
+      [
+        "Quelles commandes ne sont pas encore facturées ?",
+        [
+          [
+            "Résultat calculé",
+            "Dossiers A-03 et B-01."
+          ],
+          [
+            "Sources",
+            "Commandes.xlsx et Factures.xlsx, rapprochés par numéro de commande."
+          ],
+          [
+            "Contrôle",
+            "Contrôler la présence d’un acompte avant de conclure à une facture manquante."
+          ]
+        ]
+      ]
+    ]
+  },
+  "prospects": {
+    "titre": "Enrichir une fiche prospect fictive",
+    "note": "Simulation locale. Les entreprises, l’identifiant et les documents sont fictifs. Aucune prospection ne part de cette fiche.",
+    "initiale": [
+      [
+        "Prospect",
+        "Atelier Rivage"
+      ],
+      [
+        "Activité",
+        "À confirmer"
+      ],
+      [
+        "Historique",
+        "Une demande reçue par courriel sans précision sur le service recherché."
+      ]
+    ],
+    "enrichie": [
+      [
+        "Identité et activité",
+        "SIM-AR-014 · maintenance de matériel. Source : registre fictif."
+      ],
+      [
+        "Historique",
+        "Une demande de centralisation de documents. Source : note de contact interne fictive."
+      ],
+      [
+        "Incertitude",
+        "Nom proche d’une autre entreprise. Identité confirmée dans le registre fictif, qualification à vérifier."
+      ],
+      [
+        "Données manquantes",
+        "Taille de l’équipe, calendrier et budget."
+      ],
+      [
+        "Piste proposée",
+        "Approfondir le besoin avant de choisir de reprendre contact."
+      ]
+    ],
+    "decisions": [
+      "Contacter",
+      "Approfondir",
+      "Reporter",
+      "Écarter"
+    ]
+  },
+  "paiements": {
+    "titre": "Projeter les encaissements dans le temps",
+    "note": "Simulation illustrative. La date estimée utilise un retard habituel fictif. Elle ne prédit pas un impayé.",
+    "factures": [
+      [
+        "Client A",
+        4600,
+        "2027-01-26",
+        16
+      ],
+      [
+        "Client B",
+        2900,
+        "2027-02-04",
+        10
+      ],
+      [
+        "Client C",
+        6200,
+        "2027-02-24",
+        12
+      ],
+      [
+        "Client D",
+        1800,
+        "2027-03-05",
+        0
+      ]
+    ]
+  },
+  "rapport": {
+    "titre": "Essayer le rapport quotidien",
+    "note": "Données commerciales fictives. Un indicateur indisponible demande une vérification.",
+    "seuil": 15,
+    "indicateurs": [
+      "Nouveaux prospects",
+      "Nouveaux clients",
+      "Devis réalisés",
+      "Relances en retard",
+      "Opportunités sans activité depuis 30 jours",
+      "Chiffre d’affaires signé"
+    ],
+    "scenarios": [
+      [
+        "Tous les fichiers sont reçus",
+        [
+          24,
+          6,
+          12,
+          17,
+          8,
+          14500
+        ]
+      ],
+      [
+        "Le fichier des devis manque",
+        [
+          24,
+          6,
+          null,
+          17,
+          8,
+          14500
+        ]
+      ],
+      [
+        "Aucune nouvelle activité",
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "Le seuil de relance est dépassé",
+        [
+          16,
+          4,
+          8,
+          26,
+          10,
+          9600
+        ]
+      ]
+    ]
+  },
+  "formation": {
+    "titre": "Choisir un profil de formation",
+    "note": "Exemples de parcours à adapter aux activités de l’équipe.",
+    "scenarios": [
+      [
+        "Direction",
+        [
+          [
+            "Objectif",
+            "Choisir un usage et décider de ses critères d’évaluation."
+          ],
+          [
+            "Compétences",
+            "Coûts, risques et gouvernance."
+          ],
+          [
+            "Projet d’application",
+            "Comparer un usage d’IA avec le processus actuel."
+          ]
+        ]
+      ],
+      [
+        "Fonctions support",
+        [
+          [
+            "Objectif",
+            "Fiabiliser des tâches de bureautique avec des outils existants."
+          ],
+          [
+            "Compétences",
+            "Rédaction assistée, vérification et automatisation."
+          ],
+          [
+            "Projet d’application",
+            "Produire un brouillon et le relire avec une grille métier."
+          ]
+        ]
+      ],
+      [
+        "Commerciaux",
+        [
+          [
+            "Objectif",
+            "Préparer un rendez-vous à partir des données du CRM."
+          ],
+          [
+            "Compétences",
+            "Lire un historique d’achat, demander une synthèse à l’IA et vérifier les informations."
+          ],
+          [
+            "Projet d’application",
+            "Préparer un rendez-vous sur un dossier fictif et confronter la synthèse au dossier source."
+          ]
+        ]
+      ]
+    ]
+  },
+  "segments": {
+    "titre": "Prédire le profil d’un client",
+    "note": "Simulation sur des clients fictifs. Le modèle compare le nombre d’achats sur douze mois et le nombre de jours depuis le dernier achat. Les trois clients annotés dont les comportements sont les plus proches votent pour un profil.",
+    "exemples": [
+      [
+        "Client A",
+        18,
+        12,
+        "Client régulier"
+      ],
+      [
+        "Client B",
+        22,
+        7,
+        "Client régulier"
+      ],
+      [
+        "Client C",
+        15,
+        25,
+        "Client régulier"
+      ],
+      [
+        "Client D",
+        2,
+        21,
+        "Acheteur ponctuel"
+      ],
+      [
+        "Client E",
+        4,
+        45,
+        "Acheteur ponctuel"
+      ],
+      [
+        "Client F",
+        3,
+        12,
+        "Acheteur ponctuel"
+      ],
+      [
+        "Client G",
+        12,
+        195,
+        "Client à réactiver"
+      ],
+      [
+        "Client H",
+        8,
+        165,
+        "Client à réactiver"
+      ],
+      [
+        "Client I",
+        16,
+        145,
+        "Client à réactiver"
+      ]
+    ],
+    "clients": [
+      [
+        "Nouveau cas A",
+        17,
+        18
+      ],
+      [
+        "Nouveau cas B",
+        3,
+        35
+      ],
+      [
+        "Nouveau cas C",
+        10,
+        176
+      ],
+      [
+        "Nouveau cas D",
+        9,
+        85
+      ]
+    ]
+  },
+  "fiabilite": {
+    "titre": "Tester la capacité de reprise d’un outil fictif",
+    "note": "Exercice de continuité et de maintenance. Les résultats décrivent les hypothèses saisies dans cette simulation.",
+    "protections": [
+      [
+        "documentation",
+        "Documentation à jour",
+        true
+      ],
+      [
+        "sauvegarde",
+        "Restauration testée",
+        false
+      ],
+      [
+        "tests",
+        "Tests métier",
+        true
+      ],
+      [
+        "droits",
+        "Accès par rôle",
+        false
+      ],
+      [
+        "versions",
+        "Historique des versions",
+        true
+      ]
+    ],
+    "scenarios": [
+      [
+        "Départ de la personne qui a créé l’outil",
+        [
+          "documentation",
+          "versions"
+        ],
+        "Un collègue dispose des procédures et peut retrouver la version utilisée.",
+        "La reprise dépend encore de ce que savait la personne partie."
+      ],
+      [
+        "Suppression accidentelle de données",
+        [
+          "sauvegarde"
+        ],
+        "Une restauration peut être rejouée suivant la procédure qui a été testée.",
+        "La récupération reste incertaine sans restauration vérifiée."
+      ],
+      [
+        "Modification d’une règle commerciale",
+        [
+          "tests",
+          "versions"
+        ],
+        "L’équipe peut vérifier le résultat de la nouvelle règle et retrouver l’ancienne version.",
+        "La nouvelle règle peut produire des résultats inattendus sans contrôle reproductible."
+      ],
+      [
+        "Arrivée d’un nouveau salarié",
+        [
+          "droits",
+          "documentation"
+        ],
+        "Le salarié reçoit des droits adaptés et des instructions pour reprendre ses tâches.",
+        "L’équipe doit vérifier que les accès et les consignes conviennent au poste."
+      ],
+      [
+        "Mise à jour d’une dépendance",
+        [
+          "tests",
+          "versions"
+        ],
+        "L’équipe peut vérifier le fonctionnement et revenir à la version précédente si nécessaire.",
+        "L’équipe doit préparer un essai et pouvoir retrouver la version précédente."
+      ]
+    ]
+  }
+}

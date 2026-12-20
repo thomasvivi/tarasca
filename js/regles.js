@@ -72,7 +72,9 @@ export function contientUnProjet(description, reponses) {
 // La description est reprise telle quelle. Seuls les sujets cochés orientent les pistes et les exemples.
 export function evaluerProjet(configuration, description, reponses, sujetsChoisis) {
   const besoinLibre = description.trim();
-  const sujets = configuration.sujets.filter(sujet => sujetsChoisis.includes(sujet.domaine));
+  const sujets = configuration.sujets.filter(sujet => sujetsChoisis.includes(sujet.id ?? sujet.domaine));
+  const pistes = new Map();
+  const exemples = new Map();
   const resultat = {
     contexte: [], preoccupations: [], pistes: [], actions: [], aApprofondir: [], exemples: [],
     etat: sujets.length ? "pistes" : besoinLibre ? "besoin-libre" : "a-preciser",
@@ -90,11 +92,17 @@ export function evaluerProjet(configuration, description, reponses, sujetsChoisi
   }
 
   for (const sujet of sujets) {
-    resultat.pistes.push({ domaine: sujet.domaine, motifs: ["Vous avez choisi d’examiner ce sujet dans votre projet."] });
+    if (!pistes.has(sujet.domaine)) pistes.set(sujet.domaine, []);
+    pistes.get(sujet.domaine).push(sujet.titre);
     resultat.preoccupations.push(sujet.titre);
     resultat.actions.push(sujet.action);
-    resultat.exemples.push({ id: sujet.exemple, domaine: sujet.domaine });
+    if (sujet.exemple && !exemples.has(sujet.exemple)) {
+      exemples.set(sujet.exemple, { id: sujet.exemple, domaine: sujet.domaine });
+    }
   }
+  resultat.pistes = [...pistes].map(([domaine, motifs]) => ({ domaine, motifs }));
+  resultat.actions = [...new Set(resultat.actions)];
+  resultat.exemples = [...exemples.values()];
   if (!sujets.length) {
     resultat.bilan = besoinLibre
       ? "Votre demande figure dans cette synthèse. Vous pouvez choisir les sujets à approfondir pour préciser les pistes d’accompagnement."
@@ -111,11 +119,12 @@ export function evaluer(questions, selection, reponses) {
   const pistes = new Map();
   const incertitudes = [];
 
-  function examiner(question, reponse, exemples = [question.exemple]) {
+  function examiner(question, reponse, exemples = question.exemple ? [question.exemple] : []) {
     if (difficulte(reponse)) {
       const motif = {
         id: question.id, situation: question.situation, question: question.question, reponse,
-        verification: question.verification, exemples: [...new Set(exemples)], rythme: question.rythme
+        verification: reponse === "partiel" ? "Partir de ce qui fonctionne déjà. " + question.verification : question.verification,
+        exemples: [...new Set(exemples)], rythme: question.rythme
       };
       for (const domaine of [question.domaine, ...(question.missionsComplementaires ?? [])]) {
         if (!pistes.has(domaine)) pistes.set(domaine, []);
@@ -130,20 +139,15 @@ export function evaluer(questions, selection, reponses) {
   }
 
   for (const situation of retenues) {
-    const exemples = [situation.exemple];
-    if (situation.id === reutilisee.id) {
-      exemples.push(...concernes.map(item => questions.relance.exemples[item.id]).filter(Boolean));
-    }
-    examiner(situation, reponses[situation.id], exemples);
+    examiner(situation, reponses[situation.id]);
   }
 
-  // La relance ne compte que si une difficulté D, E ou F reste présente.
-  // Lorsque G est retenue, sa propre réponse et sa vérification couvrent déjà la relance.
+  // La relance reprend uniquement les exemples des besoins qui l’ont déclenchée.
   if (concernes.length && !retenues.includes(reutilisee)) {
     examiner({
       ...reutilisee, id: RELANCE, situation: "Vérifier les outils en place",
       question: questions.relance.question
-    }, reponses[RELANCE], concernes.map(item => questions.relance.exemples[item.id] ?? reutilisee.exemple));
+    }, reponses[RELANCE], concernes.map(item => questions.relance.exemples[item.id]).filter(Boolean));
   }
 
   if (!retenues.length) {
@@ -201,7 +205,8 @@ export function organiserParThemes(questions, selection, reponses, bilan) {
     if (difficulte(reponse)) groupe.vigilances.push(question.situation + " (" + questions.reponses[reponse] + ")");
     if (reponse === "incertain" || reponse === null) groupe.aPreciser.push(
       question.question + (reponse === null ? " (question passée)" : ""));
-    if (reponse !== null) groupe.actions.add(question.verification);
+    if (reponse !== null) groupe.actions.add(reponse === "partiel"
+      ? "Partir de ce qui fonctionne déjà. " + question.verification : question.verification);
     for (const domaine of missions.get(question.id) ?? []) groupe.accompagnements.add(domaine);
   }
   return questions.themes.flatMap(theme => {

@@ -61,26 +61,155 @@
     {
       "domaine": "M01",
       "titre": "Cadrer les usages de l’IA",
-      "action": "Choisir un usage et noter ce qu’il doit améliorer, les risques à vérifier et les règles déjà en place.",
-      "exemple": "15"
+      "action": "Choisir un usage et noter ce qu’il doit améliorer, les risques à vérifier et les règles déjà en place."
     },
     {
       "domaine": "M02",
       "titre": "Développer les compétences et accompagner les équipes",
-      "action": "Choisir une situation de travail et repérer avec l’équipe ce qu’elle sait déjà faire et ce qu’elle souhaite apprendre.",
-      "exemple": "08"
+      "action": "Choisir une situation de travail et repérer avec l’équipe ce qu’elle sait déjà faire et ce qu’elle souhaite apprendre."
     },
     {
       "domaine": "M03",
       "titre": "Fiabiliser les données, les outils ou les processus",
-      "action": "Rejouer un dossier récent avec les outils existants et repérer la première ressaisie, erreur ou donnée manquante.",
-      "exemple": "12"
+      "action": "Rejouer un dossier récent avec les outils existants et repérer la première ressaisie, erreur ou donnée manquante."
     },
     {
       "domaine": "M04",
       "titre": "Concevoir des applications et des systèmes intelligents",
-      "action": "Décrire le résultat minimal attendu et vérifier si un réglage ou une solution existante permet déjà de l’atteindre.",
+      "action": "Décrire le résultat minimal attendu et vérifier si un réglage ou une solution existante permet déjà de l’atteindre."
+    },
+    {
+      "id": "preparer-ia",
+      "domaine": "M01",
+      "titre": "Évaluer nos usages actuels de l’IA",
+      "action": "Rejouer trois tâches avec les licences actuelles et comparer le temps de reprise, la qualité et les difficultés restantes.",
+      "exemple": "usages-ia"
+    },
+    {
+      "id": "couts-ia",
+      "domaine": "M01",
+      "titre": "Mesurer les coûts et les bénéfices de l’IA",
+      "action": "Chronométrer un échantillon avant et après sur une qualité comparable, puis rapprocher les coûts des factures et du temps de maintenance.",
+      "exemple": "15"
+    },
+    {
+      "id": "reorganisation",
+      "domaine": "M02",
+      "titre": "Réorganiser une équipe après un départ",
+      "action": "Mesurer les délais, la qualité, les heures supplémentaires et les difficultés de remplacement pendant une période de pointe.",
+      "exemple": "organisation-equipe"
+    },
+    {
+      "id": "evolution-metier",
+      "domaine": "M02",
+      "titre": "Adapter les compétences à un métier qui évolue",
+      "action": "Faire traiter le même dossier inédit avant et après la formation. Comparer les erreurs repérées et la justification des décisions.",
+      "exemple": "08"
+    },
+    {
+      "id": "transmettre",
+      "domaine": "M02",
+      "titre": "Transmettre le savoir-faire et retrouver les procédures",
+      "action": "Tester avec de nouveaux collègues des questions courantes, des procédures contradictoires et des questions sans réponse dans le fonds.",
+      "exemple": "18"
+    },
+    {
+      "id": "interroger-donnees",
+      "domaine": "M04",
+      "titre": "Interroger des données issues de plusieurs fichiers",
+      "action": "Comparer les réponses à des calculs de référence, puis retirer un fichier pour vérifier que l’assistant signale le calcul impossible.",
+      "exemple": "04"
+    },
+    {
+      "id": "qualifier-prospects",
+      "domaine": "M03",
+      "titre": "Qualifier de nouveaux prospects",
+      "action": "Comparer le temps passé et les erreurs de rapprochement sur un échantillon de prospects déjà qualifiés.",
+      "exemple": "07"
+    },
+    {
+      "id": "prevoir-paiements",
+      "domaine": "M03",
+      "titre": "Anticiper les encaissements",
+      "action": "Tester les dates estimées sur des mois déjà clos et comparer l’erreur à celle d’une prévision fondée sur les seules échéances.",
+      "exemple": "encaissements"
+    },
+    {
+      "id": "traiter-mails",
+      "domaine": "M03",
+      "titre": "Trier les messages et repérer les urgences",
+      "action": "Rejouer une semaine de messages anonymisés et mesurer les urgences manquées et les dossiers mal orientés.",
+      "exemple": "tri-mails"
+    },
+    {
+      "id": "developper-activite",
+      "domaine": "M04",
+      "titre": "Créer un service numérique à partir de notre expertise",
+      "action": "Comparer les restitutions à l’analyse des consultants sur des cas types, puis mesurer l’utilité et l’intérêt des clients pilotes.",
       "exemple": "20"
+    },
+    {
+      "id": "donnees",
+      "domaine": "M03",
+      "titre": "Harmoniser les chiffres entre services",
+      "action": "Rapprocher un mois complet de commandes, factures et règlements avec les responsables de chaque chiffre.",
+      "exemple": "17"
+    },
+    {
+      "id": "rapports",
+      "domaine": "M03",
+      "titre": "Automatiser un rapport d’activité",
+      "action": "Rejouer une journée normale, une journée sans activité et une journée avec un fichier absent. Vérifier les chiffres et les alertes.",
+      "exemple": "12"
+    },
+    {
+      "id": "outils",
+      "domaine": "M03",
+      "titre": "Fiabiliser un classeur Excel métier",
+      "action": "Faire saisir les mêmes dossiers par deux personnes, tester une valeur interdite et vérifier le comportement en accès simultané.",
+      "exemple": "16"
+    },
+    {
+      "id": "competences",
+      "domaine": "M02",
+      "titre": "Former les équipes à la Data et à l’IA",
+      "action": "Évaluer un exercice réalisé sans aide, puis vérifier quelques semaines plus tard la réutilisation de la compétence au travail.",
+      "exemple": "14"
+    },
+    {
+      "id": "archives-papier",
+      "domaine": "M03",
+      "titre": "Exploiter des archives papier",
+      "action": "Faire relire un lot réunissant plusieurs époques et qualités de document, et mesurer les erreurs par champ avant d’étendre le chantier.",
+      "exemple": "13"
+    },
+    {
+      "id": "segmenter-clients",
+      "domaine": "M01",
+      "titre": "Segmenter un portefeuille de clients",
+      "action": "Définir les profils avec l’équipe et réserver un échantillon de clients annotés pour vérifier les prédictions du modèle.",
+      "exemple": "segmentation-clients"
+    },
+    {
+      "id": "application",
+      "domaine": "M04",
+      "titre": "Concevoir une application métier",
+      "action": "Tester un cycle complet de location, dont une réservation en conflit, un matériel immobilisé et une restitution avec état des lieux.",
+      "exemple": "application-metier"
+    },
+    {
+      "id": "fiabiliser-ia",
+      "domaine": "M04",
+      "titre": "Vérifier des outils développés avec l’IA",
+      "action": "Faire restaurer une sauvegarde par une autre personne et vérifier les calculs de marge sur des cas approuvés par le métier.",
+      "exemple": "fiabilite-outils-ia"
+    },
+    {
+      "id": "devis-complexes",
+      "domaine": "M03",
+      "titre": "Transmettre les règles des devis complexes",
+      "action": "Comparer les propositions avec des devis validés, puis faire chiffrer un cas inédit à un nouveau collègue avec l’aide des experts.",
+      "exemple": "21"
     }
   ],
   "actionGenerale": "Choisir une situation de travail récente, décrire les étapes et vérifier les réglages disponibles dans les outils que vous utilisez déjà."

@@ -1,5 +1,5 @@
 import { conserverBrouillon, lireBrouillon } from "./brouillon.js";
-import { chargerProjet, element } from "./donnees.js";
+import { chargerProjet, domaines, element } from "./donnees.js";
 import { champ } from "./formulaires.js";
 import { contientUnProjet, evaluerProjet } from "./regles.js";
 import { dessinerSynthese, mettreAJourImpression } from "./synthese.js";
@@ -91,20 +91,31 @@ function afficherFormulaire(cibler) {
   sujetsPanel.append(element("p", "Vos choix permettent d’associer des pistes et des exemples à votre description."));
   const choix = element("fieldset", undefined, "choices");
   choix.append(element("legend", "Sujets à examiner", "sr-only"));
-  for (const { domaine, titre } of configuration.sujets) {
+  function option({ id, domaine, titre }) {
     const ligne = element("label", undefined, "option");
     const entree = element("input");
     entree.type = "checkbox";
-    entree.value = domaine;
-    entree.checked = sujets.includes(domaine);
+    entree.value = id ?? domaine;
+    entree.checked = sujets.includes(entree.value);
     ligne.append(entree, element("span", titre));
-    choix.append(ligne);
+    return ligne;
   }
-  choix.addEventListener("change", () => {
-    sujets = Array.from(choix.querySelectorAll("input:checked"), entree => entree.value);
+  choix.append(...configuration.sujets.filter(sujet => !sujet.id).map(option));
+  sujetsPanel.append(choix);
+  for (const [domaine, titre] of Object.entries(domaines)) {
+    const sujetsDomaine = configuration.sujets.filter(sujet => sujet.id && sujet.domaine === domaine);
+    if (!sujetsDomaine.length) continue;
+    const groupe = element("details", undefined, "project-details");
+    groupe.open = sujetsDomaine.some(sujet => sujets.includes(sujet.id));
+    const options = element("div", undefined, "choices");
+    options.append(...sujetsDomaine.map(option));
+    groupe.append(element("summary", titre), options);
+    sujetsPanel.append(groupe);
+  }
+  sujetsPanel.addEventListener("change", () => {
+    sujets = Array.from(sujetsPanel.querySelectorAll("input:checked"), entree => entree.value);
     sauvegarder();
   });
-  sujetsPanel.append(choix);
 
   const erreur = element("p", undefined, "form-error");
   erreur.setAttribute("role", "alert");

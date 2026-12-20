@@ -58,6 +58,12 @@ function dateConsultation(valeur) {
 function validerSchema(fiche) {
   if (!Object.hasOwn(fiche, "schema")) return !Object.hasOwn(fiche, "comparaison");
   const schema = schemaMission(fiche);
+  if (schema && ["decision", "indicateurs", "comparatif", "dossier", "matrice", "parcours", "branches", "architecture"].includes(schema.type)) {
+    if (!texte(schema.legende) || !Array.isArray(schema.blocs) || schema.blocs.length < 2) return false;
+    if (schema.type === "branches" && schema.blocs.length !== 4) return false;
+    if (schema.type === "architecture" && schema.blocs.length !== 6) return false;
+    return schema.blocs.every(bloc => bloc && texte(bloc.titre) && texte(bloc.texte));
+  }
   return schema && ["processus", "comparaison"].includes(schema.type) &&
     Array.isArray(schema.etapes) && schema.etapes.length >= 3 && schema.etapes.length <= 4 &&
     schema.etapes.every(texte) && (schema.type !== "comparaison" || schema.etapes.length === 3);
@@ -75,8 +81,11 @@ export function validerMissions(fiches) {
       Array.isArray(fiche[cle]) && fiche[cle].every(texte)) &&
     (!Object.hasOwn(fiche, "benefice") || typeof fiche.benefice === "string") &&
     (fiche.lienDemonstration == null || lienRessource(fiche.lienDemonstration)) &&
+    (!Object.hasOwn(fiche, "demonstration") || /^[a-z]+$/.test(fiche.demonstration) && fiche.schema) &&
     (!Object.hasOwn(fiche, "sources") || Array.isArray(fiche.sources) &&
       fiche.sources.every(source => source && texte(source.titre) && lienRessource(source.url) &&
+        (!Object.hasOwn(source, "organisme") || texte(source.organisme)) &&
+        (!Object.hasOwn(source, "annee") || Number.isInteger(source.annee) && source.annee >= 1900) &&
         (!Object.hasOwn(source, "consulte") || dateConsultation(source.consulte)))) &&
     ["resume", "mention", "sousTitre", "reprise"].every(cle => !Object.hasOwn(fiche, cle) || texte(fiche[cle])) &&
     ["picto", "lienMethode"].every(cle => !Object.hasOwn(fiche, cle) || /^[a-z][a-z-]*$/.test(fiche[cle])) &&
@@ -99,7 +108,8 @@ export function validerQuestions(questions, fiches) {
     questions.situations.length === 0 || !questions.situations.every(situation =>
       situation && typeof situation.id === "string" && /^[A-Z][A-Z0-9-]*$/.test(situation.id) &&
       ["situation", "question", "verification"].every(champ => texte(situation[champ])) &&
-      Object.hasOwn(domaines, situation.domaine) && identifiants.has(situation.exemple) &&
+      Object.hasOwn(domaines, situation.domaine) &&
+      (!Object.hasOwn(situation, "exemple") || identifiants.has(situation.exemple)) &&
       (!Object.hasOwn(situation, "missionsComplementaires") ||
         Array.isArray(situation.missionsComplementaires) && uniques(situation.missionsComplementaires) &&
         situation.missionsComplementaires.every(domaine => domaine !== situation.domaine && Object.hasOwn(domaines, domaine))) &&
@@ -162,8 +172,10 @@ export function validerProjet(projet, fiches) {
     ) || !uniques(projet.champs.map(champ => champ.id)) ||
     !Array.isArray(projet.sujets) || !projet.sujets.length || !projet.sujets.every(sujet =>
       sujet && Object.hasOwn(domaines, sujet.domaine) && texte(sujet.titre) &&
-      texte(sujet.action) && ids.has(sujet.exemple)
-    ) || !uniques(projet.sujets.map(sujet => sujet.domaine))) {
+      texte(sujet.action) &&
+      (!Object.hasOwn(sujet, "id") || typeof sujet.id === "string" && /^[a-z][a-z-]*$/.test(sujet.id)) &&
+      (!Object.hasOwn(sujet, "exemple") || ids.has(sujet.exemple))
+    ) || !uniques(projet.sujets.map(sujet => sujet.id ?? sujet.domaine))) {
     throw new Error("Champs du parcours projet invalides");
   }
   return projet;

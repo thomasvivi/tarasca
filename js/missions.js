@@ -1,5 +1,7 @@
 import { chargerDomaines, domaines, element, fichesDuFiltre, lienFiche } from "./donnees.js";
 
+import { ouvrirDemonstration } from "./demonstrations.js";
+
 const filtres = document.querySelector("#filtres");
 const titre = document.querySelector("#domaine-titre");
 const compteur = document.querySelector("#compte-exemples");
@@ -16,6 +18,14 @@ const fiches = [...document.querySelectorAll("#exemples > details")].map(panneau
   type: panneau.dataset.type,
   panneau
 }));
+
+for (const { panneau } of fiches) {
+  const demonstration = panneau.querySelector("[data-demonstration]");
+  if (!demonstration) continue;
+  const ouvrir = () => { if (panneau.open) ouvrirDemonstration(demonstration); };
+  panneau.addEventListener("toggle", ouvrir);
+  ouvrir();
+}
 
 let presentations;
 let filtreAffiche;

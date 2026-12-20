@@ -26,15 +26,19 @@
         "FEUILLE-ROUTE",
         "RENTABILITE",
         "RISQUES",
-        "S"
+        "S",
+        "SEGMENTS"
       ],
       "preoccupations": [
         "preparer-ia",
-        "couts-ia"
+        "couts-ia",
+        "segmenter-clients"
       ],
       "pistes": [
         "M01",
-        "M02"
+        "M02",
+        "M03",
+        "M04"
       ]
     },
     {
@@ -55,16 +59,23 @@
         "K",
         "T",
         "IA-RESPONSABLE",
-        "CONNAISSANCES"
+        "CONNAISSANCES",
+        "FORMATION-DATA",
+        "CHARGE",
+        "DEVIS"
       ],
       "preoccupations": [
         "competences",
-        "transmettre"
+        "transmettre",
+        "reorganisation",
+        "evolution-metier",
+        "devis-complexes"
       ],
       "pistes": [
         "M01",
         "M02",
-        "M03"
+        "M03",
+        "M04"
       ]
     },
     {
@@ -90,19 +101,29 @@
         "PERTES",
         "U",
         "L",
-        "O"
+        "O",
+        "TRI-MAILS",
+        "PAIEMENTS",
+        "CHARGE",
+        "DEVIS"
       ],
       "preoccupations": [
         "processus",
         "rapports",
         "anomalies",
         "suivi-interventions",
-        "pertes-financieres"
+        "pertes-financieres",
+        "traiter-mails",
+        "prevoir-paiements",
+        "reorganisation",
+        "qualifier-prospects",
+        "devis-complexes"
       ],
       "pistes": [
         "M02",
         "M03",
-        "M04"
+        "M04",
+        "M01"
       ]
     },
     {
@@ -128,14 +149,20 @@
         "Q",
         "EVOLUTION-OUTILS",
         "C",
-        "F"
+        "F",
+        "INTERROGER",
+        "ARCHIVES",
+        "AUDIT-OUTIL"
       ],
       "preoccupations": [
         "donnees",
         "outils",
         "application",
         "faisabilite",
-        "developper-activite"
+        "developper-activite",
+        "interroger-donnees",
+        "archives-papier",
+        "fiabiliser-ia"
       ],
       "pistes": [
         "M01",
@@ -165,10 +192,14 @@
         "H",
         "J",
         "L",
-        "EVOLUTION-OUTILS"
+        "EVOLUTION-OUTILS",
+        "CHARGE",
+        "AUDIT-OUTIL"
       ],
       "preoccupations": [
-        "anticiper"
+        "anticiper",
+        "reorganisation",
+        "fiabiliser-ia"
       ],
       "pistes": [
         "M01",
@@ -181,7 +212,8 @@
   "complements": {
     "A": [
       "RENTABILITE",
-      "RISQUES"
+      "RISQUES",
+      "SEGMENTS"
     ],
     "I": [
       "S",
@@ -189,32 +221,40 @@
     ],
     "B": [
       "T",
-      "IA-RESPONSABLE"
+      "IA-RESPONSABLE",
+      "FORMATION-DATA"
     ],
     "J": [
-      "K"
+      "K",
+      "CHARGE"
     ],
     "H": [
-      "CONNAISSANCES"
+      "CONNAISSANCES",
+      "DEVIS"
     ],
     "D": [
       "EXCEPTIONS",
       "CONTROLES",
-      "U"
+      "U",
+      "TRI-MAILS"
     ],
     "P": [
-      "PERTES"
+      "PERTES",
+      "PAIEMENTS"
     ],
     "INTEROPERABILITE": [
       "E"
     ],
     "N": [
       "ACCES",
-      "S"
+      "S",
+      "INTERROGER",
+      "ARCHIVES"
     ],
     "O": [
       "G",
-      "EVOLUTION-OUTILS"
+      "EVOLUTION-OUTILS",
+      "AUDIT-OUTIL"
     ],
     "G": [
       "Q"
@@ -227,7 +267,8 @@
     "MAINTENANCE": [
       "AUTONOMIE",
       "COMPRENDRE-AUTOMATISATIONS",
-      "H"
+      "H",
+      "AUDIT-OUTIL"
     ],
     "SUIVI": [
       "RESPONSABILITES"
@@ -240,15 +281,14 @@
       "question": "Savez-vous évaluer l’intérêt de l’IA pour une tâche précise ?",
       "domaine": "M01",
       "verification": "Comparer une tâche avec et sans IA. Inclure les coûts, le temps de relecture et les conséquences d’une erreur.",
-      "exemple": "15"
+      "exemple": "usages-ia"
     },
     {
       "id": "B",
       "situation": "Faire évoluer les pratiques",
       "question": "L’équipe sait-elle traiter les cas difficiles avec ses outils actuels ?",
       "domaine": "M02",
-      "verification": "Observer une exception et vérifier le paramétrage avant de choisir une formation.",
-      "exemple": "08"
+      "verification": "Observer une exception et vérifier le paramétrage avant de choisir une formation."
     },
     {
       "id": "C",
@@ -263,8 +303,7 @@
       "situation": "Éviter les doubles saisies",
       "question": "Une correction est-elle reprise une seule fois dans les outils concernés ?",
       "domaine": "M03",
-      "verification": "Rejouer une commande corrigée et vérifier son identifiant.",
-      "exemple": "01"
+      "verification": "Rejouer une commande corrigée et vérifier son identifiant."
     },
     {
       "id": "E",
@@ -272,7 +311,7 @@
       "question": "Vos équipes retrouvent-elles facilement la version applicable et autorisée ?",
       "domaine": "M03",
       "verification": "Vérifier le classement, les versions et les droits avant d’envisager un assistant.",
-      "exemple": "16"
+      "exemple": "18"
     },
     {
       "id": "F",
@@ -280,7 +319,7 @@
       "question": "Les règles actuelles vous permettent-elles de repérer les conflits de planning ?",
       "domaine": "M03",
       "verification": "Examiner un conflit et distinguer les contraintes impératives des préférences.",
-      "exemple": "10"
+      "exemple": "16"
     },
     {
       "id": "G",
@@ -288,7 +327,7 @@
       "question": "Une solution à votre disposition couvre-t-elle le besoin envisagé ?",
       "domaine": "M04",
       "verification": "Comparer un paramétrage, un outil disponible et le développement sur mesure.",
-      "exemple": "20"
+      "exemple": "application-metier"
     },
     {
       "id": "H",
@@ -296,7 +335,7 @@
       "question": "Une autre personne sait-elle reprendre la tâche et expliquer le résultat ?",
       "domaine": "M02",
       "verification": "Faire rejouer un dossier par un collègue et relever les points à documenter.",
-      "exemple": "16"
+      "exemple": "18"
     },
     {
       "id": "I",
@@ -304,7 +343,7 @@
       "question": "Avez-vous défini les règles d’utilisation de l’IA dans votre organisation ?",
       "domaine": "M01",
       "verification": "Lister les usages autorisés, les données à protéger et la personne qui valide les exceptions.",
-      "exemple": "02"
+      "exemple": "usages-ia"
     },
     {
       "id": "J",
@@ -320,23 +359,21 @@
       "question": "Vos salariés sont-ils accompagnés dans l’évolution de leurs pratiques professionnelles ?",
       "domaine": "M02",
       "verification": "Rejouer avec l’équipe une situation de travail qui a changé et noter où un appui serait utile.",
-      "exemple": "14"
+      "exemple": "08"
     },
     {
       "id": "L",
       "situation": "Repérer les activités susceptibles d’évoluer",
       "question": "Savez-vous quelles activités pourraient évoluer avec l’automatisation ?",
       "domaine": "M01",
-      "verification": "Cartographier une activité récurrente, puis repérer les exceptions et les décisions qui doivent rester humaines.",
-      "exemple": "15"
+      "verification": "Cartographier une activité récurrente, puis repérer les exceptions et les décisions qui doivent rester humaines."
     },
     {
       "id": "M",
       "situation": "Anticiper les conséquences de l’IA",
       "question": "Avez-vous identifié les conséquences possibles de l’IA sur votre activité ?",
       "domaine": "M01",
-      "verification": "Choisir un processus métier et décrire avec l’équipe ce qui pourrait changer, ainsi que les effets à vérifier.",
-      "exemple": "17"
+      "verification": "Choisir un processus métier et décrire avec l’équipe ce qui pourrait changer, ainsi que les effets à vérifier."
     },
     {
       "id": "N",
@@ -352,15 +389,14 @@
       "question": "Pouvez-vous réaliser la tâche de façon fiable avec l’outil actuel ?",
       "domaine": "M03",
       "verification": "Rejouer une tâche dans l’outil actuel. Vérifier ses règles de calcul ou d’import et noter les contournements manuels.",
-      "exemple": "12"
+      "exemple": "16"
     },
     {
       "id": "P",
       "situation": "Repérer les prestations non facturées",
       "question": "Savez-vous rapprocher chaque intervention terminée de son contrat et de sa facture pour repérer les oublis ?",
       "domaine": "M03",
-      "verification": "Comparer un échantillon d’interventions, de factures et de contrats avec l’outil existant. Mettre à part les prestations couvertes avant toute régularisation.",
-      "exemple": "19"
+      "verification": "Comparer un échantillon d’interventions, de factures et de contrats avec l’outil existant. Mettre à part les prestations couvertes avant toute régularisation."
     },
     {
       "id": "Q",
@@ -375,8 +411,7 @@
       "situation": "Vérifier les informations extraites d’un document",
       "question": "L’équipe peut-elle retrouver les informations décisives dans les documents d’origine et vérifier qu’elles sont à jour ?",
       "domaine": "M01",
-      "verification": "Comparer une extraction avec deux versions d’un document et vérifier qui valide les échéances.",
-      "exemple": "02"
+      "verification": "Comparer une extraction avec deux versions d’un document et vérifier qui valide les échéances."
     },
     {
       "id": "T",
@@ -384,7 +419,7 @@
       "question": "Vos équipes peuvent-elles construire un indicateur et expliquer à partir de quelles données il est calculé ?",
       "domaine": "M02",
       "verification": "Faire reconstruire un indicateur sur un dossier réel, puis vérifier qu’un collègue peut expliquer son calcul.",
-      "exemple": "03"
+      "exemple": "14"
     },
     {
       "id": "U",
@@ -408,7 +443,7 @@
       "question": "Savez-vous quelles erreurs ou divulgations poseront problème pour l’usage envisagé ?",
       "domaine": "M01",
       "verification": "Prendre un cas d’usage, recenser ses données sensibles et imaginer les conséquences d’une réponse fausse.",
-      "exemple": "09"
+      "exemple": "usages-ia"
     },
     {
       "id": "FEUILLE-ROUTE",
@@ -416,7 +451,7 @@
       "question": "Avez-vous défini les prochaines étapes de vos projets numériques ?",
       "domaine": "M01",
       "verification": "Classer les projets par utilité, effort, risques et capacité de l’équipe, puis choisir un premier essai.",
-      "exemple": "15"
+      "exemple": "usages-ia"
     },
     {
       "id": "IA-RESPONSABLE",
@@ -432,31 +467,28 @@
       "question": "Les règles métier essentielles sont-elles accessibles aux personnes qui en ont besoin ?",
       "domaine": "M02",
       "verification": "Choisir une procédure importante, demander à un collègue de la retrouver et signaler les exceptions qui manquent.",
-      "exemple": "16"
+      "exemple": "18"
     },
     {
       "id": "EXCEPTIONS",
       "situation": "Traiter les situations inhabituelles",
       "question": "Vos équipes savent-elles comment traiter un dossier qui sort de la procédure habituelle ?",
       "domaine": "M03",
-      "verification": "Rejouer une exception récente et préciser qui intervient, à quel moment et avec quelles informations.",
-      "exemple": "01"
+      "verification": "Rejouer une exception récente et préciser qui intervient, à quel moment et avec quelles informations."
     },
     {
       "id": "CONTROLES",
       "situation": "Détecter les oublis dans le travail courant",
       "question": "Disposez-vous d’un contrôle pour repérer les dossiers oubliés ?",
       "domaine": "M03",
-      "verification": "Choisir un passage de relais entre deux équipes et vérifier comment elles repèrent un dossier resté sans suite.",
-      "exemple": "19"
+      "verification": "Choisir un passage de relais entre deux équipes et vérifier comment elles repèrent un dossier resté sans suite."
     },
     {
       "id": "PERTES",
       "situation": "Repérer les pertes évitables",
       "question": "Savez-vous repérer les dysfonctionnements qui entraînent une perte financière ?",
       "domaine": "M03",
-      "verification": "Examiner quelques dossiers et rapprocher ressaisies, retards ou prestations non facturées de leurs conséquences observables.",
-      "exemple": "19"
+      "verification": "Examiner quelques dossiers et rapprocher ressaisies, retards ou prestations non facturées de leurs conséquences observables."
     },
     {
       "id": "INTEROPERABILITE",
@@ -464,15 +496,14 @@
       "question": "Les informations utiles passent-elles d’un logiciel à l’autre sans nouvelle saisie ?",
       "domaine": "M03",
       "verification": "Suivre une donnée entre deux outils et vérifier les fonctions d’import ou d’export avant d’envisager une intégration.",
-      "exemple": "10"
+      "exemple": "17"
     },
     {
       "id": "ACCES",
       "situation": "Adapter les accès aux responsabilités",
       "question": "Chaque collaborateur peut-il accéder aux seules données nécessaires à son travail ?",
       "domaine": "M01",
-      "verification": "Choisir un fichier sensible, vérifier les droits des personnes concernées et convenir de qui les met à jour.",
-      "exemple": "02"
+      "verification": "Choisir un fichier sensible, vérifier les droits des personnes concernées et convenir de qui les met à jour."
     },
     {
       "id": "EVOLUTION-OUTILS",
@@ -480,23 +511,21 @@
       "question": "Pouvez-vous faire évoluer un outil quand vos règles métier changent ?",
       "domaine": "M04",
       "verification": "Prendre une règle susceptible de changer, vérifier qui peut la modifier et comment tester le résultat sur un dossier.",
-      "exemple": "21"
+      "exemple": "16"
     },
     {
       "id": "VEILLE",
       "situation": "Suivre les évolutions utiles au métier",
       "question": "Savez-vous où repérer les évolutions technologiques utiles à votre activité ?",
       "domaine": "M01",
-      "verification": "Choisir deux sources métier et noter quand et avec qui faire le point sur une évolution pertinente.",
-      "exemple": "15"
+      "verification": "Choisir deux sources métier et noter quand et avec qui faire le point sur une évolution pertinente."
     },
     {
       "id": "COMPRENDRE-AUTOMATISATIONS",
       "situation": "Comprendre les traitements automatisés",
       "question": "Vos équipes peuvent-elles expliquer ce qu’un traitement automatisé fait sur un dossier ?",
       "domaine": "M02",
-      "verification": "Faire suivre un dossier à un collègue de l’entrée au résultat et lui demander de repérer une étape qui exige un contrôle humain.",
-      "exemple": "12"
+      "verification": "Faire suivre un dossier à un collègue de l’entrée au résultat et lui demander de repérer une étape qui exige un contrôle humain."
     },
     {
       "id": "MAINTENANCE",
@@ -504,7 +533,6 @@
       "question": "Disposez-vous des compétences nécessaires pour entretenir vos outils essentiels ?",
       "domaine": "M04",
       "verification": "Choisir une intervention de maintenance courante. Vérifier qui sait l’effectuer, où sont les consignes et comment tester le résultat.",
-      "exemple": "21",
       "missionsComplementaires": [
         "M02"
       ]
@@ -514,16 +542,14 @@
       "situation": "Poursuivre une activité sans un prestataire",
       "question": "Pouvez-vous poursuivre une activité essentielle si votre prestataire est indisponible ?",
       "domaine": "M02",
-      "verification": "Simuler une absence de prestataire. Vérifier les accès, la documentation et les tâches qu’un collègue peut reprendre.",
-      "exemple": "16"
+      "verification": "Simuler une absence de prestataire. Vérifier les accès, la documentation et les tâches qu’un collègue peut reprendre."
     },
     {
       "id": "RESPONSABILITES",
       "situation": "Décider des évolutions numériques",
       "question": "Savez-vous qui décide lorsqu’un outil numérique doit évoluer ?",
       "domaine": "M01",
-      "verification": "Prendre une demande récente et nommer les personnes qui proposent, testent, valident et suivent le changement.",
-      "exemple": "17"
+      "verification": "Prendre une demande récente et nommer les personnes qui proposent, testent, valident et suivent le changement."
     },
     {
       "id": "SUIVI",
@@ -531,8 +557,79 @@
       "question": "Avez-vous prévu des points réguliers pour revoir vos outils et vos priorités numériques ?",
       "domaine": "M01",
       "verification": "Fixer un premier point de revue pour examiner les incidents, les compétences à transmettre et les décisions à prendre.",
-      "exemple": "21",
       "rythme": "suivi"
+    },
+    {
+      "id": "CHARGE",
+      "situation": "Absorber un départ dans l’équipe",
+      "question": "Avez-vous vérifié que l’équipe pourra absorber un départ sans surcharge durable ?",
+      "domaine": "M02",
+      "verification": "Mesurer la charge en période normale et en pointe avec l’équipe, y compris les activités qui dépendent d’une seule compétence.",
+      "exemple": "organisation-equipe"
+    },
+    {
+      "id": "INTERROGER",
+      "situation": "Poser une question sur plusieurs sources",
+      "question": "Pouvez-vous obtenir une réponse vérifiable quand un calcul nécessite plusieurs fichiers ou logiciels ?",
+      "domaine": "M04",
+      "verification": "Rejouer une question nécessitant deux fichiers et vérifier les définitions, les droits et la possibilité de reproduire le calcul.",
+      "exemple": "04"
+    },
+    {
+      "id": "PAIEMENTS",
+      "situation": "Anticiper les encaissements",
+      "question": "Vos prévisions tiennent-elles compte des dates auxquelles les clients règlent effectivement leurs factures ?",
+      "domaine": "M03",
+      "verification": "Comparer sur deux périodes closes les échéances, les dates réelles et l’erreur de la prévision actuelle.",
+      "exemple": "encaissements"
+    },
+    {
+      "id": "TRI-MAILS",
+      "situation": "Trier les messages et repérer les urgences",
+      "question": "Votre équipe oriente-t-elle les messages entrants sans laisser passer les urgences ?",
+      "domaine": "M03",
+      "verification": "Rejouer une journée de messages anonymisés et mesurer les urgences manquées et les dossiers mal orientés.",
+      "exemple": "tri-mails"
+    },
+    {
+      "id": "FORMATION-DATA",
+      "situation": "Former les équipes à la Data et à l’IA",
+      "question": "Vos formations en Data et en IA correspondent-elles aux acquis et aux situations de travail de chaque profil ?",
+      "domaine": "M02",
+      "verification": "Choisir un profil et un cas de travail, vérifier les acquis et définir un exercice d’application adapté.",
+      "exemple": "14"
+    },
+    {
+      "id": "ARCHIVES",
+      "situation": "Exploiter les archives papier",
+      "question": "Pouvez-vous retrouver et analyser les informations utiles dans vos archives papier ?",
+      "domaine": "M03",
+      "verification": "Échantillonner plusieurs générations de documents et relever les champs qui restent illisibles après numérisation.",
+      "exemple": "13"
+    },
+    {
+      "id": "SEGMENTS",
+      "situation": "Comprendre les profils des clients existants",
+      "question": "Pouvez-vous distinguer les profils de vos clients à partir de leur fréquence d’achat, de leur marge et de leur activité récente ?",
+      "domaine": "M01",
+      "verification": "Vérifier sur quelques clients si les historiques d’achat permettent de définir des exemples de profils que l’équipe reconnaît.",
+      "exemple": "segmentation-clients"
+    },
+    {
+      "id": "AUDIT-OUTIL",
+      "situation": "Vérifier des outils développés avec l’IA",
+      "question": "Pouvez-vous vérifier les calculs, les accès et la reprise de vos outils développés avec l’IA ?",
+      "domaine": "M04",
+      "verification": "Sur une copie, refaire un calcul de référence et vérifier qu’un collègue peut restaurer une sauvegarde et retrouver la version du code.",
+      "exemple": "fiabilite-outils-ia"
+    },
+    {
+      "id": "DEVIS",
+      "situation": "Transmettre les règles de chiffrage",
+      "question": "Une autre personne peut-elle établir un devis complexe, justifier ses calculs et reconnaître les exceptions ?",
+      "domaine": "M03",
+      "verification": "Choisir un devis ancien et demander à un collègue de retrouver les tarifs, les règles et les documents qui justifient le montant.",
+      "exemple": "21"
     }
   ],
   "relance": {
@@ -543,9 +640,9 @@
     ],
     "reutiliser": "G",
     "exemples": {
-      "D": "10",
+      "D": "16",
       "E": "18",
-      "F": "10"
+      "F": "16"
     },
     "question": "Les fonctions disponibles dans vos outils couvrent-elles les opérations nécessaires ?"
   },
@@ -567,8 +664,7 @@
       "id": "competences",
       "titre": "Développer les compétences de mes équipes",
       "questions": [
-        "J",
-        "K"
+        "FORMATION-DATA"
       ]
     },
     {
@@ -613,7 +709,7 @@
       "id": "transmettre",
       "titre": "Préserver et transmettre les connaissances",
       "questions": [
-        "H"
+        "CONNAISSANCES"
       ]
     },
     {
@@ -628,7 +724,7 @@
       "id": "couts-ia",
       "titre": "Mesurer le coût, les bénéfices et les risques des usages de l’IA",
       "questions": [
-        "A"
+        "RENTABILITE"
       ],
       "contextuelle": true
     },
@@ -668,8 +764,87 @@
       "id": "developper-activite",
       "titre": "Développer une nouvelle activité",
       "questions": [
-        "Q",
-        "G"
+        "Q"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "reorganisation",
+      "titre": "Anticiper un départ et la charge de l’équipe",
+      "questions": [
+        "CHARGE"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "evolution-metier",
+      "titre": "Adapter mes pratiques à l’évolution de mon métier",
+      "questions": [
+        "J"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "interroger-donnees",
+      "titre": "Interroger plusieurs fichiers ou logiciels",
+      "questions": [
+        "INTERROGER"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "qualifier-prospects",
+      "titre": "Qualifier de nouveaux prospects",
+      "questions": [
+        "U"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "prevoir-paiements",
+      "titre": "Anticiper mes encaissements",
+      "questions": [
+        "PAIEMENTS"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "traiter-mails",
+      "titre": "Trier les messages entrants et détecter les urgences",
+      "questions": [
+        "TRI-MAILS"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "archives-papier",
+      "titre": "Exploiter des archives papier",
+      "questions": [
+        "ARCHIVES"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "segmenter-clients",
+      "titre": "Mieux connaître mes clients actuels",
+      "questions": [
+        "SEGMENTS"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "fiabiliser-ia",
+      "titre": "Vérifier un outil développé avec l’IA",
+      "questions": [
+        "AUDIT-OUTIL"
+      ],
+      "contextuelle": true
+    },
+    {
+      "id": "devis-complexes",
+      "titre": "Transmettre les règles de chiffrage des devis",
+      "questions": [
+        "DEVIS"
       ],
       "contextuelle": true
     }

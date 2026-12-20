@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { canauxContact } from "../js/contact.js";
-import { schemaMission, typesMissions, validerMissions, validerQuestions } from "../js/donnees.js";
+import { schemaMission, typesMissions, validerMissions, validerProjet, validerQuestions } from "../js/donnees.js";
 
 const racine = new URL("../", import.meta.url);
 const echapper = valeur => String(valeur).replace(/[&<>"']/g, signe =>
@@ -26,7 +26,13 @@ function dessin(trace, vue, classe) {
 }
 
 function schema(fiche) {
-  const { type, etapes } = schemaMission(fiche);
+  const { type, etapes, legende, blocs } = schemaMission(fiche);
+  if (blocs) {
+    return '<figure class="mission-visuel visuel-' + type + '">' +
+      '<figcaption>' + echapper(legende) + '</figcaption><dl>' +
+      blocs.map(({ titre, texte }) => '<div><dt>' + echapper(titre) +
+        '</dt><dd>' + echapper(texte) + '</dd></div>').join("") + '</dl></figure>';
+  }
   const noeud = texte => '<span class="mini-node">' + echapper(texte) + '</span>';
   if (type === "comparaison") {
     return '<div class="mini-comparison" role="group" aria-label="Comparaison des deux calculs">' +
@@ -58,7 +64,9 @@ function sourcesHtml(sources) {
     "              <p>Publications de tiers à titre d’illustration. Les liens s’ouvrent dans un nouvel onglet.</p>",
     "              <ul>",
     ...sources.map(source => '                <li><a href="' + echapper(lienRessource(source.url)) +
-      '" target="_blank" rel="noopener noreferrer">' + echapper(source.titre) + '</a></li>'),
+      '" target="_blank" rel="noopener noreferrer">' + echapper(source.titre) + '</a>' +
+      (source.organisme ? ' · ' + echapper(source.organisme) : '') +
+      (source.annee ? ' · ' + source.annee : '') + '</li>'),
     "              </ul>",
     "            </section>"
   ];
@@ -88,6 +96,7 @@ function ficheHtml(fiche) {
     '            <p class="fiche-type eyebrow">' + echapper(qualification) + '</p>',
     etiquettes.length && '            <p class="fiche-thematiques">' + echapper(etiquettes.join(" · ")) + '</p>',
     fiche.schema && '            ' + schema(fiche),
+    fiche.demonstration && '            <div class="mission-demo" data-demonstration="' + fiche.demonstration + '" hidden></div>',
     '            <dl class="fiche-contenu">',
     termes(Object.entries(rubriques).filter(([cle]) => fiche[cle]?.trim()).map(([cle, titre]) => [titre, fiche[cle]])),
     '            </dl>',
@@ -104,7 +113,7 @@ function ficheHtml(fiche) {
     fiche.lienDemonstration && '              <a href="' + echapper(lienRessource(fiche.lienDemonstration)) + '" target="_blank" rel="noopener">Ouvrir le démonstrateur (nouvel onglet)</a>',
     '              <a href="#exemple-' + fiche.id + '" data-lien-fiche>Lien direct vers la fiche</a>',
     fiche.lienMethode && '              <a href="' + echapper(methode) + '">Lire le récit complet</a>',
-    '              <a href="' + echapper(lienEvaluation(fiche)) + '">Évaluer une situation proche</a>',
+    '              <a href="' + echapper(lienEvaluation(fiche)) + '">Évaluer vos besoins</a>',
     '            </div>',
     '          </div>',
     '        </details>'
@@ -143,7 +152,8 @@ async function remplacerBloc(chemin, marqueur, bloc) {
   if (resultat !== original) await writeFile(fichier, resultat);
 }
 
-const fiches = validerMissions(JSON.parse(await readFile(new URL("donnees/missions.json", racine), "utf8")));
+const lireDonnees = async nom => JSON.parse(await readFile(new URL("donnees/" + nom + ".json", racine), "utf8"));
+const fiches = validerMissions(await lireDonnees("missions"));
 const libellesContact = {
   courriel: "Écrire au cabinet", telephone: "Appeler le cabinet",
   linkedin: "Contacter le cabinet sur LinkedIn", rendezVous: "Prendre rendez-vous"
@@ -151,8 +161,17 @@ const libellesContact = {
 const liens = Object.entries(canauxContact).filter(([, href]) => href).map(([canal, href]) =>
   '          <a class="button secondary" href="' + echapper(href) + '">' + libellesContact[canal] + '</a>');
 
-const questionnaire = validerQuestions(JSON.parse(await readFile(new URL("donnees/questions.json", racine), "utf8")), fiches);
-await remplacerBloc("index.html", "thèmes de l’accueil générés", questionnaire.themes.map(themeAccueil).join("\n"));
+const questionnaire = validerQuestions(await lireDonnees("questions"), fiches);
+validerProjet(await lireDonnees("projet"), fiches);
+const demonstrations = await lireDonnees("demonstrations");
+for (const fiche of fiches) {
+  if (fiche.demonstration && !Object.hasOwn(demonstrations, fiche.demonstration)) {
+    throw new Error("Données de démonstration manquantes : " + fiche.demonstration);
+  }
+}
 await remplacerBloc("missions/index.html", "catalogue généré", fiches.map(ficheHtml).join("\n"));
-await remplacerBloc("evaluer-vos-besoins/index.html", "contact généré", liens.length ?
-  ['        <div class="actions">', ...liens, "        </div>"].join("\n") : "");
+if (!process.argv.includes("--missions")) {
+  await remplacerBloc("index.html", "thèmes de l’accueil générés", questionnaire.themes.map(themeAccueil).join("\n"));
+  await remplacerBloc("evaluer-vos-besoins/index.html", "contact généré", liens.length ?
+    ['        <div class="actions">', ...liens, "        </div>"].join("\n") : "");
+}

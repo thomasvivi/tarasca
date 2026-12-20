@@ -19,11 +19,13 @@ let etape = sauvegarde.etape ?? "situation";
 let reprise = sauvegarde.reprise ?? null;
 let origine = sauvegarde.origine ?? "";
 let themeAccueil = "";
+let depuisCatalogue = false;
 
 function sauvegarder() {
-  if (themeAccueil) {
+  if (themeAccueil || depuisCatalogue) {
     // Une nouvelle sélection ne remplace le brouillon précédent qu’au démarrage du parcours.
-    history.replaceState({ ...history.state, selectionAccueil: selection }, "");
+    const cle = themeAccueil ? "selectionAccueil" : "selectionCatalogue";
+    history.replaceState({ ...history.state, [cle]: selection }, "");
     return;
   }
   conserverBrouillon("exploration", { selection, reponses, notes, brouillon, etape, reprise, origine });
@@ -86,6 +88,7 @@ function suggestionsCatalogue() {
 }
 
 function commencer(sujets) {
+  depuisCatalogue = false;
   if (themeAccueil) {
     themeAccueil = "";
     const adresse = new URL(location.href);
@@ -130,7 +133,10 @@ function carteTheme(theme, suggeres) {
 function afficherSituations() {
   const liens = suggestionsCatalogue();
   const suggestions = [...new Set([...liens, ...selection])];
-  const propositions = [...questions.preoccupations, ...questions.situations].filter(item => suggestions.includes(item.id));
+  const preoccupations = questions.preoccupations.filter(item => suggestions.includes(item.id));
+  const questionsCouvertes = new Set(preoccupations.flatMap(item => item.questions));
+  const propositions = [...preoccupations, ...questions.situations.filter(item =>
+    suggestions.includes(item.id) && !questionsCouvertes.has(item.id))];
   const suggeres = new Set(themesPourSelection(questions, liens).map(theme => theme.id));
   const form = element("form", undefined, "entree-questionnaire");
   form.append(
@@ -193,7 +199,7 @@ function afficherSituations() {
     bouton(questions.choixIncertain, () => commencer([INCERTAIN])));
   if (Object.keys(reponses).length) actions.append(bouton("Voir ma synthèse intermédiaire", voirSynthese));
   form.append(actions);
-  if (themeAccueil && lireBrouillon("exploration")?.selection?.length) {
+  if ((themeAccueil || depuisCatalogue) && lireBrouillon("exploration")?.selection?.length) {
     const reprise = element("a", "Reprendre mon questionnaire précédent", "text-link reprise-questionnaire");
     reprise.href = "./?mode=exploration";
     form.append(reprise);
@@ -433,8 +439,11 @@ async function charger() {
   }
   const contexte = suggestionsCatalogue();
   if (contexte.length && contexte.join(",") !== origine) {
-    etape = "situation";
-    if (!selection.length) selection = contexte;
+    const memoire = history.state?.selectionCatalogue;
+    reinitialiserEtat();
+    depuisCatalogue = true;
+    selection = Array.isArray(memoire) ? memoire.filter(id => contexte.includes(id) ||
+      questions.themes.some(theme => theme.id === id)) : contexte;
   }
   const chemin = parcours(questions, selection, reponses);
   if (!["situation", "synthese", ...chemin].includes(etape)) etape = "situation";
@@ -450,6 +459,7 @@ function reinitialiserEtat() {
   reprise = null;
   origine = "";
   themeAccueil = "";
+  depuisCatalogue = false;
 }
 
 export function reinitialiserQuestionnaire(cibler = false) {
