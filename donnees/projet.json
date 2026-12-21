@@ -123,8 +123,8 @@
     {
       "id": "qualifier-prospects",
       "domaine": "M03",
-      "titre": "Qualifier de nouveaux prospects",
-      "action": "Comparer le temps passé et les erreurs de rapprochement sur un échantillon de prospects déjà qualifiés.",
+      "titre": "Préparer la qualification d’un prospect",
+      "action": "Choisir une fiche et vérifier l’identité de l’entreprise, l’origine des informations et la date du dernier échange.",
       "exemple": "07"
     },
     {
@@ -165,15 +165,15 @@
     {
       "id": "outils",
       "domaine": "M03",
-      "titre": "Faire évoluer un classeur métier",
-      "action": "Choisir une saisie terrain et vérifier quelles informations et actions doivent rester disponibles.",
+      "titre": "Mettre à jour un planning sur le terrain",
+      "action": "Vérifier sur téléphone les champs accessibles et le traitement de deux modifications simultanées.",
       "exemple": "16"
     },
     {
       "id": "competences",
       "domaine": "M02",
-      "titre": "Former les collaborateurs aux données et à l’IA",
-      "action": "Choisir une situation du poste, un résultat à vérifier et l’outil déjà disponible.",
+      "titre": "Former chaque métier aux usages de l’IA",
+      "action": "Prendre un cas du métier et relever les faits que le salarié doit vérifier avant transmission.",
       "exemple": "14"
     },
     {
@@ -231,6 +231,34 @@
       "titre": "Construire un tableau de bord adapté",
       "action": "Choisir une décision concrète, calculer un indicateur sur des données connues et vérifier si votre outil peut l’afficher.",
       "exemple": "outil-pilotage"
+    },
+    {
+      "id": "initiation-ia",
+      "domaine": "M02",
+      "titre": "Débuter avec l’IA au travail",
+      "action": "Faire relire un courriel fictif et demander quelles données retirer avant de l’utiliser avec un assistant.",
+      "exemple": "initiation-ia"
+    },
+    {
+      "id": "formation-analyse",
+      "domaine": "M02",
+      "titre": "Former un salarié à l’analyse de données",
+      "action": "Donner un nouvel export au salarié et lui demander de retrouver le nombre de dossiers clôturés.",
+      "exemple": "formation-analyse"
+    },
+    {
+      "id": "automatiser-poste",
+      "domaine": "M03",
+      "titre": "Simplifier les tâches quotidiennes",
+      "action": "Suivre une pièce reçue jusqu’à son classement et identifier une opération qui suit toujours la même règle.",
+      "exemple": "automatiser-poste"
+    },
+    {
+      "id": "depannage-donnees",
+      "domaine": "M03",
+      "titre": "Corriger un calcul ou un traitement en erreur",
+      "action": "Retrouver un dossier juste et un dossier erroné, puis comparer leurs données de départ et les montants calculés.",
+      "exemple": "depannage-donnees"
     }
   ],
   "actionGenerale": "Choisir une situation de travail récente, décrire les étapes et vérifier les réglages disponibles dans les outils que vous utilisez déjà."

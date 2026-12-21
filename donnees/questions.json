@@ -64,14 +64,18 @@
         "CONNAISSANCES",
         "FORMATION-DATA",
         "CHARGE",
-        "DEVIS"
+        "DEVIS",
+        "INITIATION-IA",
+        "FORMATION-ANALYSE"
       ],
       "preoccupations": [
         "competences",
         "transmettre",
         "reorganisation",
         "evolution-metier",
-        "devis-complexes"
+        "devis-complexes",
+        "initiation-ia",
+        "formation-analyse"
       ],
       "pistes": [
         "M01",
@@ -108,7 +112,8 @@
         "PAIEMENTS",
         "CHARGE",
         "DEVIS",
-        "PREPARATION-DONNEES"
+        "PREPARATION-DONNEES",
+        "AUTOMATISER-POSTE"
       ],
       "preoccupations": [
         "processus",
@@ -121,7 +126,8 @@
         "reorganisation",
         "qualifier-prospects",
         "devis-complexes",
-        "preparer-donnees"
+        "preparer-donnees",
+        "automatiser-poste"
       ],
       "pistes": [
         "M02",
@@ -157,7 +163,8 @@
         "INTERROGER",
         "ARCHIVES",
         "AUDIT-OUTIL",
-        "TABLEAU-PILOTAGE"
+        "TABLEAU-PILOTAGE",
+        "DEPANNAGE-DONNEES"
       ],
       "preoccupations": [
         "donnees",
@@ -168,7 +175,8 @@
         "interroger-donnees",
         "archives-papier",
         "fiabiliser-ia",
-        "outil-pilotage"
+        "outil-pilotage",
+        "depannage-donnees"
       ],
       "pistes": [
         "M01",
@@ -229,7 +237,8 @@
     "B": [
       "T",
       "IA-RESPONSABLE",
-      "FORMATION-DATA"
+      "FORMATION-DATA",
+      "INITIATION-IA"
     ],
     "J": [
       "K",
@@ -244,7 +253,8 @@
       "CONTROLES",
       "U",
       "TRI-MAILS",
-      "PREPARATION-DONNEES"
+      "PREPARATION-DONNEES",
+      "AUTOMATISER-POSTE"
     ],
     "P": [
       "PERTES",
@@ -263,7 +273,8 @@
     "O": [
       "G",
       "EVOLUTION-OUTILS",
-      "AUDIT-OUTIL"
+      "AUDIT-OUTIL",
+      "DEPANNAGE-DONNEES"
     ],
     "G": [
       "Q"
@@ -281,6 +292,12 @@
     ],
     "SUIVI": [
       "RESPONSABILITES"
+    ],
+    "T": [
+      "FORMATION-ANALYSE"
+    ],
+    "L": [
+      "AUTOMATISER-POSTE"
     ]
   },
   "situations": [
@@ -324,10 +341,10 @@
     },
     {
       "id": "F",
-      "situation": "Adapter un planning",
-      "question": "Les équipes sur le terrain peuvent-elles modifier les informations utiles dans le planning, avec des droits adaptés ?",
+      "situation": "Mettre à jour un planning sur le terrain",
+      "question": "Les chefs de site peuvent-ils modifier la date et le statut d’une intervention sans toucher aux autres données ?",
       "domaine": "M03",
-      "verification": "Examiner un conflit et distinguer les contraintes impératives des préférences.",
+      "verification": "Vérifier sur téléphone les champs accessibles et le traitement de deux modifications simultanées.",
       "exemple": "16"
     },
     {
@@ -432,10 +449,10 @@
     },
     {
       "id": "U",
-      "situation": "Rapprocher des fiches de prospection",
-      "question": "L’équipe peut-elle repérer les demandes d’un même prospect et distinguer les sociétés dont les noms sont proches ?",
+      "situation": "Préparer la qualification d’un prospect",
+      "question": "Pouvez-vous retrouver rapidement les informations fiables sur un prospect et ses échanges avec votre équipe ?",
       "domaine": "M03",
-      "verification": "Rapprocher quelques demandes réelles, noter les similitudes et garder les correspondances incertaines pour une vérification humaine.",
+      "verification": "Choisir une fiche et vérifier l’identité de l’entreprise, l’origine des informations et la date du dernier échange.",
       "exemple": "07"
     },
     {
@@ -602,10 +619,10 @@
     },
     {
       "id": "FORMATION-DATA",
-      "situation": "Former les équipes à la Data et à l’IA",
-      "question": "Vos collaborateurs disposent-ils des compétences nécessaires pour utiliser les données et l’IA dans leur métier ?",
+      "situation": "Former chaque métier aux usages de l’IA",
+      "question": "Vos salariés savent-ils utiliser l’IA sur une tâche de leur poste et vérifier les engagements pris au nom de l’entreprise ?",
       "domaine": "M02",
-      "verification": "Choisir un profil et un cas de travail, vérifier les acquis et définir un exercice d’application adapté.",
+      "verification": "Prendre un cas du métier et relever les faits que le salarié doit vérifier avant transmission.",
       "exemple": "14"
     },
     {
@@ -663,6 +680,38 @@
       "domaine": "M04",
       "verification": "Choisir une décision concrète, calculer un indicateur sur des données connues et vérifier si votre outil peut l’afficher.",
       "exemple": "outil-pilotage"
+    },
+    {
+      "id": "INITIATION-IA",
+      "situation": "Débuter avec l’IA au travail",
+      "question": "Vos salariés savent-ils quelles informations ils peuvent confier à une IA et comment vérifier ce qu’elle leur répond ?",
+      "domaine": "M02",
+      "verification": "Faire relire un courriel fictif et demander quelles données retirer avant de l’utiliser avec un assistant.",
+      "exemple": "initiation-ia"
+    },
+    {
+      "id": "FORMATION-ANALYSE",
+      "situation": "Former un salarié à l’analyse de données",
+      "question": "Le salarié chargé du rapport peut-il le mettre à jour et expliquer les résultats sans aide ?",
+      "domaine": "M02",
+      "verification": "Donner un nouvel export au salarié et lui demander de retrouver le nombre de dossiers clôturés.",
+      "exemple": "formation-analyse"
+    },
+    {
+      "id": "AUTOMATISER-POSTE",
+      "situation": "Simplifier les tâches quotidiennes",
+      "question": "Avez-vous déjà simplifié les opérations répétitives qui prennent le plus de temps dans votre journée ?",
+      "domaine": "M03",
+      "verification": "Suivre une pièce reçue jusqu’à son classement et identifier une opération qui suit toujours la même règle.",
+      "exemple": "automatiser-poste"
+    },
+    {
+      "id": "DEPANNAGE-DONNEES",
+      "situation": "Corriger un calcul ou un traitement en erreur",
+      "question": "Vos fichiers ou traitements produisent-ils les résultats attendus sans corrections manuelles récurrentes ?",
+      "domaine": "M03",
+      "verification": "Retrouver un dossier juste et un dossier erroné, puis comparer leurs données de départ et les montants calculés.",
+      "exemple": "depannage-donnees"
     }
   ],
   "relance": {
@@ -904,6 +953,34 @@
         "TABLEAU-PILOTAGE"
       ],
       "contextuelle": true
+    },
+    {
+      "id": "initiation-ia",
+      "titre": "Débuter avec l’IA au travail",
+      "questions": [
+        "INITIATION-IA"
+      ]
+    },
+    {
+      "id": "formation-analyse",
+      "titre": "Former un salarié à l’analyse de données",
+      "questions": [
+        "FORMATION-ANALYSE"
+      ]
+    },
+    {
+      "id": "automatiser-poste",
+      "titre": "Simplifier les tâches quotidiennes",
+      "questions": [
+        "AUTOMATISER-POSTE"
+      ]
+    },
+    {
+      "id": "depannage-donnees",
+      "titre": "Corriger un calcul ou un traitement en erreur",
+      "questions": [
+        "DEPANNAGE-DONNEES"
+      ]
     }
   ]
 }

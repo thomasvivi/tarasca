@@ -56,7 +56,7 @@ function schema({ type, etapes, legende, blocs, colonnes, lignes, note }) {
 
 const rubriques = {
   situation: "Situation", intervention: "Notre intervention", livrable: "Ce que vous recevez",
-  reprise: "Ce que vos équipes pourront faire en autonomie", benefice: "Bénéfice attendu", verification: "Comment le vérifier"
+  benefice: "Bénéfice attendu", reprise: "Ce que vos équipes pourront faire en autonomie", verification: "Comment le vérifier"
 };
 
 function termes(paires) {
@@ -92,6 +92,7 @@ function ficheHtml(fiche) {
   const filtres = ' data-categorie="' + fiche.categoriePrincipale + '" data-metiers="' + fiche.themesMetier.join(" ") + '"' +
     (fiche.miseEnAvant ? ' data-phares=""' : '');
   const methode = fiche.lienMethode === "chiffrage" ? "../methode/cas-chiffrage/" : "../methode/#" + fiche.lienMethode;
+  const illustrations = (fiche.illustrations ?? []).map(illustration => '            ' + schema(illustration));
   return [
     '        <details id="exemple-' + fiche.id + '" data-domaines="' + fiche.domaines.join(" ") + '" data-type="' + type + '"' + filtres + '>',
     '          <summary>',
@@ -110,7 +111,12 @@ function ficheHtml(fiche) {
     fiche.formats?.length && '            <p class="fiche-formats"><strong>Formats possibles</strong> · ' + echapper(fiche.formats.join(" · ")) + '</p>',
     fiche.schema && '            ' + schema(schemaMission(fiche)),
     fiche.demonstration && '            <div class="mission-demo" data-demonstration="' + fiche.demonstration + '" hidden></div>',
-    ...(fiche.illustrations ?? []).map(illustration => '            ' + schema(illustration)),
+    ...(fiche.libelleIllustrations ? [
+      '            <details class="illustrations-fiche">',
+      '              <summary>' + echapper(fiche.libelleIllustrations) + '</summary>',
+      ...illustrations.map(illustration => '  ' + illustration),
+      '            </details>'
+    ] : illustrations),
     '            <dl class="fiche-contenu">',
     termes(Object.entries(rubriques).filter(([cle]) => fiche[cle]?.trim()).map(([cle, titre]) => [titre, fiche[cle]])),
     '            </dl>',

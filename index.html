@@ -205,6 +205,28 @@
         </div>
       </nav>
     </section>
+    <section class="wrap donnees-accueil" aria-labelledby="titre-flux-donnees">
+      <header>
+        <h2 id="titre-flux-donnees">De vos données à vos décisions</h2>
+        <p>Vos données sont présentes dans vos logiciels, vos fichiers et vos documents. Nous vous accompagnons pour les organiser, les fiabiliser et les exploiter afin de mieux piloter votre activité, automatiser vos processus et développer de nouveaux services.</p>
+      </header>
+      <ol class="flux-donnees" role="list" aria-label="Des données à la décision">
+        <li><strong>Vos données</strong><span>Excel · Logiciels métier · CRM · Bases de données · Documents</span></li>
+        <li><strong>Collecter et fiabiliser</strong><span>Repérer les doublons, les données manquantes et les incohérences</span></li>
+        <li><strong>Structurer et centraliser</strong><span>Relier les informations et définir des règles communes</span></li>
+        <li class="usages-donnees">
+          <svg class="flux-branches" viewBox="0 0 900 28" preserveAspectRatio="none" aria-hidden="true"><path d="M450 0v28M150 28V12h600v16m-605-5 5 5 5-5m290 0 5 5 5-5m290 0 5 5 5-5"/></svg>
+          <ul role="list" aria-label="Trois usages complémentaires">
+            <li><strong><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#graphique"/></svg> Analyser</strong><span>Indicateurs · Tableaux de bord</span></li>
+            <li><strong><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#ingenierie"/></svg> Automatiser</strong><span>Traitements · Processus · Contrôles</span></li>
+            <li><strong><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#recherche"/></svg> Assister</strong><span>Recherche · Détection · Prévisions</span></li>
+          </ul>
+          <svg class="flux-branches flux-reunion" viewBox="0 0 900 28" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0v14h600V0M450 0v28m-5-5 5 5 5-5"/></svg>
+        </li>
+        <li><strong>Comprendre et décider</strong><span>Des résultats que vos équipes peuvent comprendre et vérifier</span></li>
+      </ol>
+      <p class="donnees-transmission">À chaque étape, nous documentons les règles, transmettons les connaissances et accompagnons vos équipes vers l’autonomie.</p>
+    </section>
     <div class="report-band">
       <section class="wrap report-feature" aria-labelledby="titre-maitrise">
         <div class="section-intro">
@@ -219,7 +241,7 @@
         </div>
         <figure class="report" id="rapport" data-incomplet="true">
           <div class="report-head">
-            <div><p class="eyebrow">Exemple interactif</p><h3>Le rapport du lundi</h3></div>
+            <div><p class="eyebrow">Analyser · Exemple interactif</p><h3>Le rapport du lundi</h3></div>
             <svg class="report-icon" width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect x="10" y="6" width="22" height="30" rx="3"/><path d="M15 14h12m-12 14h12m-11-3v-4m5 4v-7m5 7v-5"/></svg>
           </div>
           <fieldset class="switch" hidden id="rapport-options">
@@ -248,9 +270,126 @@
         </figure>
       </section>
     </div>
+    <section class="wrap commande-pdf" aria-labelledby="titre-commande-pdf">
+      <div class="section-intro">
+        <p class="eyebrow">Automatiser</p>
+        <h2 id="titre-commande-pdf">Traiter un bon de commande PDF</h2>
+        <p>Un courriel corrige la quantité d’un bon de commande, mais la pièce jointe contient toujours l’ancienne valeur.</p>
+      </div>
+      <figure class="commande-comparaison">
+        <dl>
+          <div>
+            <dt><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#documents"/></svg> Avant</dt>
+            <dd><strong>48 filtres dans le PDF, 36 dans le mail</strong><span>Pour le bon 4582, l’équipe compare les messages puis ressaisit les données de la commande.</span></dd>
+          </div>
+          <div>
+            <dt><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#coche"/></svg> Après</dt>
+            <dd><strong>Une seule commande de 36 filtres</strong><span>L’outil extrait les informations et signale l’écart. Une fois la correction confirmée, il prépare trois cartons de douze sans ressaisie.</span></dd>
+          </div>
+        </dl>
+        <figcaption>Exemple fictif. Si le doute persiste, la commande reste en attente.</figcaption>
+      </figure>
+    </section>
+    <div class="qualification-band">
+      <section class="wrap qualification" aria-labelledby="titre-qualification">
+        <header class="qualification-entete">
+          <div>
+            <p class="eyebrow">Assister</p>
+            <h2 id="titre-qualification">Et si l’IA préparait vos décisions&nbsp;?</h2>
+          </div>
+          <div class="qualification-introduction">
+            <p>Avant de contacter une entreprise, un commercial doit souvent consulter plusieurs sources pour comprendre son activité, retrouver les échanges précédents et vérifier les informations dont il dispose.</p>
+            <p>Un agent IA peut effectuer une partie de ces recherches, rapprocher les informations et signaler les éléments qui nécessitent encore une vérification.</p>
+            <p>Le commercial conserve la décision de prendre contact.</p>
+          </div>
+        </header>
+
+        <figure class="qualification-visuel" aria-label="Qualification d’un prospect fictif">
+          <div class="qualification-parcours">
+            <section class="fiche-prospect" aria-labelledby="prospect-initial">
+              <header>
+                <p class="eyebrow">Avant</p>
+                <h3 id="prospect-initial">Une nouvelle demande commerciale</h3>
+              </header>
+              <dl class="prospect-identite">
+                <div><dt>Entreprise</dt><dd>Atelier Rivage</dd></div>
+                <div><dt>Contact</dt><dd>Camille Martin</dd></div>
+                <div><dt>Fonction</dt><dd>Responsable administrative</dd></div>
+                <div><dt>Adresse électronique</dt><dd>camille.martin@example.com</dd></div>
+              </dl>
+              <div class="prospect-message">
+                <p><strong>Message reçu</strong></p>
+                <blockquote>« Bonjour, nous souhaiterions échanger avec vous concernant l’automatisation de certains de nos traitements administratifs. »</blockquote>
+              </div>
+              <div class="prospect-manques">
+                <p><strong>Informations manquantes</strong></p>
+                <ul>
+                  <li>Identité juridique</li><li>Activité précise</li><li>Taille de l’entreprise</li>
+                  <li>Historique des échanges</li><li>Outils actuellement utilisés</li><li>Besoin détaillé</li>
+                </ul>
+              </div>
+            </section>
+
+            <div class="qualification-agent">
+              <h3><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#recherche"/></svg> Agent de qualification</h3>
+              <ul aria-label="Sources consultées par l’agent">
+                <li>Sources publiques autorisées et registre des entreprises</li>
+                <li>Informations financières disponibles</li>
+                <li>Historique commercial interne</li>
+              </ul>
+              <p>Rapproche les informations et relève les éléments manquants.</p>
+              <svg class="icone qualification-fleche" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg>
+            </div>
+
+            <section class="fiche-prospect fiche-prospect-enrichie" aria-labelledby="prospect-enrichi">
+              <header>
+                <p class="eyebrow">Après</p>
+                <h3 id="prospect-enrichi">Atelier Rivage</h3>
+              </header>
+              <div class="prospect-origine prospect-registre">
+                <p><strong>Retrouvé dans le registre fictif</strong></p>
+                <dl>
+                  <div><dt>Identité juridique</dt><dd>Correspondance trouvée dans le registre fictif.</dd></div>
+                  <div><dt>Activité</dt><dd>Maintenance d’équipements industriels.</dd></div>
+                  <div><dt>Effectif</dt><dd>20 à 49 salariés.</dd></div>
+                  <div><dt>Implantation</dt><dd>Sud de la France.</dd></div>
+                </dl>
+              </div>
+              <div class="prospect-origine prospect-historique">
+                <p><strong>Historique commercial interne</strong></p>
+                <p>Un premier échange concernant la centralisation de documents a été retrouvé.</p>
+              </div>
+              <div class="prospect-origine prospect-indisponible">
+                <p><strong>Informations financières</strong></p>
+                <p>Derniers comptes détaillés indisponibles.</p>
+              </div>
+              <div class="prospect-origine prospect-verifications">
+                <p><strong>Besoin identifié, à confirmer</strong></p>
+                <p>Réduire les ressaisies et faciliter le suivi des dossiers administratifs.</p>
+                <p><strong>Informations restant à vérifier</strong></p>
+                <ul>
+                  <li>Nombre de dossiers traités chaque mois</li><li>Logiciels actuellement utilisés</li>
+                  <li>Temps consacré aux traitements manuels</li><li>Contraintes de confidentialité</li>
+                </ul>
+              </div>
+              <div class="prospect-message">
+                <p><strong>Proposition de l’assistant</strong></p>
+                <blockquote>« Un échange avec la responsable administrative permettrait de comprendre les traitements actuels et d’identifier les possibilités de simplification ou d’automatisation. »</blockquote>
+              </div>
+            </section>
+          </div>
+          <figcaption>Données fictives.</figcaption>
+        </figure>
+
+        <div class="qualification-conclusion">
+          <p>Cette assistance peut également servir à détecter une anomalie, anticiper un retard de paiement, retrouver une procédure ou attirer votre attention sur une situation inhabituelle.</p>
+          <p class="decision-dot">L’IA recherche, rapproche les informations et signale les incertitudes. Vous décidez de la suite.</p>
+        </div>
+      </section>
+    </div>
     <section class="wrap case-teaser" aria-labelledby="titre-cas-industriel">
       <div class="section-intro">
-        <p class="eyebrow">Cas pédagogique</p>
+        <p class="eyebrow">Transmettre · Cas pédagogique</p>
         <h2 id="titre-cas-industriel">Automatiser sans perdre la connaissance métier</h2>
         <p class="case-subtitle">Le chiffrage des devis dans une PME industrielle</p>
         <p>Deux collaborateurs expérimentés chiffrent les prestations sur mesure. Comment accélérer les devis et permettre à un collègue de reprendre le travail, y compris les règles et les exceptions rarement écrites&nbsp;?</p>
@@ -280,6 +419,7 @@
           <svg class="case-flow-wire case-flow-merge" viewBox="0 0 600 38" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0v15M150 38V21q0-6 6-6h288q6 0 6 6v17"/></svg>
           <figcaption class="case-flow-caption"><strong>Maîtrise du métier</strong><span>Performance · Continuité · Autonomie</span></figcaption>
         </figure>
+      <p class="donnees-transmission case-principe">Permettre aux organisations de déléguer des tâches à la technologie tout en conservant la connaissance et la maîtrise de leur métier.</p>
     </section>
     <section class="end-band contact-section" id="contact" aria-labelledby="titre-contact" tabindex="-1">
       <div class="wrap">

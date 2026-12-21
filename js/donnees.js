@@ -114,7 +114,8 @@ export function validerMissions(fiches) {
     (!Object.hasOwn(fiche, "benefices") || Array.isArray(fiche.benefices) &&
       fiche.benefices.every(benefice => benefice && texte(benefice.titre) && texte(benefice.texte))) &&
     (Object.hasOwn(fiche, "schema") ? validerSchema(schemaMission(fiche)) : !Object.hasOwn(fiche, "comparaison")) &&
-    (!Object.hasOwn(fiche, "illustrations") || Array.isArray(fiche.illustrations) && fiche.illustrations.every(validerSchema))
+    (!Object.hasOwn(fiche, "illustrations") || Array.isArray(fiche.illustrations) && fiche.illustrations.every(validerSchema)) &&
+    (!Object.hasOwn(fiche, "libelleIllustrations") || texte(fiche.libelleIllustrations) && fiche.illustrations?.length)
   ) || !uniques(fiches.map(fiche => fiche.id))) {
     throw new Error("Catalogue des missions invalide");
   }

@@ -199,11 +199,14 @@ export async function ouvrirDemonstration(zone) {
     rendu.setAttribute("aria-live", "polite");
     const actualiser = () => rendu.replaceChildren(...afficher());
     const formulaire = element("form");
-    const reset = element("button", "Réinitialiser la simulation", "button secondary");
-    reset.type = "reset";
-    formulaire.append(controles, rendu, reset);
+    formulaire.append(controles, rendu);
+    if (id !== "formation") {
+      const reset = element("button", "Réinitialiser la simulation", "button secondary");
+      reset.type = "reset";
+      formulaire.append(reset);
+      formulaire.addEventListener("reset", () => requestAnimationFrame(actualiser));
+    }
     formulaire.addEventListener("input", actualiser);
-    formulaire.addEventListener("reset", () => requestAnimationFrame(actualiser));
     formulaire.addEventListener("submit", evenement => evenement.preventDefault());
     zone.append(element("h3", data.titre), element("p", data.note, "demo-note"), formulaire);
     actualiser();

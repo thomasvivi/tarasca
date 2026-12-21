@@ -296,31 +296,27 @@
     ]
   },
   "formation": {
-    "titre": "Choisir un profil de formation",
-    "note": "Exemples de parcours à adapter aux activités de l’équipe.",
+    "titre": "Quel métier souhaitez-vous accompagner ?",
+    "note": "Choisissez un métier pour découvrir un exemple travaillé en atelier.",
     "scenarios": [
       [
         "Commercial",
         [
           [
-            "Situation de travail",
-            "Préparer un rendez-vous à partir du CRM."
+            "Avant",
+            "Le client souhaite une livraison le 15 avril. Le brouillon la confirme."
           ],
           [
-            "Compétences",
-            "Lire l’historique, repérer ce qui manque et préparer une proposition avec l’IA."
+            "Après",
+            "« Nous vérifions la disponibilité pour le 15 avril et revenons vers vous. »"
           ],
           [
-            "Exercice",
-            "Comparer la synthèse de l’assistant au dossier client et vérifier le devis fictif."
+            "Compétence travaillée",
+            "Préparer un rendez-vous à partir du dossier client et rédiger une proposition."
           ],
           [
-            "Points de vigilance",
-            "Contrôler les calculs et la date de livraison avant toute communication."
-          ],
-          [
-            "En autonomie",
-            "Préparer le rendez-vous et expliquer les éléments retenus."
+            "À vérifier",
+            "Vérifier dates et prix. Pour 8 000 € de coût et une marge de 20 % du prix de vente, il faut proposer 10 000 € HT. À 9 600 €, il manque 400 € sur le prix."
           ]
         ]
       ],
@@ -328,24 +324,20 @@
         "Accueil téléphonique",
         [
           [
-            "Situation de travail",
-            "Traiter un appel dont les notes sont incomplètes."
+            "Avant",
+            "« M. Martin, commande 4587, matériel incomplet, rappeler avant 16 h. »"
           ],
           [
-            "Compétences",
-            "Structurer les notes, retrouver la procédure et identifier les informations à demander."
+            "Après",
+            "Le SAV reçoit le numéro de commande, le motif et l’heure de rappel souhaitée. La référence de la pièce manquante reste à demander."
           ],
           [
-            "Exercice",
-            "Passer des notes de l’appel à un compte rendu prêt à transmettre."
+            "Compétence travaillée",
+            "Passer de notes brèves à une demande que le service peut traiter."
           ],
           [
-            "Points de vigilance",
-            "Relire la synthèse et choisir le service destinataire."
-          ],
-          [
-            "En autonomie",
-            "Transmettre un dossier complet ou demander les éléments manquants."
+            "À vérifier",
+            "Ne pas confondre un rappel demandé avec un rappel déjà promis."
           ]
         ]
       ],
@@ -353,24 +345,20 @@
         "Assistant administratif",
         [
           [
-            "Situation de travail",
-            "Comparer des documents et préparer un courrier."
+            "Avant",
+            "Le bordereau indique 12 colis. Le bon de réception en indique 11."
           ],
           [
-            "Compétences",
-            "Extraire des champs, organiser l’information et simplifier une tâche récurrente."
+            "Après",
+            "Un brouillon reprend les références des deux documents et demande de vérifier le colis manquant."
           ],
           [
-            "Exercice",
-            "Comparer deux bordereaux et préparer un courrier de demande de correction."
+            "Compétence travaillée",
+            "Comparer deux pièces et rédiger une demande de correction."
           ],
           [
-            "Points de vigilance",
-            "Vérifier les références sur les originaux et retirer les données inutiles."
-          ],
-          [
-            "En autonomie",
-            "Préparer un courrier vérifié et corriger une extraction."
+            "À vérifier",
+            "Relire les originaux et retirer les données personnelles inutiles."
           ]
         ]
       ],
@@ -378,24 +366,20 @@
         "Responsable de service",
         [
           [
-            "Situation de travail",
-            "Préparer un point d’activité avec plusieurs indicateurs."
+            "Avant",
+            "Trois comptes rendus évoquent un retard de livraison. Aucune date de reprise n’est validée."
           ],
           [
-            "Compétences",
-            "Repérer les anomalies, synthétiser les écarts et suivre un plan d’action."
+            "Après",
+            "La réunion débute avec une liste des décisions à prendre. L’échéance reste à convenir."
           ],
           [
-            "Exercice",
-            "Préparer la réunion à partir d’un tableau d’activité et d’un suivi des actions."
+            "Compétence travaillée",
+            "Séparer les décisions actées, les suggestions et les questions ouvertes."
           ],
           [
-            "Points de vigilance",
-            "Vérifier les périodes et les définitions avant d’interpréter un écart."
-          ],
-          [
-            "En autonomie",
-            "Expliquer les écarts et tenir le plan d’action à jour."
+            "À vérifier",
+            "Faire confirmer chaque responsabilité et chaque échéance."
           ]
         ]
       ],
@@ -403,24 +387,20 @@
         "Ressources humaines",
         [
           [
-            "Situation de travail",
-            "Organiser l’arrivée d’un nouveau salarié."
+            "Avant",
+            "Le livret d’accueil renvoie à une ancienne procédure d’accès aux locaux."
           ],
           [
-            "Compétences",
-            "Structurer les connaissances, préparer des supports et identifier les compétences à développer."
+            "Après",
+            "Le parcours d’arrivée distingue les étapes du premier jour et les accès à confirmer avec le responsable de site."
           ],
           [
-            "Exercice",
-            "Créer un parcours d’intégration à partir des procédures et des tâches du poste."
+            "Compétence travaillée",
+            "Concevoir un parcours à partir des procédures à jour."
           ],
           [
-            "Points de vigilance",
-            "Vérifier les documents et limiter leur partage aux personnes concernées."
-          ],
-          [
-            "En autonomie",
-            "Adapter un parcours et tenir ses ressources à jour."
+            "À vérifier",
+            "Écarter les anciennes versions et les informations individuelles sans rapport avec le poste."
           ]
         ]
       ],
@@ -428,49 +408,20 @@
         "Direction",
         [
           [
-            "Situation de travail",
-            "Comparer plusieurs usages et décider d’un investissement."
+            "Avant",
+            "Deux équipes demandent des licences sans avoir évalué le temps de relecture."
           ],
           [
-            "Compétences",
-            "Évaluer les coûts, les risques et les conditions d’adoption."
+            "Après",
+            "Une note compare les dossiers terminés, les corrections nécessaires et le coût complet pour chaque usage."
           ],
           [
-            "Exercice",
-            "Comparer l’essai d’un outil IA au fonctionnement actuel sur une même tâche."
+            "Compétence travaillée",
+            "Choisir un usage à essayer et les conditions qui justifieraient de poursuivre."
           ],
           [
-            "Points de vigilance",
-            "Distinguer temps libéré et économies réalisées."
-          ],
-          [
-            "En autonomie",
-            "Choisir les critères de décision et définir la suite de l’essai."
-          ]
-        ]
-      ],
-      [
-        "Salarié chargé de l’analyse des données",
-        [
-          [
-            "Situation de travail",
-            "Le tableau Power BI compte plusieurs interventions pour le même dossier et surestime les dossiers clôturés."
-          ],
-          [
-            "Compétences",
-            "Excel avancé, Power Query, Power BI et SQL. Python lorsque le poste le justifie."
-          ],
-          [
-            "Exercice",
-            "Construire un tableau depuis deux sources et compter les dossiers distincts clôturés."
-          ],
-          [
-            "Points de vigilance",
-            "Rapprocher le total d’un échantillon métier et contrôler les doublons."
-          ],
-          [
-            "En autonomie",
-            "Expliquer les résultats, corriger l’indicateur et actualiser les données."
+            "À vérifier",
+            "Vérifier si le temps libéré réduit une dépense ou rend du temps à l’équipe."
           ]
         ]
       ]
