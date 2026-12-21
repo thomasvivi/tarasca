@@ -74,9 +74,9 @@
           <path d="M43 280c58-93 129-139 206-143m-149 26 10-38 25 9 10-40 28 17 24-37 18 20 24-35 11 25"/>
         </svg>
         <ul class="hero-expertises" aria-label="Les expertises du cabinet">
-          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#conseil"/></svg> Conseil</li>
-          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#formation"/></svg> Formation</li>
-          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#ingenierie"/></svg> Ingénierie</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#conseil"/></svg> Conseil<span data-tarif-expertise="conseil" hidden></span></li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#formation"/></svg> Formation<span data-tarif-expertise="formation" hidden></span></li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#ingenierie"/></svg> Ingénierie<span data-tarif-expertise="ingenierie" hidden></span></li>
         </ul>
         <svg class="hero-convergence" viewBox="0 0 600 65" preserveAspectRatio="none" aria-hidden="true">
           <path d="M100 0v12q0 12 12 12h166q22 0 22 22v19M300 0v65M500 0v12q0 12-12 12H322q-22 0-22 22"/>
@@ -96,10 +96,10 @@
               <h3 id="missions-vision" class="vision-label eyebrow">Nos quatre missions</h3>
               <p>Quatre missions indépendantes et cumulables.</p>
               <ul class="mission-map">
-                <li><a href="./missions/?domaine=M01"><span class="mission-code m01">M01</span><strong>Préparer votre organisation à l’IA</strong><span>Où l’IA est-elle utile et à quel coût&nbsp;?</span><svg class="icone map-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-oblique"/></svg></a></li>
-                <li><a href="./missions/?domaine=M02"><span class="mission-code m02">M02</span><strong>Faire évoluer les pratiques et les compétences de vos équipes</strong><span>Comment faire évoluer les pratiques et transmettre le savoir-faire&nbsp;?</span><svg class="icone map-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-oblique"/></svg></a></li>
-                <li><a href="./missions/?domaine=M03"><span class="mission-code m03">M03</span><strong>Optimiser et automatiser vos processus</strong><span>Comment éviter les ressaisies, les oublis et les erreurs&nbsp;?</span><svg class="icone map-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-oblique"/></svg></a></li>
-                <li><a href="./missions/?domaine=M04"><span class="mission-code m04">M04</span><strong>Concevoir des applications et des systèmes intelligents</strong><span>Comment développer des outils adaptés à vos besoins métier&nbsp;?</span><svg class="icone map-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-oblique"/></svg></a></li>
+                <li><a href="./missions/?domaine=M01"><span class="mission-code m01">M01</span><strong>Préparer votre organisation à l’IA</strong><span>Où l’IA est-elle utile et à quel coût&nbsp;?</span><span data-tarif-domaine="M01" hidden></span><svg class="icone map-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-oblique"/></svg></a></li>
+                <li><a href="./missions/?domaine=M02"><span class="mission-code m02">M02</span><strong>Faire évoluer les pratiques et les compétences de vos équipes</strong><span>Comment faire évoluer les pratiques et transmettre le savoir-faire&nbsp;?</span><span data-tarif-domaine="M02" hidden></span><svg class="icone map-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-oblique"/></svg></a></li>
+                <li><a href="./missions/?domaine=M03"><span class="mission-code m03">M03</span><strong>Optimiser et automatiser vos processus</strong><span>Comment éviter les ressaisies, les oublis et les erreurs&nbsp;?</span><span data-tarif-domaine="M03" hidden></span><svg class="icone map-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-oblique"/></svg></a></li>
+                <li><a href="./missions/?domaine=M04"><span class="mission-code m04">M04</span><strong>Concevoir des applications et des systèmes intelligents</strong><span>Comment développer des outils adaptés à vos besoins métier&nbsp;?</span><span data-tarif-domaine="M04" hidden></span><svg class="icone map-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-oblique"/></svg></a></li>
               </ul>
             </section>
           </div>
@@ -238,6 +238,7 @@
               <div><dt>Après</dt><dd>L’outil calcule le total et signale les fichiers manquants. L’équipe décide si le rapport peut être diffusé.</dd></div>
             </dl>
           </div>
+          <div data-tarif-exemple="12" hidden></div>
         </div>
         <figure class="report" id="rapport" data-incomplet="true">
           <div class="report-head">
@@ -275,6 +276,7 @@
         <p class="eyebrow">Automatiser</p>
         <h2 id="titre-commande-pdf">Traiter un bon de commande PDF</h2>
         <p>Un courriel corrige la quantité d’un bon de commande, mais la pièce jointe contient toujours l’ancienne valeur.</p>
+        <div data-tarif-exemple="tri-mails" data-perimetre-depart hidden></div>
       </div>
       <figure class="commande-comparaison">
         <dl>
@@ -289,6 +291,23 @@
         </dl>
         <figcaption>Exemple fictif. Si le doute persiste, la commande reste en attente.</figcaption>
       </figure>
+      <section class="commande-modalites" aria-labelledby="titre-commande-modalites">
+        <h3 id="titre-commande-modalites">Un même besoin, trois façons de vous accompagner</h3>
+        <dl class="modalites-grille">
+          <div>
+            <dt class="eyebrow"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#ingenierie"/></svg> Faire pour vous</dt>
+            <dd>Nous développons l’automatisation et l’intégrons à vos outils de travail. Vous disposez d’une solution opérationnelle et de sa documentation.</dd>
+          </div>
+          <div>
+            <dt class="eyebrow"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#equipe"/></svg> Faire avec vous</dt>
+            <dd>Nous construisons l’automatisation avec vos collaborateurs. Ils participent aux choix, aux essais et à la réalisation pour pouvoir ensuite la faire évoluer.</dd>
+          </div>
+          <div>
+            <dt class="eyebrow"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#transmission"/></svg> Vous apprendre à faire</dt>
+            <dd>Nous formons vos collaborateurs à réaliser eux-mêmes cette automatisation, à partir de leurs propres outils, documents et contraintes professionnelles.</dd>
+          </div>
+        </dl>
+      </section>
     </section>
     <div class="qualification-band">
       <section class="wrap qualification" aria-labelledby="titre-qualification">
@@ -385,6 +404,7 @@
           <p>Cette assistance peut également servir à détecter une anomalie, anticiper un retard de paiement, retrouver une procédure ou attirer votre attention sur une situation inhabituelle.</p>
           <p class="decision-dot">L’IA recherche, rapproche les informations et signale les incertitudes. Vous décidez de la suite.</p>
         </div>
+        <div data-tarif-exemple="07" hidden></div>
       </section>
     </div>
     <section class="wrap case-teaser" aria-labelledby="titre-cas-industriel">
@@ -400,6 +420,7 @@
             <div><dt>Après</dt><dd>Les règles documentées servent au calcul. Un collègue peut vérifier les montants et valider le devis.</dd></div>
           </dl>
         </div>
+        <div data-tarif-exemple="21" hidden></div>
         <a class="button" href="./methode/cas-chiffrage/">Découvrir l’accompagnement complet <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg></a>
       </div>
 
@@ -420,6 +441,7 @@
           <figcaption class="case-flow-caption"><strong>Maîtrise du métier</strong><span>Performance · Continuité · Autonomie</span></figcaption>
         </figure>
       <p class="donnees-transmission case-principe">Permettre aux organisations de déléguer des tâches à la technologie tout en conservant la connaissance et la maîtrise de leur métier.</p>
+      <p class="mention-tarifs" data-mention-tarifs hidden></p>
     </section>
     <section class="end-band contact-section" id="contact" aria-labelledby="titre-contact" tabindex="-1">
       <div class="wrap">

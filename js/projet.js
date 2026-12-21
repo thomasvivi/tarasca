@@ -3,12 +3,14 @@ import { chargerProjet, domaines, element } from "./donnees.js";
 import { champ } from "./formulaires.js";
 import { contientUnProjet, evaluerProjet } from "./regles.js";
 import { dessinerSynthese, mettreAJourImpression } from "./synthese.js";
+import { chargerTarifs } from "./tarifs.js";
 
 const panneau = document.querySelector("#projet");
 const chargement = document.querySelector("#chargement-projet");
 const reessayer = document.querySelector("#reessayer-projet");
 let configuration;
 let fiches;
+let tarifs;
 const sauvegarde = lireBrouillon("projet") ?? {};
 let description = sauvegarde.description ?? "";
 let reponses = sauvegarde.reponses ?? {};
@@ -36,7 +38,7 @@ function afficherResultat(cibler) {
   etape = "synthese";
   const resultat = evaluerProjet(configuration, description, reponses, sujets);
   afficher(dessinerSynthese({
-    resultat, fiches, brouillon,
+    resultat, fiches, tarifs, brouillon,
     modifier: () => { afficherFormulaire(true); sauvegarder(); },
     preciser: () => {
       sujetsOuverts = true;
@@ -144,7 +146,7 @@ async function charger() {
   chargement.removeAttribute("data-erreur");
   chargement.textContent = "Chargement de la description de projet…";
   try {
-    ({ projet: configuration, fiches } = await chargerProjet());
+    [{ projet: configuration, fiches }, tarifs] = await Promise.all([chargerProjet(), chargerTarifs()]);
   } catch {
     chargement.textContent = "La description de projet est indisponible pour le moment.";
     chargement.dataset.erreur = "";

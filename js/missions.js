@@ -1,5 +1,6 @@
 import { chargerDomaines, domaines, element, fichesDuFiltre, lienFiche, metiersCatalogue } from "./donnees.js";
 import { ouvrirDemonstration } from "./demonstrations.js";
+import { chargerTarifs, departFiche, repereExemple, repereReference } from "./tarifs.js";
 
 const filtres = document.querySelector("#filtres");
 const filtresMetier = document.querySelector("#filtres-metier");
@@ -7,6 +8,8 @@ const titre = document.querySelector("#domaine-titre");
 const compteur = document.querySelector("#compte-exemples");
 const introduction = document.querySelector("#domaine-introduction");
 const livrables = document.querySelector("#catalogue-livrables");
+const tarifsDomaine = document.querySelector("#tarifs-domaine");
+const tarifsCollectifs = document.querySelector("#tarifs-collectifs");
 const notice = document.querySelector("#notice-catalogue");
 const plus = document.querySelector("#voir-exemples");
 const message = document.querySelector("#chargement");
@@ -29,8 +32,35 @@ for (const { panneau } of fiches) {
 }
 
 let presentations;
+let tarifs;
 let filtreAffiche;
 let voirTout = false;
+
+function afficherTarifsDomaine(filtre) {
+  const references = (tarifs?.domaines?.[filtre] ?? []).flatMap(id => tarifs.references?.[id] ?? []);
+  const liste = tarifsDomaine.querySelector("ul");
+  liste.replaceChildren(...references.map(tarif => {
+    const item = element("li");
+    item.append(repereReference(tarif));
+    return item;
+  }));
+  tarifsDomaine.hidden = !references.length;
+  tarifsCollectifs.hidden = filtre !== "M02" || !tarifs?.mentionCollective;
+}
+
+async function afficherTarifs() {
+  tarifs = await chargerTarifs();
+  if (!tarifs) return;
+  for (const { id, panneau } of fiches) {
+    panneau.querySelector(".fiche-presentation").append(element("span", departFiche(tarifs, id), "tarif-depart"));
+    panneau.querySelector(".fiche-contenu").after(repereExemple(tarifs, id));
+  }
+  const mention = document.querySelector("[data-mention-tarifs]");
+  mention.textContent = tarifs.mention;
+  mention.hidden = !tarifs.mention;
+  tarifsCollectifs.textContent = tarifs.mentionCollective;
+  afficherTarifsDomaine(filtreAffiche);
+}
 
 function afficherLivrables(presentation) {
   livrables.replaceChildren();
@@ -102,6 +132,7 @@ function afficher({ defiler = false, cibler = false } = {}) {
   introduction.textContent = presentation?.introduction ?? "";
   introduction.hidden = !presentation;
   afficherLivrables(presentation);
+  afficherTarifsDomaine(filtre);
   const libelle = illustratifs ? " exemple" : " fiche";
   compteur.textContent = exemples.length + libelle + (exemples.length === 1 ? "" : "s");
   activerFiltre(filtres, filtre);
@@ -170,3 +201,4 @@ async function charger() {
 
 reessayer.addEventListener("click", charger);
 charger();
+afficherTarifs();

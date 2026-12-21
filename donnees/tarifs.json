@@ -1,0 +1,172 @@
+{
+  "mention": "Nos tarifs sont indiqués en euros hors taxes, à titre indicatif. Chaque intervention fait l’objet d’un échange préalable afin de préciser vos besoins, le périmètre de la prestation et son budget. Les éventuels frais de déplacement, licences et services tiers sont précisés dans le devis.",
+  "mentionCollective": "Les tarifs collectifs s’appliquent au groupe entier, jusqu’à six participants.",
+  "references": {
+    "diagnostic": { "libelle": "Diagnostic ciblé", "montant": 350 },
+    "conseil": { "libelle": "Conseil et accompagnement", "montant": 650, "unite": "jour" },
+    "formation-individuelle": { "libelle": "Formation individuelle", "montant": 450, "unite": "jour" },
+    "formation-bureautique": { "libelle": "Formation collective en bureautique", "montant": 750, "unite": "jour" },
+    "formation-ia": { "libelle": "Formation collective en IA", "montant": 850, "unite": "jour" },
+    "depannage": { "libelle": "Intervention ciblée", "montant": 150 },
+    "automatisation": { "libelle": "Automatisation", "montant": 300 },
+    "tableau-de-bord": { "libelle": "Tableau de bord", "montant": 500 },
+    "prototype-ia": { "libelle": "Prototype de solution IA", "montant": 1500 },
+    "application": { "libelle": "Application métier sur mesure", "montant": null },
+    "projets-combines": { "montant": null, "precision": "Selon les besoins et le périmètre de l’accompagnement." }
+  },
+  "expertises": {
+    "conseil": ["diagnostic"],
+    "formation": ["formation-individuelle"],
+    "ingenierie": ["depannage", "automatisation"]
+  },
+  "domaines": {
+    "M01": ["diagnostic", "conseil"],
+    "M02": ["formation-individuelle", "formation-bureautique", "formation-ia"],
+    "M03": ["depannage", "automatisation"],
+    "M04": ["tableau-de-bord", "prototype-ia", "application"],
+    "combines": ["projets-combines"]
+  },
+  "fiches": {
+    "usages-ia": {
+      "depart": "diagnostic",
+      "perimetreDepart": "Diagnostic d’un usage de l’IA sur une tâche et un dossier représentatif.",
+      "exemple": { "duree": "1 jour", "budget": 650 }
+    },
+    "automatiser-poste": {
+      "depart": "automatisation",
+      "perimetreDepart": "Automatisation d’une tâche de classement avec une règle stable dans les outils existants.",
+      "exemple": { "duree": "1 jour", "budget": 600 }
+    },
+    "outil-pilotage": {
+      "depart": "tableau-de-bord",
+      "perimetreDepart": "Une première vue de pilotage à partir d’une source structurée et d’indicateurs définis.",
+      "exemple": { "duree": "2 jours", "budget": 1200 }
+    },
+    "14": {
+      "depart": "formation-individuelle",
+      "perimetreDepart": "Formation individuelle à ChatGPT sur des situations du poste.",
+      "exemple": { "duree": "3 jours sur 1 mois", "participants": 6, "budget": 2550 }
+    },
+    "fiabilite-outils-ia": {
+      "depart": { "montant": 650 },
+      "perimetreDepart": "Revue ciblée d’un parcours métier sur une copie de l’application.",
+      "exemple": { "duree": "2 jours", "budget": 1450 }
+    },
+    "18": {
+      "depart": { "montant": 750 },
+      "perimetreDepart": "Atelier de transmission sur une procédure et ses principales exceptions.",
+      "exemple": { "duree": "2 jours", "participants": 4, "budget": 1500 }
+    },
+    "initiation-ia": {
+      "depart": "formation-individuelle",
+      "perimetreDepart": "Initiation individuelle à l’IA générative à partir de tâches courantes.",
+      "exemple": { "duree": "1 jour", "participants": 6, "budget": 850 }
+    },
+    "formation-analyse": {
+      "depart": "formation-individuelle",
+      "perimetreDepart": "Formation individuelle à l’analyse de données sur un rapport du poste.",
+      "exemple": { "duree": "2 jours", "participants": 1, "budget": 900 }
+    },
+    "depannage-donnees": {
+      "depart": "depannage",
+      "perimetreDepart": "Recherche d’une erreur reproductible dans un calcul ou un export identifié.",
+      "exemple": { "duree": "0,5 jour", "budget": 350 }
+    },
+    "12": {
+      "depart": "automatisation",
+      "perimetreDepart": "Automatisation d’un rapport simple à partir d’un fichier de structure connue.",
+      "exemple": {
+        "duree": "1 jour",
+        "budget": 600,
+        "perimetre": "Consolidation automatique de trois fichiers de même structure, génération du rapport et signalement des fichiers manquants."
+      }
+    },
+    "encaissements": {
+      "depart": "projets-combines",
+      "exemple": { "duree": "Selon projet", "budget": null }
+    },
+    "15": {
+      "depart": { "montant": 450 },
+      "perimetreDepart": "Évaluation du coût d’un outil d’IA pour une tâche, à partir de quelques dossiers.",
+      "exemple": { "duree": "1,5 jour", "budget": 950 }
+    },
+    "organisation-equipe": {
+      "depart": "projets-combines",
+      "exemple": { "duree": "Selon projet", "budget": null }
+    },
+    "08": {
+      "depart": "formation-individuelle",
+      "perimetreDepart": "Accompagnement individuel sur les nouvelles tâches et les exceptions d’un poste.",
+      "exemple": { "duree": "2 jours sur 1 mois", "participants": 4, "budget": 1700 }
+    },
+    "04": {
+      "depart": "prototype-ia",
+      "perimetreDepart": "Prototype en lecture seule sur un petit lot de classeurs et une question définie.",
+      "exemple": { "duree": "4 jours", "budget": 2800 }
+    },
+    "07": {
+      "depart": { "montant": 1200 },
+      "perimetreDepart": "Première fiche de qualification pour un type de prospect, à partir d’une source publique et d’un fichier interne.",
+      "exemple": {
+        "duree": "3 jours",
+        "budget": 1950,
+        "perimetre": "Recherche d’informations publiques complémentaires, rapprochement avec les données internes, préparation d’une fiche prospect sourcée et signalement des incertitudes."
+      }
+    },
+    "tri-mails": {
+      "depart": { "montant": 350 },
+      "perimetreDepart": "Extraction d’informations depuis un modèle de PDF connu vers un tableau.",
+      "exemple": {
+        "duree": "1,5 jour",
+        "budget": 900,
+        "perimetre": "Extraction des informations, rapprochement avec le courriel, détection des incohérences et validation humaine."
+      }
+    },
+    "20": {
+      "depart": "projets-combines",
+      "exemple": { "duree": "Selon projet", "budget": null }
+    },
+    "17": {
+      "depart": { "montant": 600 },
+      "perimetreDepart": "Rapprochement d’un indicateur entre deux exports sur une période définie.",
+      "exemple": { "duree": "3 jours", "budget": 1950 }
+    },
+    "16": {
+      "depart": { "montant": 600 },
+      "perimetreDepart": "Formulaire de saisie simple pour mettre à jour les champs définis d’un classeur.",
+      "exemple": { "duree": "4 jours", "budget": 2800 }
+    },
+    "13": {
+      "depart": { "montant": 450 },
+      "perimetreDepart": "Essai de reconnaissance de caractères sur un petit échantillon de documents.",
+      "exemple": { "duree": "2 jours", "contexte": "Lot pilote", "budget": 1300 }
+    },
+    "segmentation-clients": {
+      "depart": { "montant": 750 },
+      "perimetreDepart": "Segmentation initiale d’un portefeuille à partir d’un historique structuré.",
+      "exemple": { "duree": "3 jours", "budget": 2100 }
+    },
+    "application-metier": {
+      "depart": "application",
+      "exemple": { "duree": "Selon projet", "budget": null }
+    },
+    "21": {
+      "depart": "projets-combines",
+      "exemple": {
+        "duree": "Selon projet",
+        "budget": null,
+        "perimetre": "Le budget dépend notamment du nombre de règles métier, des exceptions, des logiciels concernés et du travail de transmission des connaissances."
+      }
+    },
+    "qualite-donnees": {
+      "depart": { "montant": 500 },
+      "perimetreDepart": "Contrôle d’un jeu de données pour un usage défini, sur un échantillon.",
+      "exemple": { "duree": "2 jours", "budget": 1250 }
+    },
+    "preparation-donnees": {
+      "depart": { "montant": 500 },
+      "perimetreDepart": "Automatisation d’un import récurrent pour un format et des règles de préparation définis.",
+      "exemple": { "duree": "2 jours", "budget": 1200 }
+    }
+  }
+}

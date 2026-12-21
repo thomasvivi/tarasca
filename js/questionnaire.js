@@ -4,12 +4,14 @@ import { icone } from "./icones.js";
 import { bouton, champ } from "./formulaires.js";
 import { ACCORD, CONTEXTE, INCERTAIN, RELANCE, evaluer, organiserParThemes, parcours, situationsRetenues, themesPourSelection } from "./regles.js";
 import { dessinerSynthese, mettreAJourImpression } from "./synthese.js";
+import { chargerTarifs } from "./tarifs.js";
 
 const panneau = document.querySelector("#questionnaire");
 const chargement = document.querySelector("#chargement");
 const reessayer = document.querySelector("#reessayer");
 let questions;
 let fiches;
+let tarifs;
 const sauvegarde = lireBrouillon("exploration") ?? {};
 let selection = sauvegarde.selection ?? [];
 let reponses = sauvegarde.reponses ?? {};
@@ -406,7 +408,7 @@ function afficherSynthese() {
     intermediaire: Boolean(reprise || bilan.incomplet)
   };
   return dessinerSynthese({
-    resultat, fiches, brouillon,
+    resultat, fiches, tarifs, brouillon,
     modifier: () => {
       const chemin = cheminActif();
       mettreAjour(chemin.includes(reprise) || reprise === "situation" ? reprise : chemin.at(-1) ?? "situation");
@@ -443,7 +445,7 @@ async function charger() {
   chargement.removeAttribute("data-erreur");
   chargement.textContent = "Chargement du questionnaire…";
   try {
-    ({ questions, fiches } = await chargerQuestionnaire());
+    [{ questions, fiches }, tarifs] = await Promise.all([chargerQuestionnaire(), chargerTarifs()]);
   } catch {
     chargement.textContent = "Impossible de charger le questionnaire. Vérifiez les fichiers de données et réessayez.";
     chargement.dataset.erreur = "";

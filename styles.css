@@ -107,7 +107,7 @@ p { color: var(--body); }
 .hero-tarasque { position: absolute; z-index: -1; top: -34%; right: -8%; width: 95%; fill: none; stroke: var(--green); stroke-width: 1.25; opacity: .24; }
 .hero-expertises { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .36rem; padding: 0; list-style: none; }
 .hero-expertises li {
-  display: grid; justify-items: center; gap: .35rem; padding: .46rem .2rem;
+  display: grid; align-content: start; justify-items: center; gap: .35rem; padding: .46rem .2rem;
   color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 5px;
   text-align: center; font-size: clamp(.78rem, 1.28vw, 1.03rem); font-weight: 650;
 }
@@ -227,6 +227,15 @@ p { color: var(--body); }
 .commande-comparaison dd span { display: block; margin-top: .25rem; color: var(--body); }
 .commande-comparaison figcaption, .qualification-visuel figcaption { margin-top: .55rem; color: var(--body); font-size: .82rem; }
 
+.modalites-grille {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem clamp(1rem, 3vw, 2.5rem);
+}
+.modalites-grille .eyebrow { font-family: var(--sans); }
+.modalites-grille .icone { width: 1.15rem; height: 1.15rem; }
+.commande-modalites { grid-column: 1 / -1; padding-top: .95rem; border-top: 1px solid var(--line); }
+.commande-modalites h3 { margin-bottom: .8rem; font-size: clamp(1.25rem, 2vw, 1.75rem); }
+.commande-modalites dd { margin-top: .3rem; color: var(--body); font-size: .92rem; line-height: 1.5; }
+
 .qualification-band { background: var(--white); border-block: 1px solid var(--line); }
 .qualification { padding-block: clamp(30px, 4.3vw, 62px); }
 .qualification-entete { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1fr); align-items: start; gap: .75rem clamp(1.2rem, 4vw, 3.75rem); }
@@ -285,6 +294,7 @@ p { color: var(--body); }
 @media (max-width: 700px) {
   .donnees-accueil header { text-align: left; }
   .commande-pdf, .qualification-entete, .qualification-parcours { grid-template-columns: minmax(0, 1fr); }
+  .modalites-grille { grid-template-columns: minmax(0, 1fr); }
   .qualification-fleche { transform: rotate(90deg); }
 }
 @media (max-width: 530px) {
@@ -409,6 +419,12 @@ p { color: var(--body); }
 .mission-map a:hover { background: var(--mint); border-color: var(--wire); }
 .mission-map a strong { font: 400 clamp(1.08rem, 1.65vw, 1.48rem)/1.16 var(--display); }
 .mission-map a > span:nth-child(3) { color: var(--body); font-size: .82rem; line-height: 1.45; }
+.hero-expertises [data-tarif-expertise], .mission-map [data-tarif-domaine] {
+  color: var(--green); font-size: .8rem; font-weight: 400; line-height: 1.4;
+}
+.hero-expertises .tarif-ligne { display: block; }
+.hero-expertises .tarif-ligne + .tarif-ligne { margin-top: .35rem; }
+.mission-map .tarif-ligne > strong { font: inherit; font-weight: 650; }
 .map-arrow { position: absolute; top: .6rem; right: .75rem; color: var(--green); }
 .vision-label { justify-content: center; }
 .vision-horizons {
@@ -505,6 +521,10 @@ p { color: var(--body); }
 .contact-coordonnees p { font-size: .94rem; }
 .page-intro { padding-block: clamp(35px, 5vw, 76px) clamp(24px, 3.1vw, 46px); }
 .page-intro h1 { margin-block: .85rem 1rem; text-wrap: pretty; }
+.accroche-modalites {
+  max-width: 67ch; margin-top: .9rem; padding-inline-start: .72rem;
+  border-inline-start: 2px solid var(--rust); color: var(--green); font-size: 1.06rem; font-weight: 650;
+}
 .prose { max-width: 76ch; min-height: 65vh; }
 .prose h2 { margin-top: 2rem; }
 .prose p:not(.eyebrow) { margin-top: .8rem; }
@@ -521,6 +541,19 @@ p { color: var(--body); }
 .catalogue-heading h2 { font-size: clamp(1.6rem, 3vw, 2.8rem); }
 .domaine-introduction { max-width: 73ch; margin: -.25rem 0 1.05rem; }
 #catalogue-livrables { padding: .8rem 1rem; margin-bottom: 1rem; border-radius: 6px; background: var(--wash); }
+.tarif-depart { color: var(--green); font-size: .87rem; font-weight: 650; }
+.tarif-repere {
+  max-width: 76ch; margin-top: .75rem; padding: .45rem .7rem;
+  border-inline-start: 2px solid var(--wire); font-size: .9rem; line-height: 1.5;
+}
+.tarif-repere p + p { margin-top: .3rem; }
+.section-intro .tarif-repere p:not(.eyebrow) { margin-top: .3rem; font-size: inherit; }
+.section-intro .tarif-repere p:first-child { margin-top: 0; }
+.tarif-repere ul { padding-inline-start: 1rem; }
+.mention-tarifs { max-width: 87ch; font-size: .85rem; line-height: 1.5; }
+.case-teaser > .mention-tarifs { grid-column: 1 / -1; }
+#tarifs-collectifs { margin-top: .4rem; }
+.catalogue-mention-tarifs { margin-block: .9rem; }
 [data-erreur] { margin-bottom: .8rem; color: var(--rust); }
 .example-list, .cycles { border-top: 1px solid var(--wire); }
 .example-list > details, .cycles details { border-bottom: 1px solid var(--wire); }
@@ -568,6 +601,15 @@ summary::-webkit-details-marker { display: none; }
 .comparison-wire { width: 100%; height: 22px; fill: none; stroke: var(--green); }
 .comparison-wire path { vector-effect: non-scaling-stroke; }
 .show-more { margin-top: 1rem; }
+.method-modalites { padding-block: clamp(28px, 4vw, 56px); }
+.method-modalites .modalites-grille { margin-block: clamp(1.25rem, 3vw, 2.2rem); }
+.method-modalites .modalites-grille > section { padding-top: .8rem; border-top: 1px solid var(--line); }
+.method-modalites .modalites-grille p { margin-top: .55rem; }
+.modalite-sous-titre { color: var(--ink); font: 400 clamp(1.25rem, 2vw, 1.72rem)/1.2 var(--display); }
+.method-modalites ul { margin-top: .25rem; padding-inline-start: 1.05rem; color: var(--body); }
+.modalites-conclusion { max-width: 76ch; padding: .8rem 1rem; border-radius: 6px; background: var(--wash); }
+.modalites-conclusion p + p { margin-top: .4rem; }
+
 .method-frame {
   --loop-space: clamp(30px, 5vw, 76px);
   --loop-turn: 82px;
@@ -825,6 +867,7 @@ summary::-webkit-details-marker { display: none; }
 .result-editor textarea { min-height: 15rem; }
 .result-editor .button { margin-top: .65rem; }
 .synthese-mention, .export-note { font-size: .89rem; margin-top: .8rem; }
+.synthese-tarif { display: block; }
 .summary-message { min-height: 1.5rem; margin-top: .45rem; }
 .print-summary { display: none; }
 dialog { width: min(90vw, 33rem); background: var(--white); color: var(--ink); border: 1px solid var(--wire); border-radius: 9px; padding: 1.3rem; }

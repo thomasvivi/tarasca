@@ -1,6 +1,7 @@
 import { domaines, element, lienFiche } from "./donnees.js";
 import { bouton, champ } from "./formulaires.js";
 import { contactDisponible } from "./contact.js";
+import { departFiche } from "./tarifs.js";
 
 const titre = "Votre situation et vos pistes d’amélioration";
 const mention = "Cette synthèse constitue une aide à la réflexion. Elle ne constitue ni un diagnostic professionnel ni un devis.";
@@ -70,23 +71,27 @@ function vuePiste({ domaine, motifs, rythmes }) {
   return article;
 }
 
-function exemplesLies(exemples, fiches) {
+function exemplesLies(exemples, fiches, tarifs) {
   return exemples.map(({ id }) => {
     const fiche = fiches.find(item => item.id === id);
     const lien = element("a", fiche.titre + " (nouvel onglet)");
     lien.href = lienFiche(id, fiche.categoriePrincipale);
     lien.target = "_blank";
     lien.rel = "noopener";
-    return { lien, titre: fiche.titre };
+    const depart = tarifs ? departFiche(tarifs, id) : "";
+    if (!depart) return { lien, texte: fiche.titre };
+    const contenu = document.createDocumentFragment();
+    contenu.append(lien, element("span", depart, "tarif-depart synthese-tarif"));
+    return { lien: contenu, texte: fiche.titre + "\n  " + depart };
   });
 }
 
-function construireTexte(resultat, exemples) {
+function construireTexte(resultat, exemples, mentionsTarifs) {
   const valeurs = {
     ...resultat,
     pistes: resultat.pistes.map(({ domaine, motifs, rythmes }) =>
       [domaine + " · " + domaines[domaine], ...(rythmes ?? []), ...motifs.map(motif => "  • " + motif)].join("\n")),
-    exemples: exemples.map(exemple => exemple.titre)
+    exemples: exemples.map(exemple => exemple.texte)
   };
   const formaterRubrique = (libelle, items) => libelle + "\n" + items.map(item => "• " + item).join("\n");
   const themes = (resultat.themes ?? []).map(theme => {
@@ -99,7 +104,7 @@ function construireTexte(resultat, exemples) {
     ...(id === "pistes" ? themes : []),
     ...(valeurs[id]?.length ? [formaterRubrique(libelle, valeurs[id])] : [])
   ]);
-  return [resultat.intermediaire ? "Synthèse intermédiaire" : "", mention, resultat.bilan, ...sections].filter(Boolean).join("\n\n");
+  return [resultat.intermediaire ? "Synthèse intermédiaire" : "", mention, resultat.bilan, ...sections, ...mentionsTarifs].filter(Boolean).join("\n\n");
 }
 
 export function mettreAJourImpression() {
@@ -134,9 +139,13 @@ function telecharger(texte) {
   setTimeout(() => URL.revokeObjectURL(adresse), 1000);
 }
 
-export function dessinerSynthese({ resultat, fiches, brouillon, modifier, preciser, recommencer, actualiser, enregistrer }) {
-  const exemples = exemplesLies(resultat.exemples, fiches);
-  const proposition = construireTexte(resultat, exemples);
+export function dessinerSynthese({ resultat, fiches, tarifs, brouillon, modifier, preciser, recommencer, actualiser, enregistrer }) {
+  const exemples = exemplesLies(resultat.exemples, fiches, resultat.intermediaire ? null : tarifs);
+  const mentionsTarifs = tarifs && !resultat.intermediaire && exemples.length ? [
+    ...(exemples.length > 1 ? ["Si plusieurs prestations sont regroupées, le budget est adapté au périmètre réel du projet."] : []),
+    tarifs.mention
+  ].filter(Boolean) : [];
+  const proposition = construireTexte(resultat, exemples, mentionsTarifs);
   const modifie = brouillon.texte !== undefined && brouillon.texte !== brouillon.proposition;
   const aRevoir = modifie && proposition !== brouillon.proposition;
   if (!modifie) {
@@ -163,6 +172,7 @@ export function dessinerSynthese({ resultat, fiches, brouillon, modifier, precis
     if (id === "pistes") vue.append(...(resultat.themes ?? []).map(vueTheme));
     if (contenu[id]?.length) vue.append(sectionResultat(id, contenu[id]));
   }
+  vue.append(...mentionsTarifs.map(texte => element("p", texte, "mention-tarifs synthese-mention")));
 
   const editeur = element("details", undefined, "result-editor");
   editeur.append(element("summary", "Modifier ma synthèse"));

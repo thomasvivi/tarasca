@@ -39,7 +39,7 @@ export function element(balise, texte, classe) {
   return noeud;
 }
 
-async function lireJSON(nom) {
+export async function lireJSON(nom) {
   const reponse = await fetch(new URL("../donnees/" + nom + ".json", import.meta.url), { cache: "no-cache" });
   if (!reponse.ok) throw new Error(nom + " : HTTP " + reponse.status);
   return reponse.json();
