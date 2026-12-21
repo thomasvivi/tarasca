@@ -1,4 +1,5 @@
-import { chargerTarifs, repereExemple, repereReference } from "./tarifs.js";
+import { element } from "./donnees.js";
+import { chargerTarifs, departFiche, repereReference } from "./tarifs.js";
 
 const rapport = document.querySelector("#rapport");
 const options = document.querySelector("#rapport-options");
@@ -29,24 +30,21 @@ actualiserRapport();
 async function afficherTarifs() {
   const tarifs = await chargerTarifs();
   if (!tarifs) return;
-  for (const zone of document.querySelectorAll("[data-tarif-expertise], [data-tarif-domaine]")) {
-    const expertise = zone.dataset.tarifExpertise;
-    const references = expertise ? tarifs.expertises?.[expertise] : tarifs.domaines?.[zone.dataset.tarifDomaine];
-    for (const id of (expertise ? references : references?.slice(0, 1)) ?? []) {
-      const tarif = tarifs.references?.[id];
-      if (tarif) zone.append(repereReference(tarif, !expertise || references.length > 1));
-    }
-    zone.hidden = !zone.childElementCount;
+  for (const zone of document.querySelectorAll("[data-tarif-domaine]")) {
+    const id = tarifs.domaines?.[zone.dataset.tarifDomaine]?.[0];
+    const tarif = tarifs.references?.[id];
+    if (!tarif) continue;
+    zone.append(repereReference(tarif));
+    zone.hidden = false;
   }
   for (const zone of document.querySelectorAll("[data-tarif-exemple]")) {
-    zone.replaceWith(repereExemple(tarifs, zone.dataset.tarifExemple, {
-      accueil: true,
-      afficherPerimetreDepart: zone.hasAttribute("data-perimetre-depart")
-    }));
+    const id = zone.dataset.tarifExemple;
+    zone.classList.add("tarif-exemple");
+    zone.append(element("p", departFiche(tarifs, id), "tarif-depart"));
+    const perimetre = tarifs.fiches?.[id]?.perimetreDepart;
+    if (zone.hasAttribute("data-perimetre-depart") && perimetre) zone.append(element("p", perimetre));
+    zone.hidden = false;
   }
-  const mention = document.querySelector("[data-mention-tarifs]");
-  mention.textContent = tarifs.mention;
-  mention.hidden = !tarifs.mention;
 }
 
 afficherTarifs();

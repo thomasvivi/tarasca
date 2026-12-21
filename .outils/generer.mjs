@@ -142,17 +142,15 @@ function ficheHtml(fiche) {
 
 function themeAccueil(theme) {
   return [
-    "          <li>",
-    '            <a href="./evaluer-vos-besoins/?mode=exploration&amp;theme=' + echapper(theme.id) + '">',
-    '              <span class="preparation-repere">',
-    '                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#' + echapper(theme.picto) + '"/></svg>',
-    '                <span>' + echapper(theme.id.slice(1)) + '</span>',
-    '              </span>',
-    '              <strong>' + echapper(theme.titreCourt ?? theme.titre) + '</strong>',
-    '              <span class="preparation-question">' + echapper(theme.questionPrincipale) + '</span>',
-    '              <svg class="icone preparation-fleche" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg>',
-    "            </a>",
-    "          </li>"
+    "              <li>",
+    '                <a href="./evaluer-vos-besoins/?mode=exploration&amp;theme=' + echapper(theme.id) + '">',
+    '                  <span class="preparation-repere">',
+    '                    <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#' + echapper(theme.picto) + '"/></svg>',
+    '                  </span>',
+    '                  <strong>' + echapper(theme.titreCourt ?? theme.titre) + '</strong>',
+    '                  <svg class="icone preparation-fleche" viewBox="0 0 24 24" aria-hidden="true"><use href="./images/icones.svg#fleche-droite"/></svg>',
+    "                </a>",
+    "              </li>"
   ].join("\n");
 }
 
