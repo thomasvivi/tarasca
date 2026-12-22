@@ -67,6 +67,150 @@
     "miseEnAvant": true
   },
   {
+    "id": "organisation-fichiers",
+    "type": "exemple",
+    "domaines": [
+      "M03",
+      "M02",
+      "M04"
+    ],
+    "picto": "dossier",
+    "categoriePrincipale": "M03",
+    "themesMetier": [
+      "gestion",
+      "donnees",
+      "operations",
+      "pilotage"
+    ],
+    "questionPrioritaire": "FIABILITE-FICHIERS",
+    "titre": "Nous ne nous retrouvons plus dans nos fichiers Excel. Comment remettre de l’ordre ?",
+    "resume": "Les fichiers se multiplient, certaines informations sont saisies plusieurs fois et les chiffres ne correspondent plus. Sur quelles données pouvons-nous réellement nous appuyer ?",
+    "synthese": {
+      "titre": "Organiser et fiabiliser vos fichiers",
+      "description": "Identifier les incohérences, clarifier les sources de référence et simplifier la gestion quotidienne de vos données."
+    },
+    "situation": "Au fil des années, chaque service a créé ses propres fichiers de suivi. Certains documents sont enregistrés sur des postes individuels, d’autres sur un espace partagé ou transmis par courriel.\n\nPlusieurs versions circulent, les références clients diffèrent, des formules ont été modifiées et les mêmes informations sont parfois saisies dans plusieurs fichiers.\n\nLorsqu’un collaborateur est absent ou quitte l’entreprise, il devient difficile de comprendre comment les données sont organisées et actualisées.",
+    "intervention": "Nous commençons par examiner avec vos collaborateurs les fichiers réellement utilisés, leur origine et les informations nécessaires à leur activité.\n\nSelon les difficultés rencontrées, nous pouvons ensuite :\n\n- Cartographier les fichiers, leurs usages et leurs dépendances.\n- Identifier les doublons, les incohérences et les données manquantes.\n- Vérifier les formules, les références et les règles de calcul.\n- Harmoniser les formats et les identifiants.\n- Contrôler la cohérence des données entre plusieurs sources.\n- Nettoyer les données selon des règles validées avec les utilisateurs.\n- Identifier les sources de référence pour chaque information.\n- Simplifier les fichiers et réorganiser leur partage.\n- Automatiser certains rapprochements et contrôles.\n- Évaluer la pertinence d’une centralisation dans une base de données ou une application métier.\n- Accompagner les collaborateurs dans l’adoption des nouvelles pratiques.\n\nNous privilégions les outils dont vous disposez déjà lorsque ceux-ci répondent à vos besoins.\n\nLes données d’origine sont conservées pendant les opérations de nettoyage. Les rapprochements incertains sont soumis à validation.",
+    "livrable": "Selon le périmètre retenu :\n\n- Un inventaire des fichiers et des principales anomalies.\n- Des fichiers nettoyés, simplifiés et réorganisés.\n- Des référentiels communs lorsque cela est nécessaire.\n- Des règles de saisie, de classement et de mise à jour documentées.\n- Des contrôles de cohérence adaptés à votre activité.\n- Un guide de prise en main.",
+    "benefice": "Retrouver rapidement une information fiable, limiter les ressaisies, réduire les erreurs et faciliter la continuité de l’activité en cas d’absence ou de changement de collaborateur.",
+    "reprise": "Identifier le fichier de référence, comprendre l’origine des chiffres, actualiser les informations et traiter les anomalies courantes.",
+    "verification": "Comparer les données avant et après intervention, contrôler les rapprochements effectués et vérifier que les indicateurs concernés peuvent être reproduits à partir des sources retenues.\n\nUn collaborateur doit également pouvoir reprendre une opération courante en s’appuyant sur la documentation fournie.",
+    "formats": [
+      "Diagnostic",
+      "Nettoyage des données",
+      "Réorganisation",
+      "Automatisation",
+      "Formation"
+    ],
+    "preoccupations": [
+      "organisation-fichiers"
+    ],
+    "questions": [
+      "FIABILITE-FICHIERS"
+    ],
+    "schema": {
+      "type": "tableau",
+      "legende": "Un même client, trois montants différents",
+      "introduction": "Avant · Trois fichiers utilisés par différents services pour suivre un même client sur une même période.",
+      "colonnes": [
+        "Fichier",
+        "Client",
+        "Montant affiché"
+      ],
+      "lignes": [
+        [
+          "Commercial.xlsx",
+          "Dupont SARL",
+          "12 500 €"
+        ],
+        [
+          "Suivi_clients.xlsx",
+          "SARL DUPONT",
+          "10 500 €"
+        ],
+        [
+          "Facturation.xlsx",
+          "DUPONT",
+          "12 000 €"
+        ]
+      ],
+      "phraseCle": "S’agit-il du même client ? Quel montant utiliser ?"
+    },
+    "illustrations": [
+      {
+        "type": "processus",
+        "legende": "Notre travail",
+        "etapes": [
+          "Identifier",
+          "Rapprocher",
+          "Vérifier",
+          "Fiabiliser"
+        ]
+      },
+      {
+        "type": "tableau",
+        "legende": "Après · Un référentiel commun",
+        "introduction": "Après vérification de l’identité du client et des règles métier, les informations sont rapprochées dans un référentiel commun.",
+        "colonnes": [
+          "Indicateur",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Commandes enregistrées",
+            "12 500 €"
+          ],
+          [
+            "Montant facturé",
+            "12 000 €"
+          ],
+          [
+            "Montant encaissé",
+            "10 500 €"
+          ],
+          [
+            "Reste à encaisser sur les factures",
+            "1 500 €"
+          ],
+          [
+            "Commandes restant à facturer",
+            "500 €"
+          ]
+        ],
+        "phraseCle": "Les trois montants étaient corrects. Ils ne mesuraient simplement pas la même chose.",
+        "note": "Avant de supprimer une donnée, de corriger un écart ou d’automatiser un calcul, il faut comprendre ce que l’information représente pour les personnes qui l’utilisent. Données fictives."
+      }
+    ],
+    "sources": [
+      {
+        "titre": "The Government Data Quality Framework",
+        "organisme": "Gouvernement du Royaume-Uni",
+        "annee": 2020,
+        "url": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+        "consulte": "2026-12-21"
+      },
+      {
+        "titre": "Impact of errors in operational spreadsheets",
+        "organisme": "Decision Support Systems",
+        "annee": 2009,
+        "url": "https://mba.tuck.dartmouth.edu/spreadsheet/product_pubs_files/Impact.pdf",
+        "consulte": "2026-12-21"
+      }
+    ],
+    "missionsLiees": [
+      {
+        "id": "qualite-donnees"
+      },
+      {
+        "id": "17"
+      },
+      {
+        "id": "preparation-donnees"
+      }
+    ],
+    "miseEnAvant": true
+  },
+  {
     "id": "automatiser-poste",
     "type": "exemple",
     "domaines": [
@@ -214,33 +358,39 @@
     "illustrations": [
       {
         "type": "tableau",
-        "legende": "ProdConnect · Alerte d’atelier, exemple fictif",
+        "legende": "Marge brute par activité · mars et avril (exemple fictif)",
         "colonnes": [
-          "Étape",
-          "Information ou décision"
+          "Activité",
+          "Mars",
+          "Avril"
         ],
         "lignes": [
           [
-            "Collecter et centraliser",
-            "Rassembler les relevés de la machine, les observations opérateur et le journal d’intervention."
+            "Maintenance",
+            "12 000 €",
+            "14 000 €"
           ],
           [
-            "Signaler et visualiser",
-            "Appliquer une règle d’alerte documentée. Afficher la mesure, son heure, son évolution et sa disponibilité."
+            "Installation",
+            "19 000 €",
+            "17 000 €"
           ],
           [
-            "Décider",
-            "Le responsable d’atelier examine l’alerte et choisit selon la procédure applicable de contrôler la machine, de demander une mesure ou de planifier une intervention."
-          ],
-          [
-            "Former les opérateurs",
-            "Lire l’indicateur, consigner une observation et identifier le responsable à prévenir."
+            "Total",
+            "31 000 €",
+            "31 000 €"
           ]
         ],
-        "note": "L’illustration aide à examiner une alerte. Les décisions suivent les procédures établies par l’entreprise."
+        "note": "La marge brute totale reste à 31 000 € alors que les commandes passent de 80 à 92. La hausse de 2 000 € en maintenance est compensée par une baisse équivalente en installation."
       }
     ],
-    "libelleIllustrations": "Voir un exemple en atelier"
+    "libelleIllustrations": "Comparer la marge par activité",
+    "missionsLiees": [
+      {
+        "id": "organisation-fichiers",
+        "texte": "Vos fichiers nécessitent d’abord une remise en ordre ? Découvrez comment organiser et fiabiliser vos données."
+      }
+    ]
   },
   {
     "id": "14",
@@ -462,7 +612,7 @@
       "Prototype",
       "Accompagnement collectif"
     ],
-    "miseEnAvant": true
+    "miseEnAvant": false
   },
   {
     "id": "initiation-ia",
@@ -1031,7 +1181,13 @@
       "Prototype",
       "Développement"
     ],
-    "miseEnAvant": false
+    "miseEnAvant": false,
+    "missionsLiees": [
+      {
+        "id": "organisation-fichiers",
+        "texte": "Avant d’interroger vos classeurs, découvrez comment organiser et fiabiliser vos données."
+      }
+    ]
   },
   {
     "id": "07",

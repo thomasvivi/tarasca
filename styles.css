@@ -216,6 +216,38 @@ p { color: var(--body); }
   max-width: 73ch; margin-inline: auto; padding-inline-start: .72rem;
   border-inline-start: 2px solid var(--rust);
 }
+.fichiers-fiables {
+  max-width: 64rem; margin: clamp(1.05rem, 2.8vw, 1.8rem) auto 0;
+  padding-top: .9rem; border-top: 1px solid var(--line);
+}
+.fichiers-fiables h3 { margin-bottom: .65rem; }
+.fichiers-fiables-extraits {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem; padding: 0; list-style: none;
+}
+.fichiers-fiables-extraits li {
+  display: grid; gap: .13rem; padding: .5rem .76rem; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--white); line-height: 1.4; overflow-wrap: anywhere;
+}
+.fichiers-fiables-extraits strong {
+  display: flex; align-items: center; gap: .4rem; margin-bottom: .12rem;
+  padding-bottom: .28rem; border-bottom: 1px solid var(--line);
+}
+.fichiers-fiables-extraits .icone { color: var(--green); }
+.fichiers-fiables-extraits span:last-child { color: var(--body); font-size: .88rem; }
+.fichiers-fiables figcaption { margin-top: .55rem; font-weight: 650; }
+.fichiers-fiables > p { margin-top: .2rem; }
+.fichiers-fiables > .text-link { margin-top: .4rem; }
+@media (max-width: 680px) {
+  .fichiers-fiables-extraits { grid-template-columns: minmax(0, 1fr); }
+  .fichiers-fiables-extraits li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .16rem .45rem;
+  }
+  .fichiers-fiables-extraits strong { grid-column: 1 / -1; margin: 0; padding: 0; border: 0; }
+  .fichiers-fiables-extraits li span:nth-child(3) { grid-area: 3 / 1 / 4 / -1; }
+  .fichiers-fiables-extraits li span:last-child { grid-area: 2 / 2; align-self: center; }
+}
 .case-teaser .case-principe { grid-column: 1 / -1; margin-inline: 0; font-weight: 650; }
 
 .commande-pdf { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1fr); align-items: center; gap: 1rem clamp(1rem, 4vw, 3.5rem); padding-block: var(--section-space); }
@@ -528,16 +560,19 @@ summary::-webkit-details-marker { display: none; }
 .example-detail { padding: .7rem .75rem 1.35rem; }
 .fiche-contenu, .fiche-benefices dl, .cycle-detail { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 2.1rem; max-width: 100ch; }
 .fiche-contenu { padding-top: .8rem; }
+.fiche-contenu dd > :is(p, ul) + :is(p, ul) { margin-top: .45rem; }
+.fiche-contenu dd > ul { padding-inline-start: 1.15rem; }
+.fiche-contenu dd > ul li + li { margin-top: .15rem; }
 .fiche-benefices { margin-top: .8rem; padding: .7rem .8rem; border-left: 2px solid var(--rust); background: var(--wash); }
 .fiche-benefices h3 { margin-bottom: .45rem; font-size: 1.3rem; }
 .example-detail dt, .measures dt { font-weight: 700; }
 .example-detail dd, .measures dd { color: var(--body); }
 .example-links { display: flex; gap: .65rem 1.25rem; flex-wrap: wrap; margin-top: .85rem; }
 .example-links a { font-size: .9rem; }
-.example-sources { margin-top: .9rem; padding-top: .65rem; border-top: 1px solid var(--line); }
-.example-sources h3 { margin-bottom: .28rem; font: 650 1rem/1.35 var(--sans); }
+.example-sources, .missions-liees { margin-top: .9rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+.example-sources h3, .missions-liees h3 { margin-bottom: .28rem; font: 650 1rem/1.35 var(--sans); }
 .example-sources p, .example-sources li { font-size: .9rem; }
-.example-sources ul { margin-top: .35rem; padding-left: 1.15rem; overflow-wrap: anywhere; }
+.example-sources ul, .missions-liees ul { margin-top: .35rem; padding-left: 1.15rem; overflow-wrap: anywhere; }
 .mini-diagram { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; margin-top: .85rem; padding: 0; list-style: none; }
 .mini-diagram li { display: flex; align-items: center; gap: .35rem; }
 .mini-node { background: var(--wash); border: 1px solid var(--wire); border-radius: 4px; padding: .26rem .55rem; font-size: .88rem; }
@@ -1001,6 +1036,8 @@ dialog::backdrop { background: rgb(17 59 46 / .35); }
 }
 .catalogue .fiche-formats { margin-block: .4rem .8rem; color: var(--body); font-size: .88rem; }
 .catalogue .visuel-chiffre { display: block; margin-block: .15rem; color: var(--green); font-size: 1.25rem; }
+.catalogue .visuel-introduction { margin-bottom: .55rem; }
+.catalogue .mission-visuel .mini-diagram { margin-top: 0; }
 .catalogue .visuel-note { margin-block-start: .6rem; font-size: .9rem; }
 .catalogue .mission-visuel {
   margin-block: .8rem 1rem; padding: clamp(.7rem, 1.8vw, 1.1rem); border: 1px solid var(--line);
@@ -1090,6 +1127,14 @@ dialog::backdrop { background: rgb(17 59 46 / .35); }
     content: "Faites défiler le tableau horizontalement →";
     display: block; position: sticky; inset-inline-start: 0; width: fit-content;
     padding-bottom: .25rem; color: var(--green); font-size: .85rem;
+  }
+  #exemple-organisation-fichiers .visuel-tableau:first-of-type .demo-table::before { content: none; }
+  #exemple-organisation-fichiers .visuel-tableau:first-of-type .demo-table table {
+    min-width: 0; table-layout: fixed;
+  }
+  #exemple-organisation-fichiers .visuel-tableau:first-of-type .demo-table th[scope="col"]:first-child { width: 49%; }
+  #exemple-organisation-fichiers .visuel-tableau:first-of-type .demo-table :is(th, td) {
+    padding-inline: .25rem; overflow-wrap: anywhere;
   }
 }
 @media (max-width: 460px) {

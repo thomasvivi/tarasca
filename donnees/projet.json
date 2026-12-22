@@ -259,6 +259,13 @@
       "titre": "Corriger un calcul ou un traitement en erreur",
       "action": "Retrouver un dossier juste et un dossier erroné, puis comparer leurs données de départ et les montants calculés.",
       "exemple": "depannage-donnees"
+    },
+    {
+      "id": "organisation-fichiers",
+      "domaine": "M03",
+      "titre": "Organiser et fiabiliser vos fichiers",
+      "action": "Prendre une information utilisée par deux services, retrouver les fichiers qui la contiennent et vérifier ensemble quelle source fait référence.",
+      "exemple": "organisation-fichiers"
     }
   ],
   "actionGenerale": "Choisir une situation de travail récente, décrire les étapes et vérifier les réglages disponibles dans les outils que vous utilisez déjà."

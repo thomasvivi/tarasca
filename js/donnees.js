@@ -70,7 +70,7 @@ function validerSchema(schema) {
     return texte(schema.legende) && Array.isArray(schema.colonnes) && schema.colonnes.length >= 2 &&
       schema.colonnes.every(texte) && Array.isArray(schema.lignes) && schema.lignes.length > 0 &&
       schema.lignes.every(ligne => Array.isArray(ligne) && ligne.length === schema.colonnes.length && ligne.every(texte)) &&
-      (!Object.hasOwn(schema, "note") || texte(schema.note));
+      ["introduction", "phraseCle", "note"].every(cle => !Object.hasOwn(schema, cle) || texte(schema[cle]));
   }
   if (schema && ["decision", "indicateurs", "comparatif", "dossier", "matrice", "parcours", "branches", "architecture"].includes(schema.type)) {
     if (!texte(schema.legende) || !Array.isArray(schema.blocs) || schema.blocs.length < 2) return false;
@@ -80,6 +80,7 @@ function validerSchema(schema) {
       (!Object.hasOwn(bloc, "valeur") || texte(bloc.valeur)));
   }
   return schema && ["processus", "comparaison"].includes(schema.type) &&
+    (!Object.hasOwn(schema, "legende") || texte(schema.legende)) &&
     Array.isArray(schema.etapes) && schema.etapes.length >= 3 && schema.etapes.length <= 4 &&
     schema.etapes.every(texte) && (schema.type !== "comparaison" || schema.etapes.length === 3);
 }
@@ -107,6 +108,7 @@ export function validerMissions(fiches) {
         (!Object.hasOwn(source, "organisme") || texte(source.organisme)) &&
         (!Object.hasOwn(source, "annee") || Number.isInteger(source.annee) && source.annee >= 1900) &&
         (!Object.hasOwn(source, "consulte") || dateConsultation(source.consulte)))) &&
+    (!Object.hasOwn(fiche, "synthese") || texte(fiche.synthese?.titre) && texte(fiche.synthese?.description)) &&
     ["resume", "mention", "sousTitre", "reprise"].every(cle => !Object.hasOwn(fiche, cle) || texte(fiche[cle])) &&
     ["picto", "lienMethode"].every(cle => !Object.hasOwn(fiche, cle) || /^[a-z][a-z-]*$/.test(fiche[cle])) &&
     ["preoccupations", "questions", "formats"].every(cle => !Object.hasOwn(fiche, cle) ||
@@ -118,6 +120,17 @@ export function validerMissions(fiches) {
     (!Object.hasOwn(fiche, "libelleIllustrations") || texte(fiche.libelleIllustrations) && fiche.illustrations?.length)
   ) || !uniques(fiches.map(fiche => fiche.id))) {
     throw new Error("Catalogue des missions invalide");
+  }
+  const identifiants = new Set(fiches.map(fiche => fiche.id));
+  for (const fiche of fiches) {
+    if (!Object.hasOwn(fiche, "missionsLiees")) continue;
+    const liens = fiche.missionsLiees;
+    if (!Array.isArray(liens) || !liens.length || liens.length > 3 ||
+        !liens.every(lien => lien && identifiants.has(lien.id) && lien.id !== fiche.id &&
+          (!Object.hasOwn(lien, "texte") || texte(lien.texte))) ||
+        !uniques(liens.map(lien => lien.id))) {
+      throw new Error("Liens entre missions invalides");
+    }
   }
   return fiches;
 }

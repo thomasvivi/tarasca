@@ -74,15 +74,19 @@ function vuePiste({ domaine, motifs, rythmes }) {
 function exemplesLies(exemples, fiches, tarifs) {
   return exemples.map(({ id }) => {
     const fiche = fiches.find(item => item.id === id);
-    const lien = element("a", fiche.titre + " (nouvel onglet)");
+    const titre = fiche.synthese?.titre ?? fiche.titre;
+    const description = fiche.synthese?.description;
+    const lien = element("a", titre + " (nouvel onglet)");
     lien.href = lienFiche(id, fiche.categoriePrincipale);
     lien.target = "_blank";
     lien.rel = "noopener";
     const depart = tarifs ? departFiche(tarifs, id) : "";
-    if (!depart) return { lien, texte: fiche.titre };
+    if (!depart && !description) return { lien, texte: titre };
     const contenu = document.createDocumentFragment();
-    contenu.append(lien, element("span", depart, "tarif-depart synthese-tarif"));
-    return { lien: contenu, texte: fiche.titre + "\n  " + depart };
+    contenu.append(lien);
+    if (description) contenu.append(element("p", description));
+    if (depart) contenu.append(element("span", depart, "tarif-depart synthese-tarif"));
+    return { lien: contenu, texte: [titre, description, depart].filter(Boolean).join("\n  ") };
   });
 }
 

@@ -58,5 +58,6 @@ export function repereExemple(tarifs, id) {
   }
   budget.append(element("strong", "Budget indicatif"), " · " + details.filter(Boolean).join(" · "));
   repere.append(budget);
+  if (exemple?.note) repere.append(element("p", exemple.note));
   return repere;
 }

@@ -26,13 +26,15 @@ function dessin(trace, vue, classe) {
     '" aria-hidden="true"><path d="' + trace + '"/></svg>';
 }
 
-function schema({ type, etapes, legende, blocs, colonnes, lignes, note }) {
+function schema({ type, etapes, legende, blocs, colonnes, lignes, introduction, phraseCle, note }) {
   if (type === "tableau") {
     return '<figure class="mission-visuel visuel-tableau"><figcaption>' + echapper(legende) + '</figcaption>' +
+      (introduction ? '<p class="visuel-introduction">' + echapper(introduction) + '</p>' : '') +
       '<div class="demo-table" role="region" tabindex="0" aria-label="' + echapper(legende) + '"><table aria-label="' + echapper(legende) + '">' +
       '<thead><tr>' + colonnes.map(titre => '<th scope="col">' + echapper(titre) + '</th>').join("") + '</tr></thead><tbody>' +
       lignes.map(([entete, ...cellules]) => '<tr><th scope="row">' + echapper(entete) + '</th>' +
         cellules.map(cellule => '<td>' + echapper(cellule) + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>' +
+      (phraseCle ? '<p class="visuel-note"><strong>' + echapper(phraseCle) + '</strong></p>' : '') +
       (note ? '<p class="visuel-note">' + echapper(note) + '</p>' : '') + '</figure>';
   }
   if (blocs) {
@@ -49,9 +51,10 @@ function schema({ type, etapes, legende, blocs, colonnes, lignes, note }) {
       dessin("M50 0v9m-25 13V9h50v13", "0 0 100 22", "comparison-wire") +
       '<ul>' + etapes.slice(1).map(texte => '<li>' + noeud(texte) + '</li>').join("") + '</ul></div>';
   }
-  return '<ol class="mini-diagram" aria-label="Étapes de l’exemple">' + etapes.map((texte, index) =>
+  const diagramme = '<ol class="mini-diagram" aria-label="Étapes de l’exemple">' + etapes.map((texte, index) =>
     '<li>' + (index ? dessin("M1 7h15m-4-4 4 4-4 4", "0 0 18 14", "mini-arrow") : "") +
     noeud(texte) + '</li>').join("") + '</ol>';
+  return legende ? '<figure class="mission-visuel"><figcaption>' + echapper(legende) + '</figcaption>' + diagramme + '</figure>' : diagramme;
 }
 
 const rubriques = {
@@ -59,9 +62,21 @@ const rubriques = {
   benefice: "Bénéfice attendu", reprise: "Ce que vos équipes pourront faire en autonomie", verification: "Comment le vérifier"
 };
 
+function contenuTerme(texte) {
+  const blocs = texte.split(/\r?\n\r?\n/);
+  if (blocs.length === 1 && !texte.startsWith("- ")) return echapper(texte);
+  return blocs.map(bloc => {
+    const lignes = bloc.split(/\r?\n/);
+    if (lignes.every(ligne => ligne.startsWith("- "))) {
+      return "<ul>" + lignes.map(ligne => "<li>" + echapper(ligne.slice(2)) + "</li>").join("") + "</ul>";
+    }
+    return "<p>" + echapper(bloc) + "</p>";
+  }).join("");
+}
+
 function termes(paires) {
   return paires.map(([titre, texte]) =>
-    "              <div><dt>" + echapper(titre) + "</dt><dd>" + echapper(texte) + "</dd></div>"
+    "              <div><dt>" + echapper(titre) + "</dt><dd>" + contenuTerme(texte) + "</dd></div>"
   ).join("\n");
 }
 
@@ -81,7 +96,23 @@ function sourcesHtml(sources) {
   ];
 }
 
-function ficheHtml(fiche) {
+function missionsLieesHtml(liens, fichesParId) {
+  if (!liens?.length) return [];
+  return [
+    '            <section class="missions-liees">',
+    '              <h3>Pour aller plus loin</h3>',
+    '              <ul>',
+    ...liens.map(({ id, texte }) => {
+      const cible = fichesParId.get(id);
+      const href = "./?domaine=" + cible.categoriePrincipale + "#exemple-" + id;
+      return '                <li><a href="' + echapper(href) + '">' + echapper(texte ?? cible.titre) + '</a></li>';
+    }),
+    '              </ul>',
+    '            </section>'
+  ];
+}
+
+function ficheHtml(fiche, fichesParId) {
   const type = fiche.type ?? "exemple";
   const mention = fiche.mention ?? (type === "exemple" ? "" : typesMissions[type]);
   const qualification = fiche.mention ? typesMissions[type] + " · " + fiche.mention : typesMissions[type];
@@ -128,6 +159,7 @@ function ficheHtml(fiche) {
       '              </dl>',
       '            </div>'
     ] : []),
+    ...missionsLieesHtml(fiche.missionsLiees, fichesParId),
     ...sourcesHtml(fiche.sources),
     '            <div class="example-links">',
     fiche.lienDemonstration && '              <a href="' + echapper(lienRessource(fiche.lienDemonstration)) + '" target="_blank" rel="noopener">Ouvrir le démonstrateur (nouvel onglet)</a>',
@@ -171,6 +203,39 @@ async function remplacerBloc(chemin, marqueur, bloc) {
 }
 
 const lireDonnees = async nom => JSON.parse(await readFile(new URL("donnees/" + nom + ".json", racine), "utf8"));
+
+function profilHtml({ id, prenom, nom, fonction, presentation, competences, technologies, photographie, linkedin }) {
+  const nomComplet = echapper(prenom + " " + nom);
+  const photo = photographie?.trim();
+  const profil = linkedin?.trim();
+  const portrait = photo
+    ? '<img class="about-portrait" src="' + echapper(lienRessource(photo)) + '" alt="Portrait de ' + nomComplet + '" width="88" height="96">'
+    : '<span class="about-portrait" aria-hidden="true">' + echapper(prenom[0] + nom[0]) + '</span>';
+  return [
+    '          <article class="about-profile" id="' + echapper(id) + '">',
+    '            <header>',
+    '              ' + portrait,
+    '              <div>',
+    '                <h3>' + nomComplet + '</h3>',
+    '                <p class="about-role">' + echapper(fonction) + '</p>',
+    '              </div>',
+    '            </header>',
+    ...presentation.map(texte => '            <p>' + echapper(texte) + '</p>'),
+    '            <ul class="about-skills" role="list" aria-label="Domaines de compétences">',
+    ...competences.map(texte => '              <li>' + echapper(texte) + '</li>'),
+    '            </ul>',
+    '            <p class="about-tools">' + echapper(technologies.join(" · ")) + '</p>',
+    profil?.startsWith("https://") && '            <p><a class="text-link" href="' + echapper(profil) + '">Profil LinkedIn de ' + nomComplet + '</a></p>',
+    '          </article>'
+  ].filter(Boolean).join("\n");
+}
+
+if (process.argv.includes("--equipe")) {
+  const equipe = await lireDonnees("equipe");
+  await remplacerBloc("a-propos/index.html", "profils générés", equipe.map(profilHtml).join("\n"));
+  process.exit(0);
+}
+
 const fiches = validerMissions(await lireDonnees("missions"));
 const libellesContact = {
   courriel: "Écrire au cabinet", telephone: "Appeler le cabinet",
@@ -187,7 +252,8 @@ for (const fiche of fiches) {
     throw new Error("Données de démonstration manquantes : " + fiche.demonstration);
   }
 }
-await remplacerBloc("missions/index.html", "catalogue généré", fiches.map(ficheHtml).join("\n"));
+const fichesParId = new Map(fiches.map(fiche => [fiche.id, fiche]));
+await remplacerBloc("missions/index.html", "catalogue généré", fiches.map(fiche => ficheHtml(fiche, fichesParId)).join("\n"));
 if (!process.argv.includes("--missions")) {
   await remplacerBloc("index.html", "thèmes de l’accueil générés", questionnaire.themes.map(themeAccueil).join("\n"));
   await remplacerBloc("evaluer-vos-besoins/index.html", "contact généré", liens.length ?

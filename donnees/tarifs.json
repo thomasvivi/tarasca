@@ -32,6 +32,16 @@
       "perimetreDepart": "Diagnostic d’un usage de l’IA sur une tâche et un dossier représentatif.",
       "exemple": { "duree": "1 jour", "budget": 650 }
     },
+    "organisation-fichiers": {
+      "depart": "diagnostic",
+      "perimetreDepart": "Diagnostic ciblé sur un ensemble limité de fichiers, identification des principales anomalies et recommandations de réorganisation.",
+      "exemple": {
+        "duree": "2 jours",
+        "budget": 1200,
+        "perimetre": "Analyse et réorganisation de quatre fichiers de suivi commercial, identification des doublons, harmonisation des références clients, vérification des règles de calcul, création de contrôles et accompagnement à la prise en main.",
+        "note": "Les opérations importantes de migration, de reconstruction d’une base de données ou de développement d’une application font l’objet d’un chiffrage complémentaire."
+      }
+    },
     "automatiser-poste": {
       "depart": "automatisation",
       "perimetreDepart": "Automatisation d’une tâche de classement avec une règle stable dans les outils existants.",

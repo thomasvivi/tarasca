@@ -113,7 +113,8 @@
         "CHARGE",
         "DEVIS",
         "PREPARATION-DONNEES",
-        "AUTOMATISER-POSTE"
+        "AUTOMATISER-POSTE",
+        "FIABILITE-FICHIERS"
       ],
       "preoccupations": [
         "processus",
@@ -127,7 +128,8 @@
         "qualifier-prospects",
         "devis-complexes",
         "preparer-donnees",
-        "automatiser-poste"
+        "automatiser-poste",
+        "organisation-fichiers"
       ],
       "pistes": [
         "M02",
@@ -164,7 +166,8 @@
         "ARCHIVES",
         "AUDIT-OUTIL",
         "TABLEAU-PILOTAGE",
-        "DEPANNAGE-DONNEES"
+        "DEPANNAGE-DONNEES",
+        "FIABILITE-FICHIERS"
       ],
       "preoccupations": [
         "donnees",
@@ -176,7 +179,8 @@
         "archives-papier",
         "fiabiliser-ia",
         "outil-pilotage",
-        "depannage-donnees"
+        "depannage-donnees",
+        "organisation-fichiers"
       ],
       "pistes": [
         "M01",
@@ -254,27 +258,31 @@
       "U",
       "TRI-MAILS",
       "PREPARATION-DONNEES",
-      "AUTOMATISER-POSTE"
+      "AUTOMATISER-POSTE",
+      "FIABILITE-FICHIERS"
     ],
     "P": [
       "PERTES",
       "PAIEMENTS"
     ],
     "INTEROPERABILITE": [
-      "E"
+      "E",
+      "FIABILITE-FICHIERS"
     ],
     "N": [
       "ACCES",
       "S",
       "INTERROGER",
       "ARCHIVES",
-      "TABLEAU-PILOTAGE"
+      "TABLEAU-PILOTAGE",
+      "FIABILITE-FICHIERS"
     ],
     "O": [
       "G",
       "EVOLUTION-OUTILS",
       "AUDIT-OUTIL",
-      "DEPANNAGE-DONNEES"
+      "DEPANNAGE-DONNEES",
+      "FIABILITE-FICHIERS"
     ],
     "G": [
       "Q"
@@ -712,6 +720,14 @@
       "domaine": "M03",
       "verification": "Retrouver un dossier juste et un dossier erroné, puis comparer leurs données de départ et les montants calculés.",
       "exemple": "depannage-donnees"
+    },
+    {
+      "id": "FIABILITE-FICHIERS",
+      "situation": "Organiser et fiabiliser vos fichiers",
+      "question": "Vos collaborateurs savent-ils facilement où trouver la version fiable et à jour d’une information ?",
+      "domaine": "M03",
+      "verification": "Choisir une information utilisée par deux services. Comparer les versions et vérifier avec les utilisateurs quelle source fait référence, qui la met à jour et quels contrôles sont déjà possibles avec les outils en place.",
+      "exemple": "organisation-fichiers"
     }
   ],
   "relance": {
@@ -981,6 +997,14 @@
       "questions": [
         "DEPANNAGE-DONNEES"
       ]
+    },
+    {
+      "id": "organisation-fichiers",
+      "titre": "Organiser et fiabiliser vos fichiers",
+      "questions": [
+        "FIABILITE-FICHIERS"
+      ],
+      "contextuelle": true
     }
   ]
 }

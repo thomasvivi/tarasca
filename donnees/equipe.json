@@ -1,0 +1,46 @@
+[
+  {
+    "id": "thomas-viviani",
+    "prenom": "Thomas",
+    "nom": "Viviani",
+    "fonction": "Ingénieur en applications métier · Formateur et consultant Data & IA",
+    "presentation": [
+      "Passé par des PME, le développement d’applications métier et la responsabilité pédagogique, Thomas intervient aujourd’hui dans l’enseignement supérieur, notamment en cycle ingénieur au sein de formations accréditées par la Commission des titres d’ingénieur (CTI).",
+      "Son parcours associe compréhension des organisations, ingénierie des données et développement des compétences."
+    ],
+    "competences": [
+      "Architecture et modélisation des données",
+      "Bases de données relationnelles",
+      "Business Intelligence et systèmes décisionnels",
+      "Algorithmique et analyse de données",
+      "Machine Learning",
+      "Ingénierie pédagogique",
+      "Accompagnement du changement"
+    ],
+    "technologies": ["Python", "SQL", "Excel", "VBA", "Power BI"],
+    "photographie": null,
+    "linkedin": null
+  },
+  {
+    "id": "valentin-duflot",
+    "prenom": "Valentin",
+    "nom": "Duflot",
+    "fonction": "Développeur logiciel · Entrepreneur et formateur",
+    "presentation": [
+      "Après un parcours universitaire en sciences politiques, en histoire et en relations internationales, Valentin s’est reconverti dans l’informatique avant de se lancer dans l’entrepreneuriat.",
+      "Développeur et formateur indépendant, il intervient dans l’enseignement supérieur et a également accompagné des professionnels du secteur de la défense dans le développement de leurs compétences techniques."
+    ],
+    "competences": [
+      "Architecture et développement logiciel",
+      "Applications web",
+      "Développement full stack",
+      "Intégration de services",
+      "Algorithmique",
+      "Intelligence artificielle",
+      "Formation technique"
+    ],
+    "technologies": ["C", "C++", "Java", "Python", "JavaScript", "Angular", "React", "Node.js"],
+    "photographie": null,
+    "linkedin": null
+  }
+]
