@@ -1,5 +1,4 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { canauxContact } from "../js/contact.js";
 import { domaines, schemaMission, typesMissions, validerMissions, validerProjet, validerQuestions } from "../js/donnees.js";
 
 const racine = new URL("../", import.meta.url);
@@ -237,12 +236,6 @@ if (process.argv.includes("--equipe")) {
 }
 
 const fiches = validerMissions(await lireDonnees("missions"));
-const libellesContact = {
-  courriel: "Écrire au cabinet", telephone: "Appeler le cabinet",
-  linkedin: "Contacter le cabinet sur LinkedIn", rendezVous: "Prendre rendez-vous"
-};
-const liens = Object.entries(canauxContact).filter(([, href]) => href).map(([canal, href]) =>
-  '          <a class="button secondary" href="' + echapper(href) + '">' + libellesContact[canal] + '</a>');
 
 const questionnaire = validerQuestions(await lireDonnees("questions"), fiches);
 validerProjet(await lireDonnees("projet"), fiches);
@@ -256,6 +249,4 @@ const fichesParId = new Map(fiches.map(fiche => [fiche.id, fiche]));
 await remplacerBloc("missions/index.html", "catalogue généré", fiches.map(fiche => ficheHtml(fiche, fichesParId)).join("\n"));
 if (!process.argv.includes("--missions")) {
   await remplacerBloc("index.html", "thèmes de l’accueil générés", questionnaire.themes.map(themeAccueil).join("\n"));
-  await remplacerBloc("evaluer-vos-besoins/index.html", "contact généré", liens.length ?
-    ['        <div class="actions">', ...liens, "        </div>"].join("\n") : "");
 }

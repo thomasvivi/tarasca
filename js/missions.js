@@ -1,6 +1,7 @@
 import { chargerDomaines, domaines, element, fichesDuFiltre, lienFiche, metiersCatalogue } from "./donnees.js";
 import { ouvrirDemonstration } from "./demonstrations.js";
 import { chargerTarifs, departFiche, repereExemple, repereReference } from "./tarifs.js";
+import { canauxContact, lienCourriel } from "./contact.js";
 
 const filtres = document.querySelector("#filtres");
 const filtresMetier = document.querySelector("#filtres-metier");
@@ -22,6 +23,22 @@ const fiches = [...document.querySelectorAll("#exemples > details")].map(panneau
   type: panneau.dataset.type,
   panneau
 }));
+
+if (canauxContact.courriel) {
+  for (const { id, categoriePrincipale, panneau } of fiches) {
+    const titre = panneau.querySelector(".fiche-titre").textContent.trim();
+    const lien = element("a", "Échanger sur cette mission");
+    lien.href = lienCourriel("TARASCA | " + titre, [
+      "Bonjour,",
+      "Je souhaite échanger avec vous au sujet de la mission suivante :",
+      titre,
+      lienFiche(id, categoriePrincipale),
+      "Voici quelques éléments concernant ma situation :",
+      "Cordialement,"
+    ].join("\n\n"));
+    panneau.querySelector(".example-links").append(lien);
+  }
+}
 
 for (const { panneau } of fiches) {
   const demonstration = panneau.querySelector("[data-demonstration]");

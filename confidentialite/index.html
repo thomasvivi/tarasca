@@ -42,8 +42,10 @@
         <a href="../missions/">Nos missions</a>
         <a href="../methode/">Notre méthode</a>
         <a href="../a-propos/">À propos</a>
-        <a href="../evaluer-vos-besoins/" class="button nav-action">Évaluer vos besoins</a>
-        <a class="nav-contact" href="../#contact" data-contact-link hidden>Échanger avec nous</a>
+        <div class="nav-actions">
+          <a href="../evaluer-vos-besoins/" class="button nav-action">Évaluer vos besoins</a>
+          <a class="nav-contact" href="#coordonnees" data-contact-link hidden>Nous contacter</a>
+        </div>
       </nav>
     </div>
   </header>
@@ -60,8 +62,31 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-bar">
-      <div><a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a><p>Conseil, formation et ingénierie.<span data-zone-intervention></span></p></div>
-      <div class="footer-links"><a href="../a-propos/">À propos</a><a href="../#contact" data-contact-link hidden>Échanger avec nous</a><a href="../confidentialite/">Confidentialité</a><a href="../mentions-legales/">Mentions légales</a></div>
+      <div class="footer-identity">
+        <a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a>
+        <p>Conseil, formation et ingénierie numérique &amp; IA.</p>
+      </div>
+      <nav class="footer-group" aria-labelledby="titre-footer-cabinet">
+        <h2 id="titre-footer-cabinet">Notre cabinet</h2>
+        <a href="../missions/">Nos missions</a>
+        <a href="../methode/">Notre méthode</a>
+        <a href="../a-propos/">À propos</a>
+      </nav>
+      <div class="footer-group" id="coordonnees" tabindex="-1" data-contact-link hidden>
+        <h2>Nous contacter</h2>
+        <a data-canal-contact="courriel" hidden><span data-coordonnees></span></a>
+        <a data-canal-contact="telephone" hidden><span data-coordonnees></span></a>
+        <a data-canal-contact="linkedin" hidden>LinkedIn</a>
+        <a data-canal-contact="rendezVous" hidden>Prendre rendez-vous</a>
+      </div>
+      <div class="footer-group">
+        <h2>Zone d’intervention</h2>
+        <p data-zone-intervention></p>
+      </div>
+      <nav class="footer-links" aria-label="Informations légales">
+        <a href="../confidentialite/" aria-current="page">Confidentialité</a>
+        <a href="../mentions-legales/">Mentions légales</a>
+      </nav>
     </div>
   </footer>
 </body>

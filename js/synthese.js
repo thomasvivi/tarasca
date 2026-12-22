@@ -1,6 +1,6 @@
 import { domaines, element, lienFiche } from "./donnees.js";
 import { bouton, champ } from "./formulaires.js";
-import { contactDisponible } from "./contact.js";
+import { canauxContact, contactDisponible, lienCourriel } from "./contact.js";
 import { departFiche } from "./tarifs.js";
 
 const titre = "Votre situation et vos pistes d’amélioration";
@@ -143,6 +143,44 @@ function telecharger(texte) {
   setTimeout(() => URL.revokeObjectURL(adresse), 1000);
 }
 
+function preparerPartage(zone, editeur) {
+  const sujet = "TARASCA | Échanger à partir de ma synthèse";
+  const envoi = element("div", undefined, "synthese-contact");
+  envoi.id = zone.id + "-contact";
+  envoi.hidden = true;
+  const aide = element("p", "Pour transmettre une synthèse longue, copiez le texte ou enregistrez-le en PDF avant d’ouvrir votre messagerie.", "export-note");
+  const messagerie = element("a", "Ouvrir ma messagerie", "text-link");
+  envoi.append(aide, messagerie);
+
+  function actualiserLien() {
+    const texte = zone.value.trim();
+    const message = texte ? ["Bonjour,", "Je souhaite échanger au sujet de ma situation.", texte, "Cordialement,"].join("\n\n") : "";
+    const adresse = lienCourriel(sujet, message);
+    // Garder le lien utilisable dans les messageries qui limitent la longueur des URL.
+    const longue = adresse.length > 1800;
+    aide.hidden = !longue;
+    messagerie.href = longue ? lienCourriel(sujet) : adresse;
+  }
+
+  const declencheur = bouton("Échanger avec nous à partir de cette synthèse", () => {
+    envoi.hidden = false;
+    declencheur.setAttribute("aria-expanded", "true");
+    actualiserLien();
+    editeur.open = true;
+    zone.focus();
+  }, "button");
+  declencheur.setAttribute("aria-expanded", "false");
+  declencheur.setAttribute("aria-controls", envoi.id);
+  zone.addEventListener("input", () => {
+    if (!envoi.hidden) actualiserLien();
+  });
+
+  const invitation = element("div", undefined, "synthese-contact");
+  invitation.append(declencheur, element("p",
+    "Vous gardez la maîtrise des informations que vous souhaitez partager. Aucun envoi automatique n’est effectué.", "export-note"));
+  return { invitation, envoi };
+}
+
 export function dessinerSynthese({ resultat, fiches, tarifs, brouillon, modifier, preciser, recommencer, actualiser, enregistrer }) {
   const exemples = exemplesLies(resultat.exemples, fiches, resultat.intermediaire ? null : tarifs);
   const mentionsTarifs = tarifs && !resultat.intermediaire && exemples.length ? [
@@ -178,9 +216,11 @@ export function dessinerSynthese({ resultat, fiches, tarifs, brouillon, modifier
   }
   vue.append(...mentionsTarifs.map(texte => element("p", texte, "mention-tarifs synthese-mention")));
 
+  const partageDisponible = !resultat.intermediaire && canauxContact.courriel;
   const editeur = element("details", undefined, "result-editor");
   editeur.append(element("summary", "Modifier ma synthèse"));
-  const saisie = champ("resume-" + brouillon.id, "Texte à copier ou à enregistrer", brouillon.texte, valeur => {
+  const libelleTexte = partageDisponible ? "Texte à relire et à modifier avant de le partager" : "Texte à copier ou à enregistrer";
+  const saisie = champ("resume-" + brouillon.id, libelleTexte, brouillon.texte, valeur => {
     brouillon.texte = valeur;
     enregistrer();
     mettreAJourImpression();
@@ -206,27 +246,30 @@ export function dessinerSynthese({ resultat, fiches, tarifs, brouillon, modifier
 
   const info = element("p", undefined, "summary-message");
   info.setAttribute("role", "status");
+  const partage = partageDisponible ? preparerPartage(zone, editeur) : null;
+  const copierTexte = bouton("Copier ma synthèse", () => copier(zone, editeur, info), partage ? "button secondary" : "button");
+  const enregistrerPdf = bouton("Enregistrer ma synthèse en PDF", () => {
+    mettreAJourImpression();
+    window.print();
+  });
+  const telechargerTexte = bouton("Télécharger ma synthèse (.txt)", () => telecharger(zone.value));
   const actions = element("div", undefined, "actions");
-  actions.append(
-    bouton(resultat.intermediaire ? "Reprendre le questionnaire" : "Modifier mes réponses", modifier),
-    bouton("Copier ma synthèse", () => copier(zone, editeur, info), "button"),
-    bouton("Télécharger ma synthèse (.txt)", () => telecharger(zone.value)),
-    bouton("Enregistrer ma synthèse en PDF", () => {
-      mettreAJourImpression();
-      window.print();
-    })
-  );
-  if (contactDisponible) {
+  actions.append(bouton(resultat.intermediaire ? "Reprendre le questionnaire" : "Modifier mes réponses", modifier));
+  if (partage) {
+    const exportsPartage = element("div", undefined, "actions");
+    exportsPartage.append(copierTexte, enregistrerPdf);
+    vue.append(partage.invitation, editeur, exportsPartage, partage.envoi);
+    actions.append(telechargerTexte);
+  } else {
+    vue.append(editeur);
+    actions.append(copierTexte, telechargerTexte, enregistrerPdf);
+  }
+  if (contactDisponible && !partage) {
     const contact = element("a", "Échanger avec le cabinet", "button secondary");
-    contact.append(element("span", " (nouvel onglet)", "sr-only"));
-    contact.href = "../#contact";
-    contact.target = "_blank";
-    contact.rel = "noopener";
+    contact.href = "#coordonnees";
     actions.append(contact);
   }
   actions.append(bouton("Recommencer", recommencer));
-  vue.append(editeur, actions,
-    element("p", "Dans la fenêtre d’impression, choisissez « Enregistrer en PDF ».", "export-note"),
-    info);
+  vue.append(actions, element("p", "Dans la fenêtre d’impression, choisissez « Enregistrer en PDF ».", "export-note"), info);
   return vue;
 }

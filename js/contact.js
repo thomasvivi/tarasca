@@ -20,3 +20,10 @@ export const canauxContact = {
 };
 
 export const contactDisponible = Object.values(canauxContact).some(Boolean);
+
+export function lienCourriel(objet, texte = "") {
+  if (!canauxContact.courriel) return null;
+  const sujet = "subject=" + encodeURIComponent(objet);
+  const corps = texte ? "&body=" + encodeURIComponent(texte.replace(/\r?\n/g, "\r\n")) : "";
+  return canauxContact.courriel + "?" + sujet + corps;
+}

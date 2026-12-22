@@ -1,10 +1,12 @@
 import { courriel, premierEchange, telephone, zoneIntervention } from "./configuration.js";
-import { canauxContact, contactDisponible } from "./contact.js";
+import { canauxContact, contactDisponible, lienCourriel } from "./contact.js";
 
-for (const lien of document.querySelectorAll("[data-contact-link]")) lien.hidden = !contactDisponible;
+const canalDisponible = canal => canal ? Boolean(canauxContact[canal]) : contactDisponible;
+for (const lien of document.querySelectorAll("[data-contact-link]")) lien.hidden = !canalDisponible(lien.dataset.contactLink);
 for (const lien of document.querySelectorAll("[data-canal-contact]")) {
   const canal = lien.dataset.canalContact;
-  const href = canauxContact[canal];
+  const objet = lien.dataset.objetContact;
+  const href = objet ? lienCourriel(objet) : canauxContact[canal];
   if (!href) continue;
   lien.href = href;
   const valeur = lien.querySelector("[data-coordonnees]");
@@ -12,14 +14,18 @@ for (const lien of document.querySelectorAll("[data-canal-contact]")) {
   lien.hidden = false;
 }
 for (const noeud of document.querySelectorAll("[data-zone-intervention]")) {
-  if (zoneIntervention.trim()) noeud.textContent = " " + zoneIntervention.trim();
+  const format = noeud.dataset.zoneIntervention || "courte";
+  const texte = zoneIntervention[format]?.trim();
+  if (!texte) continue;
+  noeud.textContent = format === "courte" ? " " + texte : texte;
+  noeud.hidden = false;
 }
 const premierContact = document.querySelector("[data-premier-echange]");
-if (premierContact && premierEchange.trim()) {
+if (premierContact && contactDisponible && premierEchange.trim()) {
   premierContact.textContent = premierEchange.trim();
   premierContact.parentElement.hidden = false;
 }
-for (const lien of document.querySelectorAll("[data-contact-fallback]")) lien.hidden = contactDisponible;
+for (const lien of document.querySelectorAll("[data-contact-fallback]")) lien.hidden = canalDisponible(lien.dataset.contactFallback);
 
 const menu = document.querySelector("#menu-principal");
 const declencheur = document.querySelector(".menu-toggle");

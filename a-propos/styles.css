@@ -8,7 +8,6 @@
 .about-intro { padding-block: clamp(30px, 4.3vw, 66px); }
 .about-intro h1 { margin-top: .65rem; font-size: clamp(2.35rem, 4.5vw, 4.3rem); text-wrap: pretty; }
 .about-copy { display: grid; gap: .65rem; }
-.about-heading p { max-width: 76ch; margin-top: .55rem; }
 .about-principle {
   padding-inline-start: .82rem;
   border-inline-start: 2px solid var(--rust);
@@ -106,8 +105,8 @@
 .about-vision {
   display: grid;
   grid-template:
-    "intro flow" auto
-    "end   flow" auto / minmax(0, 1fr) minmax(0, 1.35fr);
+    "intro flow" max-content
+    "end   flow" 1fr / minmax(0, 1fr) minmax(0, 1.35fr);
   align-items: start;
   gap: .65rem clamp(1.2rem, 3.2vw, 3rem);
   margin-top: 1rem;
@@ -122,28 +121,35 @@
   text-wrap: pretty;
 }
 .about-vision-flow { grid-area: flow; align-self: center; margin: 0; }
-.about-actual-work { position: relative; margin-top: 12px; background: var(--mint); }
-.about-actual-work::before {
-  position: absolute;
-  inset: auto auto 100% 50%;
-  height: 13px;
-  border-inline-start: 1px solid var(--wire);
-  content: "";
-}
-.about-vision-flow .about-branch { background: var(--white); }
-.about-vision-flow dt { color: var(--green); font-weight: 700; }
-.about-vision-flow dd { margin-top: .2rem; color: var(--body); font-size: .91rem; line-height: 1.43; }
-
-.about-values {
+.about-vision-flow .about-wires { width: 100%; height: 18px; background: none; }
+.about-vision-flow .about-wires path { display: inline; }
+.about-flow-arrow { width: 16px; height: 16px; fill: none; stroke: var(--wire); stroke-width: 1.65; }
+.about-controls { border-color: var(--rust); background: var(--soft); color: var(--rust); }
+.about-net-time { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.about-vision-flow .about-branches { padding: 0; list-style: none; gap: .45rem; }
+.about-vision-flow .about-levers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.about-vision-flow .about-scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.about-vision-flow .about-branch {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .6rem clamp(1rem, 3.2vw, 3rem);
-  margin-block: 1rem 1.15rem;
+  place-items: center;
+  margin-inline: 0;
+  padding: .42rem .25rem;
+  background: var(--white);
+  color: var(--green);
+  font-size: .9rem;
+  line-height: 1.35;
+  text-align: center;
 }
-.about-values > div { padding-top: .52rem; border-block-start: 1px solid var(--line); }
-.about-values dt { color: var(--green); font: 400 1.32rem/1.2 var(--display); }
-.about-values dd { margin-top: .18rem; color: var(--body); }
-.about-values + .about-principle { max-width: 91ch; }
+.about-levers .about-branch { font-weight: 700; }
+.about-scenarios .about-branch { align-content: start; background: var(--mint); }
+.about-manifesto { padding-block: clamp(1.4rem, 3vw, 2.6rem); background: var(--ink); }
+.about-manifesto p {
+  max-width: 59ch;
+  color: var(--paper);
+  font: 400 clamp(1.33rem, 2.4vw, 2.2rem)/1.22 var(--display);
+  text-align: center;
+  text-wrap: balance;
+}
 
 .about-story { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 .about-story .about-copy { max-width: 69ch; }
@@ -168,7 +174,6 @@
 @media (max-width: 1050px) {
   .about-vision { grid-template: "intro" "flow" "end" / minmax(0, 1fr); gap: .95rem; }
   .about-vision-intro, .about-vision-end { max-width: 76ch; }
-  .orientation-section > .wrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 820px) {
   .about-split { grid-template-columns: minmax(0, 1fr); }
@@ -183,7 +188,6 @@
 @media (max-width: 620px) {
   .about-profile header { column-gap: .75rem; }
   .about-portrait { width: 67px; height: 74px; }
-  .about-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
   .about-technical { grid-template-columns: minmax(0, 1fr); }
@@ -192,6 +196,7 @@
 }
 @media (max-width: 390px) {
   .about-intro h1 { font-size: 2.2rem; }
-  .about-vision-flow dt { font-size: .94rem; }
-  .about-values { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 359px) {
+  .about-levers .about-branch { padding-inline: .15rem; font-size: .84rem; }
 }

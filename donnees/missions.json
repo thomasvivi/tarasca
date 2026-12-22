@@ -989,12 +989,12 @@
     ],
     "picto": "equipe",
     "titre": "Notre équipe passe de dix à neuf salariés. Peut-on préserver le service et les conditions de travail ?",
-    "situation": "Le planning hebdomadaire prend peu de temps à produire. Ce qui occupe le responsable du planning, ce sont les ajustements du matin quand une intervention déborde ou qu’un technicien habilité manque.",
-    "intervention": "Nous suivons avec l’équipe une semaine courante et une période chargée. Nous essayons d’automatiser la recopie des disponibilités, puis nous formons un relais aux arbitrages. Nous examinons ensemble ce qui reste à absorber, y compris pendant les absences.",
-    "livrable": "Une répartition des activités testée avec les salariés, les règles de remplacement et les besoins de renfort ou de recrutement qui subsistent.",
-    "benefice": "Vous pouvez décider du remplacement en tenant compte des contraintes de terrain.",
-    "reprise": "Réexaminer le planning et la charge quand une absence ou un pic d’activité survient.",
-    "verification": "Pendant l’essai, l’équipe compare les retards, les heures supplémentaires, les pauses écourtées et les difficultés signalées par les salariés.",
+    "situation": "Un service de dix collaborateurs assure quotidiennement le traitement de dossiers, la gestion des courriels, la préparation de documents, la saisie d’informations et le suivi de son activité.\n\nÀ l’occasion d’un départ, la direction souhaite évaluer les possibilités d’automatisation sur l’ensemble du service.\n\nElle souhaite également savoir quels gains de productivité seraient envisageables en conservant le même effectif.",
+    "intervention": "- Observer et cartographier les activités du service.\n- Identifier les tâches répétitives et mesurer le temps qui leur est consacré.\n- Repérer les opérations pouvant être supprimées, simplifiées ou automatisées.\n- Identifier les activités pour lesquelles une assistance par intelligence artificielle serait pertinente.\n- Évaluer les coûts de mise en œuvre et de fonctionnement.\n- Mesurer les besoins de contrôle, de correction et de supervision humaine.\n- Expérimenter les solutions retenues sur un périmètre représentatif.\n- Comparer les gains théoriques aux gains réellement observés.\n- Évaluer les conséquences sur la répartition des tâches et les conditions de travail.\n- Former les collaborateurs et accompagner l’évolution de leurs pratiques.",
+    "livrable": "- Une cartographie des activités et des charges de travail.\n- Une identification des possibilités d’automatisation et d’intégration de l’IA.\n- Une estimation des coûts et des gains nets.\n- Une comparaison des scénarios organisationnels.\n- Un plan de mise en œuvre progressif.\n- Un programme de formation et d’accompagnement des collaborateurs.",
+    "benefice": "Disposer d’éléments mesurables pour décider de l’évolution de votre organisation et de vos investissements numériques.",
+    "reprise": "Utiliser les nouveaux outils, comprendre leurs limites, contrôler les résultats et suivre l’évolution de leur charge de travail.",
+    "verification": "Comparer avant et après expérimentation :\n\n- Le temps consacré aux différentes activités.\n- Le nombre de dossiers traités.\n- Les délais de traitement.\n- Les erreurs et les reprises.\n- Le temps consacré au contrôle humain.\n- Les coûts de fonctionnement.\n- La charge de travail individuelle et collective.\n- La qualité du service rendu.",
     "preoccupations": [
       "reorganisation",
       "competences"
@@ -1003,19 +1003,38 @@
       "CHARGE"
     ],
     "schema": {
-      "type": "comparatif",
-      "legende": "Avant et après un départ",
-      "blocs": [
-        {
-          "titre": "Avant le départ",
-          "texte": "Une personne assure le planning, les ajustements urgents et la mise à jour des tableaux."
-        },
-        {
-          "titre": "Organisation à tester",
-          "texte": "Documenter les arbitrages, répartir les tâches, former un relais et mesurer la charge restante. Examiner un recrutement si la capacité manque."
-        }
-      ]
+      "type": "tableau",
+      "legende": "Combien de temps peut-on réellement libérer ?",
+      "introduction": "Simulation pédagogique fictive. Le service compte dix salariés travaillant chacun 35 heures par semaine.",
+      "colonnes": ["Activité", "Gain hebdomadaire estimé"],
+      "lignes": [
+        ["Automatisation des rapports", "12 h"],
+        ["Traitement assisté des documents", "15 h"],
+        ["Assistance à la rédaction et au tri des courriels", "10 h"],
+        ["Suppression des doubles saisies", "8 h"],
+        ["Total théorique", "45 h"],
+        ["Contrôles, corrections et supervision", "− 12 h"],
+        ["Temps réellement libéré estimé", "33 h"]
+      ],
+      "phraseCle": "Dans cet exemple, les gains théoriques dépassent le temps de travail hebdomadaire d’un salarié. Après prise en compte des contrôles nécessaires, ils représentent 33 heures par semaine, réparties entre plusieurs collaborateurs.",
+      "note": "Il reste à vérifier si ce temps peut réellement être réaffecté, si les compétences nécessaires sont disponibles et si les périodes de forte activité peuvent être absorbées."
     },
+    "illustrations": [
+      {
+        "type": "comparatif",
+        "legende": "Deux scénarios à comparer",
+        "blocs": [
+          {
+            "titre": "Scénario 1 · Fonctionner à neuf",
+            "texte": "Évaluer la capacité du service à maintenir son activité, ses délais et sa qualité sans dégrader les conditions de travail."
+          },
+          {
+            "titre": "Scénario 2 · Rester à dix",
+            "texte": "Évaluer les possibilités d’absorber une croissance de l’activité, de réduire les délais, d’améliorer la qualité ou de développer de nouveaux services."
+          }
+        ]
+      }
+    ],
     "sources": [
       {
         "titre": "Prendre en compte la QVCT dans un projet numérique : témoignages",
@@ -1032,7 +1051,7 @@
       "pilotage"
     ],
     "questionPrioritaire": "CHARGE",
-    "resume": "La personne qui prépare le planning s’en va. Avant de répartir son travail, nous voulons mesurer ce que cela représente.",
+    "resume": "Un collaborateur quitte notre service. L’automatisation et l’intelligence artificielle peuvent-elles nous permettre d’absorber sa charge de travail sans surcharger les autres salariés ?",
     "formats": [
       "Diagnostic",
       "Accompagnement collectif"

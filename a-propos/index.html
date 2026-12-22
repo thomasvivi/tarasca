@@ -43,8 +43,10 @@
         <a href="../missions/">Nos missions</a>
         <a href="../methode/">Notre méthode</a>
         <a href="../a-propos/" aria-current="page">À propos</a>
-        <a href="../evaluer-vos-besoins/" class="button nav-action">Évaluer vos besoins</a>
-        <a class="nav-contact" href="../#contact" data-contact-link hidden>Échanger avec nous</a>
+        <div class="nav-actions">
+          <a href="../evaluer-vos-besoins/" class="button nav-action">Évaluer vos besoins</a>
+          <a class="nav-contact" href="#coordonnees" data-contact-link hidden>Nous contacter</a>
+        </div>
       </nav>
     </div>
   </header>
@@ -59,15 +61,13 @@
         <p>L’intelligence artificielle transforme progressivement les métiers, les compétences et l’organisation du travail.</p>
         <p>Nous sommes convaincus que les PME et leurs salariés doivent pouvoir anticiper ces changements, en comprendre les possibilités et les limites, et participer aux décisions qui concernent leur avenir professionnel.</p>
         <p class="about-principle">Notre ambition est de rendre accessibles les compétences en numérique, en données et en intelligence artificielle nécessaires à cette transformation, tout en préservant les connaissances et l’autonomie des organisations.</p>
+        <p class="territoire-intro" data-zone-intervention="detaillee" hidden></p>
       </div>
     </section>
 
     <section class="band-wash about-section" aria-labelledby="titre-equipe">
       <div class="wrap">
-        <header class="about-heading">
-          <h2 id="titre-equipe">Deux parcours, une conviction commune</h2>
-          <p>Nous avons réuni nos parcours en informatique et dans l’enseignement parce qu’un nouvel outil change aussi la manière de travailler.</p>
-        </header>
+        <h2 id="titre-equipe">Portraits des fondateurs</h2>
         <div class="about-team">
           <!-- Début : profils générés -->
           <article class="about-profile" id="thomas-viviani">
@@ -185,79 +185,53 @@
         <div class="about-vision">
           <div class="about-copy about-vision-intro">
             <p class="about-question">Notre équipe passe de dix à neuf salariés. Peut-on préserver le service et les conditions de travail&nbsp;?</p>
-            <p>Cette question illustre les transformations auxquelles de nombreuses entreprises seront confrontées.</p>
-            <p>Pour y répondre, il faut comprendre le travail réellement effectué, identifier les tâches automatisables, évaluer les conséquences organisationnelles et accompagner les collaborateurs dans l’évolution de leur métier.</p>
+            <p>Dans un service de dix personnes, un collaborateur quitte l’entreprise. Quelle part de l’activité peut être automatisée ou confiée à l’intelligence artificielle&nbsp;?</p>
+            <p>Nous étudions les tâches réalisées par l’ensemble du service et évaluons le temps réellement libéré, en tenant compte des contrôles humains, des corrections, des exceptions et des nouvelles responsabilités.</p>
+            <p>L’entreprise peut alors déterminer si les gains permettent d’absorber la charge de travail d’une personne ou, à effectif constant, d’accroître sa productivité.</p>
           </div>
-          <figure class="about-flow about-vision-flow" aria-label="Quatre pistes pour maintenir la qualité du service et les conditions de travail">
-            <p class="about-node">Un départ dans l’équipe</p>
-            <p class="about-node about-actual-work">Comprendre le travail réel</p>
-            <svg class="about-wires" viewBox="0 0 800 24" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M400 0v12M100 24V12h600v12M300 12v12m200 0V12" vector-effect="non-scaling-stroke"/>
+          <figure class="about-flow about-vision-flow" aria-label="Évaluer le temps libéré et comparer deux scénarios d’organisation">
+            <p class="about-node">Un service de 10 personnes</p>
+            <svg class="about-flow-arrow" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icones.svg#fleche-bas" width="16" height="16"/></svg>
+            <p class="about-node">Analyser la charge de travail</p>
+            <svg class="about-wires" viewBox="0 0 600 18" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M300 0v18M100 18V9h400v9" vector-effect="non-scaling-stroke"/>
             </svg>
-            <dl class="about-branches">
-              <div class="about-branch">
-                <dt>Réorganiser</dt>
-                <dd>Repenser la répartition des activités et les responsabilités.</dd>
-              </div>
-              <div class="about-branch">
-                <dt>Automatiser</dt>
-                <dd>Réduire les tâches répétitives et les ressaisies.</dd>
-              </div>
-              <div class="about-branch">
-                <dt>Former</dt>
-                <dd>Développer les compétences nécessaires aux nouveaux usages.</dd>
-              </div>
-              <div class="about-branch">
-                <dt>Recruter</dt>
-                <dd>Maintenir les ressources humaines nécessaires au fonctionnement du service.</dd>
-              </div>
-            </dl>
-            <svg class="about-wires about-wires-merge" viewBox="0 0 800 24" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M400 0v12M100 24V12h600v12M300 12v12m200 0V12" vector-effect="non-scaling-stroke"/>
+            <ul class="about-branches about-levers" role="list" aria-label="Leviers complémentaires">
+              <li class="about-branch">Simplifier</li>
+              <li class="about-branch">Automatiser</li>
+              <li class="about-branch">Intégrer l’IA</li>
+            </ul>
+            <svg class="about-wires about-wires-merge" viewBox="0 0 600 18" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M300 0v18M100 18V9h400v9" vector-effect="non-scaling-stroke"/>
             </svg>
-            <figcaption class="about-node about-result decision-dot">Qualité du service et conditions de travail</figcaption>
+            <p class="about-node">Temps théorique gagné</p>
+            <svg class="about-flow-arrow" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icones.svg#fleche-bas" width="16" height="16"/></svg>
+            <p class="about-node about-controls">Contrôles · Corrections · Supervision</p>
+            <svg class="about-flow-arrow" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icones.svg#fleche-bas" width="16" height="16"/></svg>
+            <p class="about-node about-net-time">Temps réellement libéré</p>
+            <svg class="about-wires" viewBox="0 0 600 18" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M300 0v9m-150 9V9h300v9" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <ul class="about-branches about-scenarios" role="list" aria-label="Deux scénarios à évaluer">
+              <li class="about-branch"><strong>9 collaborateurs</strong><span>Maintenir le service</span></li>
+              <li class="about-branch"><strong>10 collaborateurs</strong><span>Accroître la productivité</span></li>
+            </ul>
+            <svg class="about-wires about-wires-merge" viewBox="0 0 600 18" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M300 0v9m-150 9V9h300v9" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <figcaption class="about-node about-result decision-dot">Préserver la qualité du service et les conditions de travail</figcaption>
           </figure>
           <div class="about-copy about-vision-end">
-            <p>Parfois, une automatisation suffira. Parfois, il faudra repenser une organisation, développer de nouvelles compétences ou recruter. Ces pistes peuvent se combiner.</p>
-            <p>Notre rôle est d’aider les entreprises à prendre ces décisions en connaissance de cause.</p>
+            <p class="about-principle">Le temps théoriquement gagné ne correspond pas toujours à la charge de travail réellement économisée.</p>
             <a class="text-link" href="../missions/?domaine=combines#exemple-organisation-equipe">Découvrir cet exemple de mission <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#fleche-droite"/></svg></a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="about-section" aria-labelledby="titre-engagements">
-      <div class="wrap">
-        <h2 id="titre-engagements">Ce qui guide nos choix</h2>
-        <dl class="about-values">
-          <div>
-            <dt>Indépendance</dt>
-            <dd>Nous choisissons les technologies selon leur pertinence, vos contraintes et vos besoins.</dd>
-          </div>
-          <div>
-            <dt>Intégrité</dt>
-            <dd>Nous vous conseillons dans votre intérêt, y compris lorsqu’une solution existante suffit ou qu’un investissement ne se justifie pas.</dd>
-          </div>
-          <div>
-            <dt>Performance</dt>
-            <dd>Nous évaluons les améliorations obtenues, les coûts engagés, les risques et les pertes potentiellement évitées.</dd>
-          </div>
-          <div>
-            <dt>Transmission</dt>
-            <dd>Nous préservons et développons les connaissances et les savoir-faire au sein de votre organisation.</dd>
-          </div>
-          <div>
-            <dt>Autonomie</dt>
-            <dd>Nous vous donnons les moyens de comprendre, de décider et de faire évoluer vos outils.</dd>
-          </div>
-          <div>
-            <dt>Discernement</dt>
-            <dd>Nous confrontons les résultats techniques à votre expérience du métier et aux conséquences humaines et économiques de chaque décision.</dd>
-          </div>
-        </dl>
-        <p class="about-principle">Nous voulons permettre aux organisations de déléguer des tâches à la technologie tout en conservant la connaissance et la maîtrise de leur métier.</p>
-      </div>
-    </section>
+    <div class="about-manifesto">
+      <p class="wrap">Nous voulons permettre aux organisations de déléguer des tâches à la technologie tout en conservant la connaissance et la maîtrise de leur métier.</p>
+    </div>
 
     <section class="band-white about-section" aria-labelledby="titre-tarasca">
       <div class="wrap about-split about-story">
@@ -280,18 +254,55 @@
           <h2 id="titre-orientation">Parlons de votre situation</h2>
           <p>Une tâche à simplifier, un projet à concrétiser ou simplement des questions sur les possibilités du numérique et de l’IA&nbsp;?</p>
         </div>
-        <nav class="orientation-actions" aria-label="Choisir la suite">
+        <nav class="orientation-actions" aria-label="Choisir la suite" data-contact-fallback="courriel">
           <a class="text-link" href="../evaluer-vos-besoins/?mode=projet">J’ai déjà un projet</a>
           <a class="text-link" href="../missions/">Découvrir nos missions</a>
           <a class="button" href="../evaluer-vos-besoins/?mode=exploration">Évaluer mes besoins <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#fleche-droite"/></svg></a>
+        </nav>
+        <nav class="orientation-choices" aria-label="Choisir la suite" data-contact-link="courriel" hidden>
+          <div>
+            <p>Je me pose des questions</p>
+            <a class="button" href="../evaluer-vos-besoins/?mode=exploration">Évaluer mes besoins</a>
+          </div>
+          <div>
+            <p>J’ai déjà un projet</p>
+            <a class="button" href="../evaluer-vos-besoins/?mode=projet">Décrire mon projet</a>
+          </div>
+          <div>
+            <p>Je souhaite en discuter directement</p>
+            <a class="button" data-canal-contact="courriel" hidden>Nous contacter</a>
+          </div>
         </nav>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-bar">
-      <div><a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a><p>Conseil, formation et ingénierie.<span data-zone-intervention></span></p></div>
-      <div class="footer-links"><a href="../a-propos/" aria-current="page">À propos</a><a href="../#contact" data-contact-link hidden>Échanger avec nous</a><a href="../confidentialite/">Confidentialité</a><a href="../mentions-legales/">Mentions légales</a></div>
+      <div class="footer-identity">
+        <a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a>
+        <p>Conseil, formation et ingénierie numérique &amp; IA.</p>
+      </div>
+      <nav class="footer-group" aria-labelledby="titre-footer-cabinet">
+        <h2 id="titre-footer-cabinet">Notre cabinet</h2>
+        <a href="../missions/">Nos missions</a>
+        <a href="../methode/">Notre méthode</a>
+        <a href="../a-propos/" aria-current="page">À propos</a>
+      </nav>
+      <div class="footer-group" id="coordonnees" tabindex="-1" data-contact-link hidden>
+        <h2>Nous contacter</h2>
+        <a data-canal-contact="courriel" hidden><span data-coordonnees></span></a>
+        <a data-canal-contact="telephone" hidden><span data-coordonnees></span></a>
+        <a data-canal-contact="linkedin" hidden>LinkedIn</a>
+        <a data-canal-contact="rendezVous" hidden>Prendre rendez-vous</a>
+      </div>
+      <div class="footer-group">
+        <h2>Zone d’intervention</h2>
+        <p data-zone-intervention></p>
+      </div>
+      <nav class="footer-links" aria-label="Informations légales">
+        <a href="../confidentialite/">Confidentialité</a>
+        <a href="../mentions-legales/">Mentions légales</a>
+      </nav>
     </div>
   </footer>
 </body>

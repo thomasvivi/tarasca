@@ -43,8 +43,10 @@
         <a href="../missions/" aria-current="page">Nos missions</a>
         <a href="../methode/">Notre méthode</a>
         <a href="../a-propos/">À propos</a>
-        <a href="../evaluer-vos-besoins/" class="button nav-action">Évaluer vos besoins</a>
-        <a class="nav-contact" href="../#contact" data-contact-link hidden>Échanger avec nous</a>
+        <div class="nav-actions">
+          <a href="../evaluer-vos-besoins/" class="button nav-action">Évaluer vos besoins</a>
+          <a class="nav-contact" href="#coordonnees" data-contact-link hidden>Nous contacter</a>
+        </div>
       </nav>
     </div>
   </header>
@@ -555,21 +557,22 @@
             <svg class="icone fiche-icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#equipe"/></svg>
             <span class="fiche-presentation">
               <strong class="fiche-titre">Notre équipe passe de dix à neuf salariés. Peut-on préserver le service et les conditions de travail ?</strong>
-              <span class="fiche-resume">La personne qui prépare le planning s’en va. Avant de répartir son travail, nous voulons mesurer ce que cela représente.</span>
+              <span class="fiche-resume">Un collaborateur quitte notre service. L’automatisation et l’intelligence artificielle peuvent-elles nous permettre d’absorber sa charge de travail sans surcharger les autres salariés ?</span>
             </span>
             <span class="example-codes"><span class="mission-code m01" title="Préparer votre organisation à l’IA">M01<span class="sr-only"> · Préparer votre organisation à l’IA</span></span><span class="mission-code m02" title="Faire évoluer les pratiques et les compétences de vos équipes">M02<span class="sr-only"> · Faire évoluer les pratiques et les compétences de vos équipes</span></span><span class="mission-code m03" title="Optimiser et automatiser vos processus">M03<span class="sr-only"> · Optimiser et automatiser vos processus</span></span></span>
           </summary>
           <div class="example-detail">
             <p class="fiche-type eyebrow">Exemple de mission</p>
             <p class="fiche-formats"><strong>Formats possibles</strong> · Diagnostic · Accompagnement collectif</p>
-            <figure class="mission-visuel visuel-comparatif"><figcaption>Avant et après un départ</figcaption><dl><div><dt>Avant le départ</dt><dd>Une personne assure le planning, les ajustements urgents et la mise à jour des tableaux.</dd></div><div><dt>Organisation à tester</dt><dd>Documenter les arbitrages, répartir les tâches, former un relais et mesurer la charge restante. Examiner un recrutement si la capacité manque.</dd></div></dl></figure>
+            <figure class="mission-visuel visuel-tableau"><figcaption>Combien de temps peut-on réellement libérer ?</figcaption><p class="visuel-introduction">Simulation pédagogique fictive. Le service compte dix salariés travaillant chacun 35 heures par semaine.</p><div class="demo-table" role="region" tabindex="0" aria-label="Combien de temps peut-on réellement libérer ?"><table aria-label="Combien de temps peut-on réellement libérer ?"><thead><tr><th scope="col">Activité</th><th scope="col">Gain hebdomadaire estimé</th></tr></thead><tbody><tr><th scope="row">Automatisation des rapports</th><td>12 h</td></tr><tr><th scope="row">Traitement assisté des documents</th><td>15 h</td></tr><tr><th scope="row">Assistance à la rédaction et au tri des courriels</th><td>10 h</td></tr><tr><th scope="row">Suppression des doubles saisies</th><td>8 h</td></tr><tr><th scope="row">Total théorique</th><td>45 h</td></tr><tr><th scope="row">Contrôles, corrections et supervision</th><td>− 12 h</td></tr><tr><th scope="row">Temps réellement libéré estimé</th><td>33 h</td></tr></tbody></table></div><p class="visuel-note"><strong>Dans cet exemple, les gains théoriques dépassent le temps de travail hebdomadaire d’un salarié. Après prise en compte des contrôles nécessaires, ils représentent 33 heures par semaine, réparties entre plusieurs collaborateurs.</strong></p><p class="visuel-note">Il reste à vérifier si ce temps peut réellement être réaffecté, si les compétences nécessaires sont disponibles et si les périodes de forte activité peuvent être absorbées.</p></figure>
+            <figure class="mission-visuel visuel-comparatif"><figcaption>Deux scénarios à comparer</figcaption><dl><div><dt>Scénario 1 · Fonctionner à neuf</dt><dd>Évaluer la capacité du service à maintenir son activité, ses délais et sa qualité sans dégrader les conditions de travail.</dd></div><div><dt>Scénario 2 · Rester à dix</dt><dd>Évaluer les possibilités d’absorber une croissance de l’activité, de réduire les délais, d’améliorer la qualité ou de développer de nouveaux services.</dd></div></dl></figure>
             <dl class="fiche-contenu">
-              <div><dt>Situation</dt><dd>Le planning hebdomadaire prend peu de temps à produire. Ce qui occupe le responsable du planning, ce sont les ajustements du matin quand une intervention déborde ou qu’un technicien habilité manque.</dd></div>
-              <div><dt>Notre intervention</dt><dd>Nous suivons avec l’équipe une semaine courante et une période chargée. Nous essayons d’automatiser la recopie des disponibilités, puis nous formons un relais aux arbitrages. Nous examinons ensemble ce qui reste à absorber, y compris pendant les absences.</dd></div>
-              <div><dt>Ce que vous recevez</dt><dd>Une répartition des activités testée avec les salariés, les règles de remplacement et les besoins de renfort ou de recrutement qui subsistent.</dd></div>
-              <div><dt>Bénéfice attendu</dt><dd>Vous pouvez décider du remplacement en tenant compte des contraintes de terrain.</dd></div>
-              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Réexaminer le planning et la charge quand une absence ou un pic d’activité survient.</dd></div>
-              <div><dt>Comment le vérifier</dt><dd>Pendant l’essai, l’équipe compare les retards, les heures supplémentaires, les pauses écourtées et les difficultés signalées par les salariés.</dd></div>
+              <div><dt>Situation</dt><dd><p>Un service de dix collaborateurs assure quotidiennement le traitement de dossiers, la gestion des courriels, la préparation de documents, la saisie d’informations et le suivi de son activité.</p><p>À l’occasion d’un départ, la direction souhaite évaluer les possibilités d’automatisation sur l’ensemble du service.</p><p>Elle souhaite également savoir quels gains de productivité seraient envisageables en conservant le même effectif.</p></dd></div>
+              <div><dt>Notre intervention</dt><dd><ul><li>Observer et cartographier les activités du service.</li><li>Identifier les tâches répétitives et mesurer le temps qui leur est consacré.</li><li>Repérer les opérations pouvant être supprimées, simplifiées ou automatisées.</li><li>Identifier les activités pour lesquelles une assistance par intelligence artificielle serait pertinente.</li><li>Évaluer les coûts de mise en œuvre et de fonctionnement.</li><li>Mesurer les besoins de contrôle, de correction et de supervision humaine.</li><li>Expérimenter les solutions retenues sur un périmètre représentatif.</li><li>Comparer les gains théoriques aux gains réellement observés.</li><li>Évaluer les conséquences sur la répartition des tâches et les conditions de travail.</li><li>Former les collaborateurs et accompagner l’évolution de leurs pratiques.</li></ul></dd></div>
+              <div><dt>Ce que vous recevez</dt><dd><ul><li>Une cartographie des activités et des charges de travail.</li><li>Une identification des possibilités d’automatisation et d’intégration de l’IA.</li><li>Une estimation des coûts et des gains nets.</li><li>Une comparaison des scénarios organisationnels.</li><li>Un plan de mise en œuvre progressif.</li><li>Un programme de formation et d’accompagnement des collaborateurs.</li></ul></dd></div>
+              <div><dt>Bénéfice attendu</dt><dd>Disposer d’éléments mesurables pour décider de l’évolution de votre organisation et de vos investissements numériques.</dd></div>
+              <div><dt>Ce que vos équipes pourront faire en autonomie</dt><dd>Utiliser les nouveaux outils, comprendre leurs limites, contrôler les résultats et suivre l’évolution de leur charge de travail.</dd></div>
+              <div><dt>Comment le vérifier</dt><dd><p>Comparer avant et après expérimentation :</p><ul><li>Le temps consacré aux différentes activités.</li><li>Le nombre de dossiers traités.</li><li>Les délais de traitement.</li><li>Les erreurs et les reprises.</li><li>Le temps consacré au contrôle humain.</li><li>Les coûts de fonctionnement.</li><li>La charge de travail individuelle et collective.</li><li>La qualité du service rendu.</li></ul></dd></div>
             </dl>
             <section class="example-sources">
               <h3>Sources externes</h3>
@@ -1049,14 +1052,59 @@
       <button id="voir-exemples" type="button" class="button secondary show-more" hidden></button>
       <p class="mention-tarifs catalogue-mention-tarifs" data-mention-tarifs hidden></p>
     </section>
-    <section class="end-band">
-      <div class="wrap"><div><h2>Précisez votre propre situation.</h2><p>Le questionnaire vous aide à formuler votre besoin.</p></div><a class="button" href="../evaluer-vos-besoins/">Évaluer vos besoins <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#fleche-oblique"/></svg></a></div>
+    <section class="end-band orientation-section" aria-labelledby="titre-orientation">
+      <div class="wrap">
+        <div>
+          <h2 id="titre-orientation">Parlons de votre situation</h2>
+          <p>Une tâche à simplifier, un projet à concrétiser ou simplement des questions sur les possibilités du numérique et de l’IA&nbsp;?</p>
+        </div>
+        <nav class="orientation-actions" aria-label="Choisir la suite" data-contact-fallback="courriel">
+          <a class="button" href="../evaluer-vos-besoins/">Évaluer vos besoins <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="../images/icones.svg#fleche-oblique"/></svg></a>
+        </nav>
+        <nav class="orientation-choices" aria-label="Choisir la suite" data-contact-link="courriel" hidden>
+          <div>
+            <p>Je me pose des questions</p>
+            <a class="button" href="../evaluer-vos-besoins/?mode=exploration">Évaluer mes besoins</a>
+          </div>
+          <div>
+            <p>J’ai déjà un projet</p>
+            <a class="button" href="../evaluer-vos-besoins/?mode=projet">Décrire mon projet</a>
+          </div>
+          <div>
+            <p>Je souhaite en discuter directement</p>
+            <a class="button" data-canal-contact="courriel" hidden>Nous contacter</a>
+          </div>
+        </nav>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-bar">
-      <div><a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a><p>Conseil, formation et ingénierie.<span data-zone-intervention></span></p></div>
-      <div class="footer-links"><a href="../a-propos/">À propos</a><a href="../#contact" data-contact-link hidden>Échanger avec nous</a><a href="../confidentialite/">Confidentialité</a><a href="../mentions-legales/">Mentions légales</a></div>
+      <div class="footer-identity">
+        <a class="brand" href="../" aria-label="TARASCA, accueil"><img src="../images/logo.svg" width="218" height="44" alt="TARASCA · Domptez l’IA"></a>
+        <p>Conseil, formation et ingénierie numérique &amp; IA.</p>
+      </div>
+      <nav class="footer-group" aria-labelledby="titre-footer-cabinet">
+        <h2 id="titre-footer-cabinet">Notre cabinet</h2>
+        <a href="../missions/" aria-current="page">Nos missions</a>
+        <a href="../methode/">Notre méthode</a>
+        <a href="../a-propos/">À propos</a>
+      </nav>
+      <div class="footer-group" id="coordonnees" tabindex="-1" data-contact-link hidden>
+        <h2>Nous contacter</h2>
+        <a data-canal-contact="courriel" hidden><span data-coordonnees></span></a>
+        <a data-canal-contact="telephone" hidden><span data-coordonnees></span></a>
+        <a data-canal-contact="linkedin" hidden>LinkedIn</a>
+        <a data-canal-contact="rendezVous" hidden>Prendre rendez-vous</a>
+      </div>
+      <div class="footer-group">
+        <h2>Zone d’intervention</h2>
+        <p data-zone-intervention></p>
+      </div>
+      <nav class="footer-links" aria-label="Informations légales">
+        <a href="../confidentialite/">Confidentialité</a>
+        <a href="../mentions-legales/">Mentions légales</a>
+      </nav>
     </div>
   </footer>
 </body>
