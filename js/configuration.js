@@ -1,4 +1,4 @@
-export const courriel = "test@mail.com";
+export const courriel = "";
 export const telephone = "";
 export const linkedin = "";
 export const rendezVous = "";

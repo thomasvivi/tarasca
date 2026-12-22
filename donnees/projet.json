@@ -102,14 +102,14 @@
     {
       "id": "evolution-metier",
       "domaine": "M02",
-      "titre": "Adapter les compétences à un métier qui évolue",
+      "titre": "Accompagner une équipe qui confie ou envisage de confier ses demandes simples à l’IA",
       "action": "Faire traiter le même dossier inédit avant et après la formation. Comparer les erreurs repérées et la justification des décisions.",
       "exemple": "08"
     },
     {
       "id": "transmettre",
       "domaine": "M02",
-      "titre": "Transmettre le savoir-faire et retrouver les procédures",
+      "titre": "Transmettre le savoir-faire et formaliser les exceptions métier",
       "action": "Tester avec de nouveaux collègues des questions courantes, des procédures contradictoires et des questions sans réponse dans le fonds.",
       "exemple": "18"
     },

@@ -30,11 +30,13 @@ function afficherMode(cibler = false, memoriser = true) {
   if (memoriser && lireBrouillon("mode") !== courant) conserverBrouillon("mode", courant);
   const changement = dernierMode !== courant;
   dernierMode = courant;
-  const themes = new URLSearchParams(location.search).get("themes");
+  const parametres = new URLSearchParams(location.search);
   for (const lien of liens) {
     const url = new URL(lien.href);
-    if (themes) url.searchParams.set("themes", themes);
-    else url.searchParams.delete("themes");
+    for (const cle of ["themes", "mission"]) {
+      if (parametres.has(cle)) url.searchParams.set(cle, parametres.get(cle));
+      else url.searchParams.delete(cle);
+    }
     lien.href = url.href;
     if (lien.dataset.mode === courant) lien.setAttribute("aria-current", "page");
     else lien.removeAttribute("aria-current");

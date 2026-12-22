@@ -7,6 +7,10 @@ function difficulte(reponse) {
   return reponse === "non" || reponse === "partiel";
 }
 
+function approfondir(question, reponse) {
+  return question.orientation ? reponse === "oui" : difficulte(reponse) || reponse === "incertain";
+}
+
 function situationsDirectes(questions, selection) {
   const ids = new Set(selection);
   for (const preoccupation of questions.preoccupations) {
@@ -38,11 +42,12 @@ export function situationsRetenues(questions, selection, reponses = {}, fiche) {
     ...themes.flatMap(theme => theme.questionsInitiales)
   ])];
   const retenues = new Set(ids);
-  const autorisees = new Set(themes.flatMap(theme => theme.questions));
+  const themesAssocies = themesPourSelection(questions, [...directes]);
+  const autorisees = new Set([...themes, ...themesAssocies].flatMap(theme => theme.questions));
   if (priorite) fiche.questions.forEach(id => autorisees.add(id));
   // Les compléments viennent après les questions de départ, une seule fois même si leurs déclencheurs se recoupent.
   for (const id of ids) {
-    if (!difficulte(reponses[id]) && reponses[id] !== "incertain") continue;
+    if (!approfondir(situations.get(id), reponses[id])) continue;
     const complements = questions.complements[id] ?? [];
     for (const complement of id === priorite ? [...complements, ...fiche.questions] : complements) {
       if (!autorisees.has(complement) || retenues.has(complement)) continue;
@@ -56,6 +61,13 @@ export function situationsRetenues(questions, selection, reponses = {}, fiche) {
 function situationsARelancer(questions, situations, reponses) {
   return situations.filter(situation =>
     questions.relance.apres.includes(situation.id) && difficulte(reponses[situation.id]));
+}
+
+function questionRelance(questions, source) {
+  return {
+    id: RELANCE, source, situation: "Vérifier les outils en place", conseilSeul: true,
+    question: questions.relance.question, verification: questions.relance.verification
+  };
 }
 
 export function parcours(questions, selection, reponses, fiche) {
@@ -116,28 +128,40 @@ export function evaluerProjet(configuration, description, reponses, sujetsChoisi
   return resultat;
 }
 
-export function evaluer(questions, selection, reponses, fiche) {
-  const retenues = situationsRetenues(questions, selection, reponses, fiche);
+function situerDansLeParcours(questions, selection, reponses, fiche, etapes) {
+  if (!etapes) return situationsRetenues(questions, selection, reponses, fiche);
+  const actives = new Set(etapes);
+  return questions.situations.filter(question => actives.has(question.id));
+}
+
+export function evaluer(questions, selection, reponses, fiche, etapes) {
+  const retenues = situerDansLeParcours(questions, selection, reponses, fiche, etapes);
   const concernes = situationsARelancer(questions, retenues, reponses);
-  const reutilisee = questions.situations.find(situation => situation.id === questions.relance.reutiliser);
+  const actifs = new Set(retenues.map(situation => situation.id));
+  const relancer = concernes.length > 0 && !actifs.has(questions.relance.reutiliser) && (!etapes || etapes.includes(RELANCE));
+  if (relancer) actifs.add(RELANCE);
+  const directes = situationsDirectes(questions, selection);
   const pistes = new Map();
+  const difficultes = [];
   const incertitudes = [];
 
-  function examiner(question, reponse, exemples = question.exemple ? [question.exemple] : []) {
-    if (difficulte(reponse)) {
-      const motif = {
-        id: question.id, situation: question.situation, question: question.question, reponse,
-        verification: reponse === "partiel" ? "Partir de ce qui fonctionne déjà. " + question.verification : question.verification,
-        exemples: [...new Set(exemples)], rythme: question.rythme
-      };
-      for (const domaine of [question.domaine, ...(question.missionsComplementaires ?? [])]) {
-        if (!pistes.has(domaine)) pistes.set(domaine, []);
-        pistes.get(domaine).push(motif);
-      }
+  function examiner(question, reponse) {
+    if (question.contexte && actifs.has(question.contexte) && reponses[question.contexte] !== "oui") return;
+    if (!question.orientation && difficulte(reponse)) {
+      const exempleConfirme = (!question.exempleSi ||
+        (actifs.has(question.exempleSi) && reponses[question.exempleSi] === "oui")) &&
+        !(actifs.has(question.exempleSaufSiOui) && reponses[question.exempleSaufSiOui] === "oui");
+      difficultes.push({
+        id: question.id, situation: question.situation, reponse, verification: question.verification,
+        exemples: question.exemple && exempleConfirme ? [question.exemple] : [],
+        domaines: question.conseilSeul || !exempleConfirme ? [] : [question.domaine, ...(question.missionsComplementaires ?? [])],
+        rythme: question.rythme
+      });
     } else if (reponse === "incertain" || reponse === null) {
       incertitudes.push({
         id: question.id, texte: question.question,
-        etat: reponse === "incertain" ? "Réponse incertaine" : "Question passée"
+        etat: reponse === "incertain" ? "Réponse incertaine" : "Question passée",
+        verification: reponse === "incertain" ? question.verification : ""
       });
     }
   }
@@ -146,36 +170,55 @@ export function evaluer(questions, selection, reponses, fiche) {
     examiner(situation, reponses[situation.id]);
   }
 
-  // La relance reprend uniquement les exemples des besoins qui l’ont déclenchée.
-  if (concernes.length && !retenues.includes(reutilisee)) {
-    examiner({
-      ...reutilisee, id: RELANCE, situation: "Vérifier les outils en place",
-      question: questions.relance.question
-    }, reponses[RELANCE], concernes.map(item => questions.relance.exemples[item.id]).filter(Boolean));
+  if (relancer) {
+    examiner(questionRelance(questions, concernes[0].id), reponses[RELANCE]);
+  }
+
+  // Une difficulté précise prime sur une vérification générale. Les preuves convergentes
+  // sont des réponses distinctes qui pointent vers le même exemple ou la même action.
+  const convergence = new Map();
+  for (const { exemples, verification } of difficultes) {
+    const cle = exemples[0] ?? verification;
+    convergence.set(cle, (convergence.get(cle) ?? 0) + 1);
+  }
+  const direct = motif => motif.id === fiche?.questionPrioritaire ? 2 : Number(directes.has(motif.id));
+  difficultes.sort((a, b) => direct(b) - direct(a) ||
+    Number(b.reponse === "non") - Number(a.reponse === "non") ||
+    convergence.get(b.exemples[0] ?? b.verification) - convergence.get(a.exemples[0] ?? a.verification) ||
+    Number(Boolean(b.exemples.length)) - Number(Boolean(a.exemples.length)));
+  for (const motif of difficultes) {
+    for (const domaine of motif.domaines) {
+      if (!pistes.has(domaine)) pistes.set(domaine, []);
+      pistes.get(domaine).push(motif);
+    }
   }
 
   if (!retenues.length) {
     incertitudes.push({ id: INCERTAIN, texte: "Décrire le dernier incident et préciser le résultat attendu." });
   }
-  const desaccord = difficulte(reponses[ACCORD]);
-  if (reponses[ACCORD] === "incertain" || reponses[ACCORD] === null) {
+  const accord = !etapes || etapes.includes(ACCORD) ? reponses[ACCORD] : undefined;
+  const desaccord = difficulte(accord);
+  if (accord === "incertain" || accord === null) {
     incertitudes.push({ id: ACCORD, texte: questions.accord.question,
-      etat: reponses[ACCORD] === null ? "Question passée" : "Réponse incertaine" });
+      etat: reponses[ACCORD] === null ? "Question passée" : "Réponse incertaine",
+      verification: reponses[ACCORD] === "incertain" ? questions.accord.verification : "" });
   }
-  const incomplet = parcours(questions, selection, reponses, fiche).some(id =>
+  const incomplet = (etapes ?? parcours(questions, selection, reponses, fiche)).some(id =>
     id !== ACCORD && id !== CONTEXTE && !Object.hasOwn(reponses, id));
   return {
     pistes: Array.from(pistes, ([domaine, motifs]) => ({ domaine, motifs })),
-    etat: pistes.size ? "pistes" : incertitudes.length || desaccord || incomplet ? "a-preciser" : "sans-besoin",
+    difficultes,
+    etat: pistes.size ? "pistes" : difficultes.length ? "premieres-actions"
+      : incertitudes.length || desaccord || incomplet ? "a-preciser" : "sans-besoin",
     incomplet,
     incertitudes,
     desaccord
   };
 }
 
-export function organiserParThemes(questions, selection, reponses, bilan, fiche) {
-  const retenues = situationsRetenues(questions, selection, reponses, fiche);
-  const parcoursActif = parcours(questions, selection, reponses, fiche);
+export function organiserParThemes(questions, selection, reponses, bilan, fiche, etapes) {
+  const retenues = situerDansLeParcours(questions, selection, reponses, fiche, etapes);
+  const parcoursActif = etapes ?? parcours(questions, selection, reponses, fiche);
   const prioritaires = themesApprofondis(questions, selection, reponses);
   const themes = [...new Set([...prioritaires, ...themesPourSelection(questions, selection), ...questions.themes])];
   const groupes = new Map();
@@ -188,16 +231,13 @@ export function organiserParThemes(questions, selection, reponses, bilan, fiche)
   }
   if (parcoursActif.includes(RELANCE)) {
     const source = situationsARelancer(questions, retenues, reponses)[0];
-    const question = questions.situations.find(situation => situation.id === questions.relance.reutiliser);
-    retenues.push({
-      ...question, id: RELANCE, source: source.id,
-      situation: "Vérifier les outils en place", question: questions.relance.question
-    });
+    if (source) retenues.push(questionRelance(questions, source.id));
   }
 
+  const difficultes = new Set(bilan.difficultes.map(question => question.id));
   for (const question of retenues) {
     const reponse = reponses[question.id];
-    if (reponse === undefined || reponse === "horsSujet") continue;
+    if (question.orientation || reponse === undefined || reponse === "horsSujet") continue;
     // Une question transversale est présentée une fois, dans le premier thème pertinent du parcours.
     const theme = themes.find(item => item.questions.includes(question.source ?? question.id));
     if (!groupes.has(theme.id)) groupes.set(theme.id, {
@@ -206,11 +246,10 @@ export function organiserParThemes(questions, selection, reponses, bilan, fiche)
     });
     const groupe = groupes.get(theme.id);
     if (reponse === "oui") groupe.maitrises.push(question.situation);
-    if (difficulte(reponse)) groupe.vigilances.push(question.situation + " (" + questions.reponses[reponse] + ")");
+    if (difficultes.has(question.id)) groupe.vigilances.push(question.situation + " (" + questions.reponses[reponse] + ")");
     if (reponse === "incertain" || reponse === null) groupe.aPreciser.push(
       question.question + (reponse === null ? " (question passée)" : ""));
-    if (reponse !== null) groupe.actions.add(reponse === "partiel"
-      ? "Partir de ce qui fonctionne déjà. " + question.verification : question.verification);
+    if (difficultes.has(question.id)) groupe.actions.add(question.verification);
     for (const domaine of missions.get(question.id) ?? []) groupe.accompagnements.add(domaine);
   }
   return questions.themes.flatMap(theme => {

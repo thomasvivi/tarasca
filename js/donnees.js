@@ -145,6 +145,8 @@ export function validerQuestions(questions, fiches) {
       ["situation", "question", "verification"].every(champ => texte(situation[champ])) &&
       Object.hasOwn(domaines, situation.domaine) &&
       (!Object.hasOwn(situation, "exemple") || identifiants.has(situation.exemple)) &&
+      ["orientation", "conseilSeul"].every(cle => !Object.hasOwn(situation, cle) || situation[cle] === true) &&
+      (!(situation.orientation || situation.conseilSeul) || !situation.exemple && !situation.missionsComplementaires) &&
       (!Object.hasOwn(situation, "missionsComplementaires") ||
         Array.isArray(situation.missionsComplementaires) && uniques(situation.missionsComplementaires) &&
         situation.missionsComplementaires.every(domaine => domaine !== situation.domaine && Object.hasOwn(domaines, domaine))) &&
@@ -153,6 +155,14 @@ export function validerQuestions(questions, fiches) {
     throw new Error("Situations du questionnaire invalides");
   }
   const ids = new Set(questions.situations.map(situation => situation.id));
+  const orientations = new Set(questions.situations.filter(situation => situation.orientation).map(situation => situation.id));
+  if (!questions.situations.every(situation =>
+    (!Object.hasOwn(situation, "exempleSi") || situation.exemple && orientations.has(situation.exempleSi)) &&
+    (!Object.hasOwn(situation, "contexte") || orientations.has(situation.contexte)) &&
+    (!Object.hasOwn(situation, "exempleSaufSiOui") ||
+      situation.exemple && (ids.has(situation.exempleSaufSiOui) || situation.exempleSaufSiOui === "outils")))) {
+    throw new Error("Conditions de recommandation invalides");
+  }
   const { relance, accord, preoccupations } = questions;
   if (!Array.isArray(preoccupations) || !preoccupations.length || !preoccupations.every(theme =>
     theme && typeof theme.id === "string" && /^[a-z][a-z-]*$/.test(theme.id) && texte(theme.titre) &&
@@ -177,6 +187,17 @@ export function validerQuestions(questions, fiches) {
     throw new Error("Thèmes du questionnaire invalides");
   }
   const questionsThematiques = new Set(themes.flatMap(theme => theme.questions));
+  const qualification = questions.qualification;
+  if (!qualification?.sujets || !qualification.precisions ||
+    !themes.every(theme => {
+      const sujet = qualification.sujets[theme.id];
+      return texte(sujet?.question) && Array.isArray(sujet.choix) && sujet.choix.length > 0 &&
+        sujet.choix.every(choix => Array.isArray(choix) && ids.has(choix[0]) && texte(choix[1])) &&
+        uniques(sujet.choix.map(([id]) => id));
+    }) || !Object.entries(qualification.precisions).every(([id, suite]) =>
+      ids.has(id) && references(suite, autre => autre !== id && (ids.has(autre) || autre === "outils")))) {
+    throw new Error("Questions de qualification invalides");
+  }
   if (!questions.situations.every(situation => questionsThematiques.has(situation.id)) ||
     !complements || Array.isArray(complements) || typeof complements !== "object" ||
     !Object.entries(complements).every(([id, liste]) =>
@@ -188,11 +209,9 @@ export function validerQuestions(questions, fiches) {
       questions.situations.some(situation => situation.id === fiche.questionPrioritaire && situation.exemple === fiche.id))) {
     throw new Error("Associations entre les missions et le questionnaire invalides");
   }
-  if (!texte(relance?.question) || !ids.has(relance.reutiliser) || !Array.isArray(relance.apres) ||
+  if (!texte(relance?.question) || !texte(relance.verification) || !ids.has(relance.reutiliser) || !Array.isArray(relance.apres) ||
     !uniques(relance.apres) || !relance.apres.every(id => ids.has(id) && id !== relance.reutiliser) ||
-    !relance.exemples || !Object.entries(relance.exemples).every(([id, exemple]) =>
-      relance.apres.includes(id) && identifiants.has(exemple)
-    ) || !texte(accord?.question) || !texte(accord.precision)) {
+    !texte(accord?.question) || !texte(accord.precision)) {
     throw new Error("Relances du questionnaire invalides");
   }
   return questions;

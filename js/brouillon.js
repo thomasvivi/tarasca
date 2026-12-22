@@ -25,27 +25,29 @@ export function lireBrouillon(partie) {
 
 export function conserverBrouillon(partie, valeur) {
   etat[partie] = valeur;
+  persister();
+}
+
+function persister() {
   if (!stockage) {
     stockageIndisponible();
     return;
   }
   try {
-    stockage.setItem(cleSession, JSON.stringify(etat));
+    if (Object.keys(etat).length) stockage.setItem(cleSession, JSON.stringify(etat));
+    else stockage.removeItem(cleSession);
   } catch {
     stockageIndisponible();
   }
 }
 
-export function effacerBrouillon() {
-  etat = {};
-  try {
-    stockage?.removeItem(cleSession);
-  } catch {
-    stockageIndisponible();
-  }
+export function effacerBrouillon(partie) {
+  if (partie) delete etat[partie];
+  else etat = {};
+  persister();
 }
 
 window.addEventListener("pageshow", evenement => {
   // Le cache de navigation peut réafficher un état effacé depuis une autre entrée de l’historique.
-  if (evenement.persisted && stockage) location.reload();
+  if (evenement.persisted) location.reload();
 });

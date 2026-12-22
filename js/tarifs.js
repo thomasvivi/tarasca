@@ -30,6 +30,14 @@ export function departFiche(tarifs, id) {
   return libelleDepart(tarif) + (individuel ? " en individuel" : "");
 }
 
+export function budgetFormationCollective(tarifs, id) {
+  const fiche = tarifs.fiches?.[id];
+  const exemple = fiche?.exemple;
+  if (fiche?.depart !== "formation-individuelle" || exemple?.participants <= 1 ||
+      !Number.isFinite(exemple?.participants) || !Number.isFinite(exemple?.budget)) return "";
+  return "Exemple collectif · " + euros(exemple.budget) + " pour " + exemple.participants + " participants";
+}
+
 export function repereReference(tarif) {
   const ligne = element("span", undefined, "tarif-ligne");
   if (tarif.libelle) ligne.append(tarif.libelle + " · ");

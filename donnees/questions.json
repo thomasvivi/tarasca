@@ -52,7 +52,8 @@
       "questionsInitiales": [
         "B",
         "J",
-        "H"
+        "H",
+        "REORGANISATION"
       ],
       "questions": [
         "B",
@@ -66,7 +67,16 @@
         "CHARGE",
         "DEVIS",
         "INITIATION-IA",
-        "FORMATION-ANALYSE"
+        "FORMATION-ANALYSE",
+        "REORGANISATION",
+        "GAINS-SERVICE",
+        "IA-SERVICE",
+        "IA-DEMANDES",
+        "IA-FORMATION",
+        "N",
+        "LECTURE-INDICATEUR",
+        "QUALITE-DONNEES",
+        "TABLEAU-PILOTAGE"
       ],
       "preoccupations": [
         "competences",
@@ -95,7 +105,8 @@
         "D",
         "C",
         "P",
-        "F"
+        "FIABILITE-FICHIERS",
+        "REORGANISATION"
       ],
       "questions": [
         "D",
@@ -114,7 +125,10 @@
         "DEVIS",
         "PREPARATION-DONNEES",
         "AUTOMATISER-POSTE",
-        "FIABILITE-FICHIERS"
+        "FIABILITE-FICHIERS",
+        "REORGANISATION",
+        "GAINS-SERVICE",
+        "IA-SERVICE"
       ],
       "preoccupations": [
         "processus",
@@ -147,6 +161,7 @@
       "description": "Fiabiliser les données, améliorer les outils existants et concevoir les solutions manquantes.",
       "questionsInitiales": [
         "INTEROPERABILITE",
+        "FIABILITE-FICHIERS",
         "N",
         "O"
       ],
@@ -167,7 +182,12 @@
         "AUDIT-OUTIL",
         "TABLEAU-PILOTAGE",
         "DEPANNAGE-DONNEES",
-        "FIABILITE-FICHIERS"
+        "FIABILITE-FICHIERS",
+        "H",
+        "CONNAISSANCES",
+        "ASSISTANT-DOCUMENTAIRE",
+        "B",
+        "QUALITE-DONNEES"
       ],
       "preoccupations": [
         "donnees",
@@ -197,7 +217,8 @@
       "questionsInitiales": [
         "M",
         "MAINTENANCE",
-        "SUIVI"
+        "SUIVI",
+        "REORGANISATION"
       ],
       "questions": [
         "M",
@@ -212,7 +233,12 @@
         "L",
         "EVOLUTION-OUTILS",
         "CHARGE",
-        "AUDIT-OUTIL"
+        "AUDIT-OUTIL",
+        "REORGANISATION",
+        "GAINS-SERVICE",
+        "IA-SERVICE",
+        "K",
+        "IA-DEMANDES"
       ],
       "preoccupations": [
         "anticiper",
@@ -240,19 +266,19 @@
     ],
     "B": [
       "T",
-      "IA-RESPONSABLE",
-      "FORMATION-DATA",
-      "INITIATION-IA"
+      "IA-FORMATION"
     ],
     "J": [
       "K",
-      "CHARGE"
+      "IA-DEMANDES"
     ],
     "H": [
       "CONNAISSANCES",
       "DEVIS"
     ],
     "D": [
+      "L",
+      "O",
       "EXCEPTIONS",
       "CONTROLES",
       "U",
@@ -267,6 +293,7 @@
     ],
     "INTEROPERABILITE": [
       "E",
+      "C",
       "FIABILITE-FICHIERS"
     ],
     "N": [
@@ -275,13 +302,17 @@
       "INTERROGER",
       "ARCHIVES",
       "TABLEAU-PILOTAGE",
+      "QUALITE-DONNEES",
       "FIABILITE-FICHIERS"
     ],
     "O": [
       "G",
+      "B",
+      "F",
       "EVOLUTION-OUTILS",
       "AUDIT-OUTIL",
       "DEPANNAGE-DONNEES",
+      "QUALITE-DONNEES",
       "FIABILITE-FICHIERS"
     ],
     "G": [
@@ -296,16 +327,52 @@
       "AUTONOMIE",
       "COMPRENDRE-AUTOMATISATIONS",
       "H",
-      "AUDIT-OUTIL"
+      "AUDIT-OUTIL",
+      "EVOLUTION-OUTILS"
     ],
     "SUIVI": [
       "RESPONSABILITES"
     ],
     "T": [
+      "LECTURE-INDICATEUR",
+      "N",
+      "QUALITE-DONNEES",
+      "TABLEAU-PILOTAGE",
       "FORMATION-ANALYSE"
     ],
     "L": [
-      "AUTOMATISER-POSTE"
+      "AUTOMATISER-POSTE",
+      "DEVIS"
+    ],
+    "K": [
+      "IA-DEMANDES"
+    ],
+    "C": [
+      "FIABILITE-FICHIERS"
+    ],
+    "E": [
+      "CONNAISSANCES",
+      "H",
+      "ASSISTANT-DOCUMENTAIRE"
+    ],
+    "CHARGE": [
+      "GAINS-SERVICE",
+      "IA-SERVICE"
+    ],
+    "REORGANISATION": [
+      "CHARGE",
+      "GAINS-SERVICE",
+      "IA-SERVICE"
+    ],
+    "IA-DEMANDES": [
+      "K"
+    ],
+    "IA-FORMATION": [
+      "INITIATION-IA",
+      "FORMATION-DATA"
+    ],
+    "FORMATION-DATA": [
+      "IA-RESPONSABLE"
     ]
   },
   "situations": [
@@ -320,7 +387,7 @@
     {
       "id": "B",
       "situation": "Faire évoluer les pratiques",
-      "question": "L’équipe sait-elle traiter les cas difficiles avec ses outils actuels ?",
+      "question": "L’équipe sait-elle utiliser les fonctions de ses outils et traiter les cas difficiles avec ses pratiques actuelles ?",
       "domaine": "M02",
       "verification": "Observer une exception et vérifier le paramétrage avant de choisir une formation."
     },
@@ -337,28 +404,30 @@
       "situation": "Éviter les doubles saisies",
       "question": "Une correction est-elle reprise une seule fois dans les outils concernés ?",
       "domaine": "M03",
-      "verification": "Rejouer une commande corrigée et vérifier son identifiant."
+      "verification": "Suivre une ressaisie réelle. Vérifier les fonctions des outils, leurs imports et exports, les échanges entre logiciels, la possibilité de centraliser la donnée et les automatisations simples.",
+      "conseilSeul": true
     },
     {
       "id": "E",
       "situation": "Trouver la bonne procédure",
       "question": "Vos équipes retrouvent-elles facilement la version applicable et autorisée ?",
       "domaine": "M03",
-      "verification": "Vérifier le classement, les versions et les droits avant d’envisager un assistant.",
-      "exemple": "18"
+      "verification": "Tester la recherche d’une procédure sur un cas récent. Identifier sa version autorisée, la personne qui la met à jour et les règles qui ne figurent dans aucun document.",
+      "conseilSeul": true
     },
     {
       "id": "F",
       "situation": "Mettre à jour un planning sur le terrain",
-      "question": "Les chefs de site peuvent-ils modifier la date et le statut d’une intervention sans toucher aux autres données ?",
+      "question": "Si le planning doit être mis à jour sur le terrain, les personnes concernées peuvent-elles modifier les dates et les statuts sans toucher aux autres données ?",
       "domaine": "M03",
       "verification": "Vérifier sur téléphone les champs accessibles et le traitement de deux modifications simultanées.",
-      "exemple": "16"
+      "exemple": "16",
+      "exempleSaufSiOui": "outils"
     },
     {
       "id": "G",
       "situation": "Créer une application ou un service",
-      "question": "Une solution à votre disposition couvre-t-elle le besoin envisagé ?",
+      "question": "Pour le besoin métier que vous avez identifié, vos logiciels ou une solution existante couvrent-ils les opérations essentielles ?",
       "domaine": "M04",
       "verification": "Comparer un paramétrage, un outil disponible et le développement sur mesure.",
       "exemple": "application-metier"
@@ -384,23 +453,26 @@
       "situation": "Préparer les compétences de demain",
       "question": "Avez-vous identifié les compétences dont vos équipes auront besoin demain ?",
       "domaine": "M02",
-      "verification": "Choisir un métier, comparer ses tâches actuelles et futures, puis repérer les compétences à développer.",
-      "exemple": "08"
+      "verification": "Choisir une activité qui évolue, préciser ce que les salariés devront savoir faire et convenir avec eux d’une première mise en situation.",
+      "exemple": "08",
+      "exempleSi": "IA-DEMANDES"
     },
     {
       "id": "K",
       "situation": "Accompagner l’évolution des pratiques",
       "question": "Vos salariés sont-ils accompagnés dans l’évolution de leurs pratiques professionnelles ?",
       "domaine": "M02",
-      "verification": "Rejouer avec l’équipe une situation de travail qui a changé et noter où un appui serait utile.",
-      "exemple": "08"
+      "verification": "Choisir un changement de pratique récent et vérifier avec les salariés les cas difficiles, les règles de décision et la formation nécessaire.",
+      "exemple": "08",
+      "exempleSi": "IA-DEMANDES"
     },
     {
       "id": "L",
       "situation": "Repérer les activités susceptibles d’évoluer",
       "question": "Savez-vous quelles activités pourraient évoluer avec l’automatisation ?",
       "domaine": "M01",
-      "verification": "Cartographier une activité récurrente, puis repérer les exceptions et les décisions qui doivent rester humaines."
+      "verification": "Cartographier une activité récurrente, puis repérer les exceptions et les décisions qui doivent rester humaines.",
+      "conseilSeul": true
     },
     {
       "id": "M",
@@ -412,7 +484,7 @@
     {
       "id": "N",
       "situation": "Vérifier les données d’une décision",
-      "question": "Pouvez-vous expliquer d’où vient un indicateur sur lequel vous vous appuyez ?",
+      "question": "Quand plusieurs services utilisent le même indicateur, pouvez-vous retrouver ses sources, ses règles de calcul et expliquer les écarts ?",
       "domaine": "M03",
       "verification": "Prendre un indicateur utilisé pour décider, retrouver les données sources et vérifier sa règle de calcul avec l’équipe.",
       "exemple": "17"
@@ -420,10 +492,10 @@
     {
       "id": "O",
       "situation": "Faire évoluer les outils en place",
-      "question": "Pouvez-vous réaliser la tâche de façon fiable avec l’outil actuel ?",
+      "question": "Les opérations importantes de votre service peuvent-elles être réalisées de façon fiable avec les outils actuels ?",
       "domaine": "M03",
-      "verification": "Rejouer une tâche dans l’outil actuel. Vérifier ses règles de calcul ou d’import et noter les contournements manuels.",
-      "exemple": "16"
+      "verification": "Reproduire un cas réel et distinguer une erreur de calcul, un traitement défaillant, une fonction manquante, des données peu fiables ou une difficulté d’utilisation.",
+      "conseilSeul": true
     },
     {
       "id": "P",
@@ -435,7 +507,7 @@
     {
       "id": "Q",
       "situation": "Étudier la faisabilité d’un nouveau service",
-      "question": "Avez-vous vérifié que votre service est réalisable dans un premier cas d’usage ?",
+      "question": "Si vous envisagez un service de diagnostic en ligne, avez-vous vérifié sa faisabilité sur un premier cas d’usage ?",
       "domaine": "M04",
       "verification": "Décrire une première utilisation avec les personnes visées, préciser le résultat minimum et vérifier la faisabilité avant d’investir.",
       "exemple": "20"
@@ -449,11 +521,11 @@
     },
     {
       "id": "T",
-      "situation": "Construire et expliquer un tableau de bord",
-      "question": "Vos équipes peuvent-elles construire un indicateur et expliquer à partir de quelles données il est calculé ?",
+      "situation": "Construire ou actualiser un indicateur",
+      "question": "Pouvez-vous construire ou actualiser l’indicateur dont vous avez besoin, et expliquer comment il est calculé ?",
       "domaine": "M02",
-      "verification": "Faire reconstruire un indicateur sur un dossier réel, puis vérifier qu’un collègue peut expliquer son calcul.",
-      "exemple": "14"
+      "verification": "Prendre un indicateur réel et distinguer la définition du calcul, la fiabilité des données, la mise à jour du tableau de bord et les compétences pour interpréter le résultat.",
+      "conseilSeul": true
     },
     {
       "id": "U",
@@ -484,8 +556,8 @@
       "situation": "Prioriser les projets numériques",
       "question": "Avez-vous défini les prochaines étapes de vos projets numériques ?",
       "domaine": "M01",
-      "verification": "Classer les projets par utilité, effort, risques et capacité de l’équipe, puis choisir un premier essai.",
-      "exemple": "usages-ia"
+      "verification": "Lister les projets envisagés, le résultat métier attendu et les vérifications à faire avant d’investir.",
+      "conseilSeul": true
     },
     {
       "id": "IA-RESPONSABLE",
@@ -529,8 +601,7 @@
       "situation": "Faire circuler les données entre logiciels",
       "question": "Les informations utiles passent-elles d’un logiciel à l’autre sans nouvelle saisie ?",
       "domaine": "M03",
-      "verification": "Suivre une donnée entre deux outils et vérifier les fonctions d’import ou d’export avant d’envisager une intégration.",
-      "exemple": "17"
+      "verification": "Suivre une donnée entre deux outils et vérifier les fonctions d’import ou d’export avant d’envisager une intégration."
     },
     {
       "id": "ACCES",
@@ -544,8 +615,8 @@
       "situation": "Adapter les outils lorsque le métier évolue",
       "question": "Pouvez-vous faire évoluer un outil quand vos règles métier changent ?",
       "domaine": "M04",
-      "verification": "Prendre une règle susceptible de changer, vérifier qui peut la modifier et comment tester le résultat sur un dossier.",
-      "exemple": "16"
+      "verification": "Choisir une règle métier qui a changé. Vérifier si un réglage, une importation ou une mise à jour suffit et qui peut la mettre en œuvre.",
+      "conseilSeul": true
     },
     {
       "id": "VEILLE",
@@ -595,11 +666,12 @@
     },
     {
       "id": "CHARGE",
-      "situation": "Absorber un départ dans l’équipe",
-      "question": "Avez-vous vérifié que l’équipe pourra absorber un départ sans surcharge durable ?",
+      "situation": "Évaluer la charge et les compétences lors d’une réorganisation",
+      "question": "En cas de départ ou de hausse d’activité, avez-vous vérifié la répartition des tâches, les compétences nécessaires et la charge des personnes qui reprendraient le travail ?",
       "domaine": "M02",
-      "verification": "Mesurer la charge en période normale et en pointe avec l’équipe, y compris les activités qui dépendent d’une seule compétence.",
-      "exemple": "organisation-equipe"
+      "verification": "Mesurer les activités du service sur une période représentative, identifier les tâches qui peuvent être simplifiées, automatisées ou assistées par l’IA, puis estimer le temps réellement libéré après contrôle et correction. Comparer les possibilités de fonctionnement à effectif réduit et les gains de productivité à effectif constant.",
+      "exemple": "organisation-equipe",
+      "contexte": "REORGANISATION"
     },
     {
       "id": "INTERROGER",
@@ -660,7 +732,7 @@
     {
       "id": "DEVIS",
       "situation": "Transmettre les règles de chiffrage",
-      "question": "Une autre personne peut-elle établir un devis complexe, justifier ses calculs et reconnaître les exceptions ?",
+      "question": "Si vous établissez des devis complexes, une autre personne peut-elle produire un devis, justifier ses calculs et reconnaître les exceptions ?",
       "domaine": "M03",
       "verification": "Choisir un devis ancien et demander à un collègue de retrouver les tarifs, les règles et les documents qui justifient le montant.",
       "exemple": "21"
@@ -700,7 +772,7 @@
     {
       "id": "FORMATION-ANALYSE",
       "situation": "Former un salarié à l’analyse de données",
-      "question": "Le salarié chargé du rapport peut-il le mettre à jour et expliquer les résultats sans aide ?",
+      "question": "La personne chargée du suivi peut-elle actualiser le rapport avec ses outils, par exemple Excel ou Power BI, et expliquer les résultats sans aide ?",
       "domaine": "M02",
       "verification": "Donner un nouvel export au salarié et lui demander de retrouver le nombre de dossiers clôturés.",
       "exemple": "formation-analyse"
@@ -728,21 +800,74 @@
       "domaine": "M03",
       "verification": "Choisir une information utilisée par deux services. Comparer les versions et vérifier avec les utilisateurs quelle source fait référence, qui la met à jour et quels contrôles sont déjà possibles avec les outils en place.",
       "exemple": "organisation-fichiers"
+    },
+    {
+      "id": "REORGANISATION",
+      "domaine": "M03",
+      "situation": "Examiner une réorganisation du service",
+      "question": "Un départ, une difficulté de recrutement ou une augmentation de votre activité vous amène-t-il à revoir l’organisation de votre service ?",
+      "verification": "Préciser l’événement prévu, les activités concernées et la période où la charge risque de changer.",
+      "orientation": true
+    },
+    {
+      "id": "GAINS-SERVICE",
+      "domaine": "M03",
+      "situation": "Mesurer le temps réellement libéré dans le service",
+      "question": "Avez-vous mesuré les activités réelles du service et estimé ce qu’il resterait des gains de simplification ou d’automatisation après contrôle, corrections et exceptions ?",
+      "verification": "Mesurer les activités du service sur une période représentative, identifier les tâches qui peuvent être simplifiées, automatisées ou assistées par l’IA, puis estimer le temps réellement libéré après contrôle et correction. Comparer les possibilités de fonctionnement à effectif réduit et les gains de productivité à effectif constant.",
+      "exemple": "organisation-equipe",
+      "contexte": "REORGANISATION"
+    },
+    {
+      "id": "IA-SERVICE",
+      "domaine": "M01",
+      "situation": "Évaluer une assistance par IA dans le service",
+      "question": "Si une assistance par IA est envisagée, avez-vous vérifié pour quelles tâches elle serait utile et combien de temps demanderaient la supervision humaine et les corrections ?",
+      "verification": "Mesurer les activités du service sur une période représentative, identifier les tâches qui peuvent être simplifiées, automatisées ou assistées par l’IA, puis estimer le temps réellement libéré après contrôle et correction. Comparer les possibilités de fonctionnement à effectif réduit et les gains de productivité à effectif constant.",
+      "exemple": "organisation-equipe",
+      "contexte": "REORGANISATION"
+    },
+    {
+      "id": "IA-DEMANDES",
+      "domaine": "M02",
+      "situation": "Préciser si l’IA change le traitement des demandes",
+      "question": "Votre équipe confie-t-elle déjà à une IA le traitement des demandes simples, ou envisage-t-elle de le faire ?",
+      "verification": "Préciser quelles demandes pourraient être confiées à un outil et quels cas resteraient du ressort des salariés.",
+      "orientation": true
+    },
+    {
+      "id": "IA-FORMATION",
+      "domaine": "M02",
+      "situation": "Préciser le besoin de formation à l’IA",
+      "question": "Votre équipe utilise-t-elle déjà une IA au travail, ou a-t-elle un usage concret à préparer ?",
+      "verification": "Décrire la tâche concernée et ce que les salariés devront savoir vérifier.",
+      "orientation": true
+    },
+    {
+      "id": "LECTURE-INDICATEUR",
+      "domaine": "M02",
+      "situation": "Interpréter et utiliser un indicateur",
+      "question": "Les personnes qui lisent l’indicateur savent-elles expliquer ce qu’il signifie, ses limites et la décision qu’il peut éclairer ?",
+      "verification": "Reprendre un chiffre avec les personnes qui l’utilisent. Vérifier ensemble sa définition, un cas limite et la décision qu’elles en tirent.",
+      "conseilSeul": true
+    },
+    {
+      "id": "ASSISTANT-DOCUMENTAIRE",
+      "domaine": "M04",
+      "situation": "Vérifier un assistant documentaire envisagé",
+      "question": "Si vous envisagez un assistant documentaire, avez-vous vérifié qu’il cite les procédures à jour et signale lorsqu’il ne trouve pas de réponse ?",
+      "verification": "Tester des questions réelles sur un fonds de procédures organisé. Vérifier les sources citées et les réponses en cas de contradiction ou d’information absente.",
+      "exemple": "18"
     }
   ],
   "relance": {
     "apres": [
       "D",
-      "E",
       "F"
     ],
     "reutiliser": "G",
-    "exemples": {
-      "D": "16",
-      "E": "18",
-      "F": "16"
-    },
-    "question": "Les fonctions disponibles dans vos outils couvrent-elles les opérations nécessaires ?"
+    "question": "Les fonctions disponibles dans vos outils couvrent-elles les opérations nécessaires ?",
+    "verification": "Tester le même dossier avec les fonctions actuelles. Comparer les réglages, les imports et exports, les échanges entre logiciels et le temps de ressaisie avant d’ajouter un outil."
   },
   "accord": {
     "question": "Les personnes concernées s’accordent-elles sur le résultat attendu ?",
@@ -762,7 +887,7 @@
       "id": "competences",
       "titre": "Développer les compétences de mes équipes",
       "questions": [
-        "FORMATION-DATA"
+        "B"
       ]
     },
     {
@@ -1006,5 +1131,186 @@
       ],
       "contextuelle": true
     }
-  ]
+  ],
+  "qualification": {
+    "sujets": {
+      "T01": {
+        "question": "Sur quels sujets liés à l’IA souhaitez-vous y voir plus clair ?",
+        "choix": [
+          [
+            "A",
+            "Savoir où l’IA serait utile"
+          ],
+          [
+            "RENTABILITE",
+            "Comparer les coûts et les bénéfices"
+          ],
+          [
+            "I",
+            "Fixer des règles d’usage"
+          ],
+          [
+            "RISQUES",
+            "Évaluer les risques d’un usage envisagé"
+          ]
+        ]
+      },
+      "T02": {
+        "question": "Quelles difficultés vos équipes rencontrent-elles principalement ?",
+        "choix": [
+          [
+            "B",
+            "Utiliser les outils ou traiter les cas difficiles"
+          ],
+          [
+            "H",
+            "Transmettre un savoir-faire"
+          ],
+          [
+            "J",
+            "Préparer les compétences de demain"
+          ],
+          [
+            "T",
+            "Construire ou expliquer un indicateur"
+          ],
+          [
+            "IA-FORMATION",
+            "Préparer une formation liée à un usage de l’IA"
+          ],
+          [
+            "REORGANISATION",
+            "Revoir la répartition du travail après un changement d’effectif ou d’activité"
+          ]
+        ]
+      },
+      "T03": {
+        "question": "Quelles difficultés rencontrez-vous principalement ?",
+        "choix": [
+          [
+            "AUTOMATISER-POSTE",
+            "Tâches répétitives"
+          ],
+          [
+            "D",
+            "Doubles saisies"
+          ],
+          [
+            "CONTROLES",
+            "Erreurs ou oublis"
+          ],
+          [
+            "C",
+            "Production de rapports"
+          ],
+          [
+            "REORGANISATION",
+            "Charge de travail après un changement d’effectif ou d’activité"
+          ],
+          [
+            "FIABILITE-FICHIERS",
+            "Fichiers dispersés ou versions contradictoires"
+          ],
+          [
+            "H",
+            "Dépendance à une personne pour une tâche clé"
+          ]
+        ]
+      },
+      "T04": {
+        "question": "Quelles difficultés rencontrez-vous avec vos outils ou vos données ?",
+        "choix": [
+          [
+            "FIABILITE-FICHIERS",
+            "Fichiers dispersés ou versions contradictoires"
+          ],
+          [
+            "O",
+            "Erreurs ou difficultés avec un outil"
+          ],
+          [
+            "INTEROPERABILITE",
+            "Données difficiles à faire circuler entre logiciels"
+          ],
+          [
+            "TABLEAU-PILOTAGE",
+            "Indicateurs ou tableaux de bord difficiles à exploiter"
+          ],
+          [
+            "E",
+            "Procédures difficiles à retrouver"
+          ],
+          [
+            "F",
+            "Planning difficile à mettre à jour sur le terrain"
+          ]
+        ]
+      },
+      "T05": {
+        "question": "Quels changements souhaitez-vous mieux anticiper ?",
+        "choix": [
+          [
+            "M",
+            "Évolution de l’activité avec l’IA"
+          ],
+          [
+            "REORGANISATION",
+            "Départ, difficulté de recrutement ou hausse d’activité"
+          ],
+          [
+            "MAINTENANCE",
+            "Maintien des outils et des compétences"
+          ],
+          [
+            "EVOLUTION-OUTILS",
+            "Adaptation des outils aux nouvelles règles du métier"
+          ],
+          [
+            "AUTONOMIE",
+            "Dépendance à un prestataire"
+          ]
+        ]
+      }
+    },
+    "precisions": {
+      "D": [
+        "AUTOMATISER-POSTE"
+      ],
+      "T": [
+        "FORMATION-ANALYSE",
+        "LECTURE-INDICATEUR",
+        "TABLEAU-PILOTAGE",
+        "QUALITE-DONNEES"
+      ],
+      "O": [
+        "DEPANNAGE-DONNEES",
+        "FIABILITE-FICHIERS",
+        "B",
+        "G"
+      ],
+      "REORGANISATION": [
+        "CHARGE",
+        "GAINS-SERVICE",
+        "IA-SERVICE"
+      ],
+      "CHARGE": [
+        "GAINS-SERVICE",
+        "IA-SERVICE"
+      ],
+      "IA-FORMATION": [
+        "FORMATION-DATA",
+        "INITIATION-IA"
+      ],
+      "IA-DEMANDES": [
+        "K"
+      ],
+      "F": [
+        "outils"
+      ],
+      "E": [
+        "CONNAISSANCES",
+        "ASSISTANT-DOCUMENTAIRE"
+      ]
+    }
+  }
 }

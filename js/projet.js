@@ -1,5 +1,5 @@
-import { conserverBrouillon, lireBrouillon } from "./brouillon.js";
-import { chargerProjet, domaines, element } from "./donnees.js";
+import { conserverBrouillon, effacerBrouillon, lireBrouillon } from "./brouillon.js";
+import { chargerProjet, domaines, element, lienFiche } from "./donnees.js";
 import { champ } from "./formulaires.js";
 import { contientUnProjet, evaluerProjet } from "./regles.js";
 import { dessinerSynthese, mettreAJourImpression } from "./synthese.js";
@@ -17,7 +17,7 @@ let reponses = sauvegarde.reponses ?? {};
 let sujets = sauvegarde.sujets ?? [];
 let brouillon = sauvegarde.brouillon ?? { id: "projet" };
 let precisionsOuvertes = sauvegarde.precisionsOuvertes ?? false;
-let sujetsOuverts = sauvegarde.sujetsOuverts ?? false;
+let sujetsOuverts = sauvegarde.sujetsOuverts ?? true;
 let etape = sauvegarde.etape ?? "description";
 
 function sauvegarder() {
@@ -34,11 +34,16 @@ function afficher(vue, cibler) {
   if (cibler && !panneau.hidden) titre.focus();
 }
 
+function ficheConsultee() {
+  const id = new URLSearchParams(location.search).get("mission");
+  return fiches?.find(fiche => fiche.id === id);
+}
+
 function afficherResultat(cibler) {
   etape = "synthese";
   const resultat = evaluerProjet(configuration, description, reponses, sujets);
   afficher(dessinerSynthese({
-    resultat, fiches, tarifs, brouillon,
+    resultat, fiches, tarifs, brouillon, ficheConsultee: ficheConsultee(),
     modifier: () => { afficherFormulaire(true); sauvegarder(); },
     preciser: () => {
       sujetsOuverts = true;
@@ -49,7 +54,6 @@ function afficherResultat(cibler) {
     recommencer: () => {
       if (!window.confirm("Effacer votre description et recommencer ?")) return;
       reinitialiserProjet(true);
-      sauvegarder();
     },
     enregistrer: sauvegarder,
     actualiser: () => { afficherResultat(true); sauvegarder(); }
@@ -59,12 +63,20 @@ function afficherResultat(cibler) {
 function afficherFormulaire(cibler) {
   etape = "description";
   const form = element("form", undefined, "project-form");
+  const fiche = ficheConsultee();
+  const suggestion = configuration.sujets.find(sujet => fiche && sujet.exemple === fiche.id);
   form.append(
     element("h2", "Parlez-nous de votre projet"),
     element("p", "Vous connaissez votre métier, vos contraintes et vos ambitions. Décrivez-nous simplement votre situation, même si vous n’avez pas encore identifié la solution.", "intro-question"),
     champ("description-projet", "Votre description", description, valeur => { description = valeur; sauvegarder(); },
-      { exemple: configuration.exemple })
+      { exemple: configuration.exemple }),
+    element("p", "Votre description sera reprise dans votre synthèse. Elle n’est pas analysée automatiquement. Les questions et les sujets sélectionnés permettent de préciser les pistes proposées.", "privacy-note")
   );
+  if (fiche) {
+    const retour = element("a", "Revenir à la fiche consultée", "text-link");
+    retour.href = lienFiche(fiche.id, fiche.categoriePrincipale);
+    form.append(retour);
+  }
 
   const precisions = element("details", undefined, "project-details");
   precisions.open = precisionsOuvertes;
@@ -102,10 +114,15 @@ function afficherFormulaire(cibler) {
     ligne.append(entree, element("span", titre));
     return ligne;
   }
+  if (suggestion?.id) {
+    const propose = option(suggestion);
+    propose.append(element("small", "Sujet lié à la fiche consultée", "theme-suggere"));
+    choix.append(propose);
+  }
   choix.append(...configuration.sujets.filter(sujet => !sujet.id).map(option));
   sujetsPanel.append(choix);
   for (const [domaine, titre] of Object.entries(domaines)) {
-    const sujetsDomaine = configuration.sujets.filter(sujet => sujet.id && sujet.domaine === domaine);
+    const sujetsDomaine = configuration.sujets.filter(sujet => sujet.id && sujet !== suggestion && sujet.domaine === domaine);
     if (!sujetsDomaine.length) continue;
     const groupe = element("details", undefined, "project-details");
     groupe.open = sujetsDomaine.some(sujet => sujets.includes(sujet.id));
@@ -126,7 +143,7 @@ function afficherFormulaire(cibler) {
   soumettre.type = "submit";
   const actions = element("div", undefined, "actions");
   actions.append(soumettre);
-  form.append(precisions, sujetsPanel, erreur, actions);
+  form.append(sujetsPanel, precisions, erreur, actions);
   form.addEventListener("submit", evenement => {
     evenement.preventDefault();
     if (!contientUnProjet(description, reponses)) {
@@ -158,12 +175,13 @@ async function charger() {
 }
 
 export function reinitialiserProjet(cibler = false) {
+  effacerBrouillon("projet");
   description = "";
   reponses = {};
   sujets = [];
   brouillon = { id: "projet" };
   precisionsOuvertes = false;
-  sujetsOuverts = false;
+  sujetsOuverts = true;
   etape = "description";
   if (configuration) afficherFormulaire(cibler);
 }
